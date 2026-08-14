@@ -1,7 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h2>Problem: Wellness Made Fun</h2><p>University students frequently experience stress and emotional overload due to exams, assignments, deadlines, and academic pressure. Although there are different resources and tools related to mental well-being, students may not necessarily use them consistently or integrate them into their daily routines.</p><p>The purpose of this interview was to understand how a university student currently deals with stressful situations, what strategies they use to feel better, what motivates them to maintain certain habits, and what difficulties appear when trying to manage stress.</p><hr><h2>Interview Information</h2><ul><li><p><strong>Interviewer:</strong> Catalina Alvarez</p></li><li><p><strong>Interviewee:</strong> Juan Miguel Fonseca</p></li><li><p><strong>Profile:</strong> University student</p></li><li><p><strong>Date:</strong> August 13, 2026</p></li><li><p><strong>Interview format:</strong> Semi-structured interview</p></li><li><p><strong>Problem explored:</strong> Wellness Made Fun</p></li></ul><h3>Interview Approach</h3><p>The questions presented below were prepared before conducting the interview and were used as the initial interview guide.</p><p>However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were rephrased, skipped, expanded, or followed by additional questions when an answer revealed information that was relevant to the problem.</p><p>For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.</p><h3>Evidence</h3><p><strong>Interviewer participation:</strong> Catalina Alvarez conducted the interview with Juan Miguel Fonseca on August 13, 2026.</p>
-Structure</h2>
+<!--StartFragment--><html><head></head><body><h2>Problem: Wellness Made Fun</h2><p>University students frequently experience stress and emotional overload due to exams, assignments, deadlines, and academic pressure. Although there are different resources and tools related to mental well-being, students may not necessarily use them consistently or integrate them into their daily routines.</p><p>The purpose of this interview was to understand how a university student currently deals with stressful situations, what strategies they use to feel better, what motivates them to maintain certain habits, and what difficulties appear when trying to manage stress.</p><hr><h2>Interview Information</h2><ul><li><p><strong>Interviewer:</strong> Catalina Alvarez</p></li><li><p><strong>Interviewee:</strong> Juan Miguel Fonseca</p></li><li><p><strong>Profile:</strong> University student</p></li><li><p><strong>Date:</strong> August 13, 2026</p></li><li><p><strong>Interview format:</strong> Semi-structured interview</p></li><li><p><strong>Problem explored:</strong> Wellness Made Fun</p></li></ul><h3>Interview Approach</h3><p>The questions presented below were prepared before conducting the interview and were used as the initial interview guide.</p><p>However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were rephrased, skipped, expanded, or followed by additional questions when an answer revealed information that was relevant to the problem.</p><p>For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.</p><h3>Full Interview</h3><ul><li><p><a href="https://chatgpt.com/g/g-p-6a7cb768a6408191ba4365a4deb58448/c/ADD_LINK_HERE">Full audio recording</a></p></li><li><p><a href="https://chatgpt.com/g/g-p-6a7cb768a6408191ba4365a4deb58448/c/ADD_LINK_HERE">Full transcript</a></p></li></ul><hr><h2>Initial Interview Structure</h2>
 # | Question | Purpose
 -- | -- | --
 1 | Tell me a little about yourself. What does your normal routine as a student look like? | To understand the interviewee's context, daily routine, and general student profile.
@@ -39,12 +38,6 @@ The questions presented below were prepared before conducting the interview and 
 However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were rephrased, skipped, expanded, or followed by additional questions when an answer revealed information that was relevant to the problem.
 
 For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.
-
-### Evidence
-
-**Interviewer participation:** Catalina Alvarez conducted the interview with Juan Miguel Fonseca on August 13, 2026.
-
-[ADD INTERVIEW EVIDENCE / RECORDING LINK HERE]
 
 ### Full Interview
 
@@ -92,23 +85,17 @@ Juan Miguel has never used an application, website, or video specifically to man
 
 **Opportunity:** A future solution should not assume that students are actively looking for a traditional mental wellness app.
 
----
-
 ### Insight 2 – Social interaction is an important coping mechanism
 
 Talking to another person who is experiencing or has already experienced the same situation helps Juan Miguel calm down.
 
 **Opportunity:** Social or peer-based elements could be relevant when exploring possible solutions.
 
----
-
 ### Insight 3 – Breaks are already part of his stress-management behavior
 
 Juan Miguel is aware that continuing to work while highly stressed decreases his productivity. Because of this, he intentionally takes breaks before returning to his work.
 
 **Opportunity:** The problem may not be convincing students to take breaks, but helping them make better use of those breaks.
-
----
 
 ### Insight 4 – The type of distraction can create additional stress
 
@@ -129,8 +116,6 @@ Some activities initially help him disconnect from academic pressure but can lat
 | **Why?**  | He believes that applying concepts through exercises helps him understand and retain information better than memorizing it. This preparation can become stressful because of the amount of practice he feels he needs before an exam. |
 | **Who?**  | A university student who learns primarily through practice and application and experiences academic stress mainly before exams.                                                                                                       |
 
----
-
 ### Situation 2 – Not Having Enough Time to Study Everything
 
 | Element   | Description                                                                                                                                           |
@@ -140,8 +125,6 @@ Some activities initially help him disconnect from academic pressure but can lat
 | **Why?**  | He believes that maintaining self-control is more useful than remaining stressed about something he can no longer change.                             |
 | **Who?**  | A student facing an upcoming exam with limited preparation time who relies on self-control to manage academic pressure.                               |
 
----
-
 ### Situation 3 – Taking a Break When Stress Reduces Productivity
 
 | Element   | Description                                                                                                                                                                |
@@ -150,8 +133,6 @@ Some activities initially help him disconnect from academic pressure but can lat
 | **How?**  | He may get something to drink, play something, talk to someone, or distract himself for a while. After feeling less stressed, he returns to the task.                      |
 | **Why?**  | He recognizes that when he becomes too stressed, his performance decreases. Taking a break allows him to return with a clearer mind and continue working more effectively. |
 | **Who?**  | A busy university student who is conscious of his stress level and intentionally interrupts academic work when he feels that stress is affecting his performance.          |
-
----
 
 ### Situation 4 – Choosing a Distraction That Creates More Stress Later
 
