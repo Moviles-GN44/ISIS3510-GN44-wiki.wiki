@@ -147,15 +147,7 @@ Some activities initially help him disconnect from academic pressure but can lat
 
 ## Possible Journey Map Based on the Interview
 
-The information collected during this interview could contribute to one of the team's two journey maps.
-
-| Stage               | 1. Academic task                                     | 2. Stress increases                              | 3. Recognizes low productivity                      | 4. Takes a break                                     | 5. Feels better                                       | 6. Returns to work                            |
-| ------------------- | ---------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| **Actions**         | Starts studying or working on an assignment.         | Continues working for a long period of time.     | Notices that stress is affecting his performance.   | Stops working and looks for a distraction.           | Drinks something, plays, or talks to someone.         | Continues the academic task.                  |
-| **Thoughts**        | “I need to finish this.”                             | “I have been working on this for too long.”      | “If I continue like this, I will not perform well.” | “I need to disconnect for a while.”                  | “I feel less stressed now.”                           | “Now I can continue.”                         |
-| **Emotional state** | Neutral / focused                                    | Increasing stress                                | Frustrated / overwhelmed                            | Looking for relief                                   | More relaxed                                          | More focused                                  |
-| **Pain points**     | Heavy workload or exam preparation.                  | Stress gradually reduces productivity.           | Difficult to continue effectively.                  | The chosen distraction may not always be beneficial. | A distraction can sometimes become procrastination.   | Lost time may create additional pressure.     |
-| **Opportunities**   | Help identify moments where a break could be useful. | Recognize stress before it becomes overwhelming. | Recommend quick and accessible activities.          | Offer engaging but healthier ways to disconnect.     | Encourage breaks that have a clear beginning and end. | Help the student return to the original task. |
+<img width="1920" height="1080" alt="journeyMap1" src="https://github.com/user-attachments/assets/cacc5034-e121-4996-b551-31aa2e9ad5fa" />
 
 ---
 
