@@ -503,3 +503,6 @@ So the opportunity isn't just "connecting people who want to play sports" — it
 
 ## Summary: 
 https://youtu.be/PBI8vPQFAGc?si=4MPw_rlbnOd3zMGF
+
+## Mockup Video explanation 
+https://www.youtube.com/watch?v=KyxNsnLU7lM
