@@ -384,3 +384,4 @@ The interview confirms that students face a real problem regarding the discovery
 <p>
 The opportunity lies not only in creating a directory or an app to show different places, but in finding a way to <strong>centralize the access to that food</strong> (bringing the food closer to safe, highly populated study areas like the RGD building) and integrating social validation (reviews) with total transparency in pricing.
 </p>
+## Audio: https://youtu.be/pmoaV3djRMA
