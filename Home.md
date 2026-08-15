@@ -81,7 +81,6 @@ Therefore, a potential direction for the problem could shift from simply providi
 engaging, easy-to-use, and healthy ways for students to take effective breaks during stressful academic periods.
 </p>
 
-# MS2
 
 ## Problem: Free Time Matching at University
 
