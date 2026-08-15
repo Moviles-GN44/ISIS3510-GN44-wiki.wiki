@@ -389,6 +389,117 @@ The opportunity lies not only in creating a directory or an app to show differen
 ## Audio: https://youtu.be/pmoaV3djRMA
 
 ---
+# Problem: Sports Matching at University
+
+University students who play sports often depend on a fixed training partner to stay consistent, but when that person isn't available, motivation and attendance drop. The purpose of this interview was to understand how a student currently finds training partners, what tools they use (or don't use) to find them, how willing they are to train with strangers when university affiliation acts as a trust filter, and what gaps exist in the digital solutions they already know about.
+
+
+## Interview Information
+
+- **Interviewer:** Juan Jose Ortiz
+- **Interviewee:** Santiago Cadavid
+- **Profile:** University student, plays soccer and other sports
+- **Date:** 14/08/26
+- **Interview format:** Semi-structured interview
+- **Problem explored:** Sports matching at university
+
+## Interview Approach
+
+The goal wasn't to confirm answers to a fixed script, but to understand how Santiago actually thinks about finding training partners. Because of that, the initial questions worked more like a map of topics to cover than a strict script: some answers revealed information ahead of time (for example, about the gap in team-sport apps), and the conversation adjusted accordingly. At the end, the product idea was presented to validate receptiveness, following the same logic of closing with the "magic wand" question before showing the concrete solution.
+
+
+## Initial Interview Structure
+
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | Tell me a bit about yourself: what sports do you play or would like to play, and how often? | To understand the interviewee's sports context and activity level. |
+| 2 | Who do you currently practice that sport with? How did you find those people? | To understand whether he relies on an existing network (friends, team) or had to actively search. |
+| 3 | Have you ever stopped playing a sport you enjoyed because you lacked a consistent partner? Tell me what happened. | To detect the real impact of the problem (dropout), not just the inconvenience. |
+| 5 | How do you usually look for people to train or play with? Do you use any app, WhatsApp group, social media, bulletin boards? | To identify current tools (or lack thereof) and check whether an existing solution is already being used. |
+| 6 | When you do manage to find training partner(s), what makes you stay consistent and keep training together for several weeks? | To understand what generates commitment and consistency (important for designing the "match" or follow-up feature). |
+| 7 | If you had to prepare for a tournament or competition, how would you find partners at your own skill level? | To explore the specific tournament case, which is part of the stated problem. |
+| 8 | Would you feel comfortable training with someone you don't know but who is also a student at the university? Why? | To validate the key assumption behind the solution: using university login as a trust filter. |
+| 9 | How do you think this could be solved? | "Magic wand" question — let him speak freely before showing the app idea. |
+| 10 | (app presentation) What do you think? Would you use it? What would you add, or what would concern you?" | To validate receptiveness to the concrete solution. |
+
+
+## Situation 1: Skipping the Gym for Lack of Company
+
+**What?**
+Santiago stops going to the gym during periods when the person he usually trains with stops going too.
+
+**How?**
+He becomes unmotivated and tends to skip sessions; he himself admits that when his partner doesn't go, he feels like skipping too. His attendance is conditioned almost entirely on the presence of another person, rather than on his own discipline.
+
+**Why?**
+Because his initial motivation to train depends on shared accountability: going together creates a mutual commitment (reminding each other of the schedule and workout type) that acts as an accountability mechanism. Without that social reinforcement, consistency quickly weakens.
+
+**Who?**
+Santiago Cadavid and his roommates or university friends, who serve as his main support network for sports.
+
+
+## Situation 2: Difficulty Finding People at His Level for a Tournament
+
+**What?**
+Santiago imagines the scenario of preparing for a soccer tournament and needing to find training partners at a competitive level similar to his own.
+
+**How?**
+Santiago shows a lack of a clear method. He ends up mentioning scattered, unreliable alternatives: soccer clubs around Bogotá or Instagram accounts like "La Cabra Chismosa."
+
+**Why?**
+Because outside the controlled environment of university classes, he has no centralized or reliable channel to filter players by skill level; he depends on informal sources (social media, word of mouth) that don't guarantee the other person has comparable ability, which is critical in a competitive context.
+
+**Who?**
+Santiago Cadavid and, indirectly, the community of soccer players in Bogotá who organize through social media and informal clubs.
+
+
+## Situation 3: Trust Conditioned on the University Context
+
+**What?**
+Santiago evaluates whether he'd be willing to train with a stranger he met through social media or an app, knowing that person is a university student and that they would meet on campus.
+
+**How?**
+He responds confidently and without hesitation that he would feel comfortable, but immediately adds a condition: that comfort depends entirely on the location. His tone shifts from acceptance to caution when he imagines the same encounter "somewhere else, away from the university and far off."
+
+**Why?**
+Because he associates the university campus with safety and legitimacy: the fact that both are verified students of the same institution acts as a trust filter that removes fear of the unknown. Outside that environment, he loses that guarantee, and uncertainty about the other person becomes a barrier.
+
+**Who?**
+Santiago Cadavid and an unknown university student he could match with through the app.
+
+
+## Situation 4: The Gap in Tools for Sports Other Than Tennis or Padel
+
+**What?**
+Santiago recalls having seen apps that help find training partners specifically for tennis or padel, where users contact each other and agree on a court convenient for both.
+
+**How?**
+His attitude is one of partial recognition: he acknowledges the idea looks great but immediately points out its limit ("I only know that for tennis or padel"), making clear that the solution he knows doesn't cover his actual sports needs
+
+**Why?**
+Because there's a disconnect between the variety of sports he's interested in and the current tech offering, which is concentrated in a very specific niche (individual/pair court sports). This leaves him without a digital alternative for team sports or broader variety, which are exactly what he practices most.
+
+**Who?**
+Santiago Cadavid and the mobile development team
+
+
+## Main Takeaway
+
+Santiago doesn't need a new way to organize his sports schedule; he already knows which sports he wants to play and when. The real problem is matching and trust: his consistency depends almost entirely on having a fixed training partner, and when that partner falls through, motivation collapses instead of holding on its own.
+
+That matching is currently resolved informally and unreliably — social media, scattered clubs, word of mouth — and none of these channels filter well by competitive level. There is one clear condition under which he'd trust a stranger: that both are verified students of the same university, which acts as a safety filter but loses its value outside campus.
+
+Additionally, the apps he's aware of are limited to individual court sports (tennis, padel), leaving no digital coverage for the team sports he actually plays (soccer, basketball, volleyball, gym).
+
+So the opportunity isn't just "connecting people who want to play sports" — it's specifically:
+1. Using university affiliation as a trust filter for strangers.
+2. Enabling matching by competitive level, not just availability.
+3. Covering team sports, a gap current apps don't address.
+
+**#Audio:** https://drive.google.com/file/d/1GjlgQy2zDRrj4xfga_RYds6Lo8wwqkUo/view?usp=sharing
+
+
+---
 
 ## Summary: 
 https://youtu.be/PBI8vPQFAGc?si=4MPw_rlbnOd3zMGF
