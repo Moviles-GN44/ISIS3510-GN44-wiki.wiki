@@ -206,7 +206,7 @@ However, since this was a semi-structured interview, the conversation was adapte
 For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.
 </p>
 <hr>
-## Initial Interview Structure
+<h2>Initial Interview Structure</h2>
  
 | # | Question | Purpose |
 |---|---|---|
@@ -240,6 +240,6 @@ More importantly, the interview validates the direction of the solution, not jus
 So the opportunity here isn't "build something to fix parking" in the abstract. It is specifically about giving students information and control earlier in the process, before they're already stuck in line.
 </p>
  
-##[Audio](https://drive.google.com/file/d/1z6dJSmib2oVuZwmNeeiZpYgUPiWnes18/view?usp=drive_link)
+<h2>[Audio](https://drive.google.com/file/d/1z6dJSmib2oVuZwmNeeiZpYgUPiWnes18/view?usp=drive_link)</h2>
 
 
