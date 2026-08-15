@@ -242,7 +242,7 @@ More importantly, the interview validates the direction of the solution, not jus
 So the opportunity here isn't "build something to fix parking" in the abstract. It is specifically about giving students information and control earlier in the process, before they're already stuck in line.
 </p>
  
-[Audio](hhttps://drive.google.com/drive/folders/11Ci-_aKYEzWboIDRkMQJajY_Zzhu411v?usp=sharing)
+[Audio](https://drive.google.com/drive/folders/11Ci-_aKYEzWboIDRkMQJajY_Zzhu411v?usp=sharing)
 
 ---
 
