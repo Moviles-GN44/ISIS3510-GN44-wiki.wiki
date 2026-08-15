@@ -247,8 +247,7 @@ So the opportunity here isn't "build something to fix parking" in the abstract. 
 <h2>Problem: University gastronomic offer</h2>
 <p>
 There are a lot of different places for eating breakfast, lunch, snacks, desserts or drink some coffee around the university. But, is there a place where to find the diverse offer? The answer is sadly negative. This hinders the possibility of people to know new places, prevents the gastronomic offer diversification and obstructs the growth of establishments with potential.
-</p>
-<p>
+
 Finally, nowadays the most powerful way in which a place can make itself known in the community is by voice to voice, using advertisements or being located on a concurrent place.
 </p>
 <hr>
