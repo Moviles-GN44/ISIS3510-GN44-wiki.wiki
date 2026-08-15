@@ -506,3 +506,6 @@ https://youtu.be/PBI8vPQFAGc?si=4MPw_rlbnOd3zMGF
 
 ## Mockup Video explanation 
 https://www.youtube.com/watch?v=KyxNsnLU7lM
+
+## brainstorm
+https://www.canva.com/design/DAHSU0kf8sA/IMLnM93OcnOF_R-JkoU-Hg/edit
