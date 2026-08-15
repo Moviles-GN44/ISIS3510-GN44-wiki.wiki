@@ -175,6 +175,8 @@ There's also a second need: a good place to spend that free time. Alejandro said
 
 So the opportunity is not just showing when students are free. It's showing who else is free at the same time, so there's less need for back-and-forth messages. But this only works if there's also a good place to spend that time together.
 
+Audio: https://drive.google.com/file/d/1u5CTYHkfihQDNBAPdOEb13qoNVIFPC5P/view?usp=sharing
+
 <h2>Problem: Parking Without the Wait</h2>
  
 <p>
