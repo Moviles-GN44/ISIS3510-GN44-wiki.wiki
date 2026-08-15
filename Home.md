@@ -174,3 +174,71 @@ Alejandro doesn't need a new way to organize his day. He already manages well wi
 There's also a second need: a good place to spend that free time. Alejandro said the green spaces on campus are limited, so it's less nice to stay on campus during breaks.
 
 So the opportunity is not just showing when students are free. It's showing who else is free at the same time, so there's less need for back-and-forth messages. But this only works if there's also a good place to spend that time together.
+
+<h2>Problem: Parking Without the Wait</h2>
+ 
+<p>
+University students who drive to campus regularly run into the same wall: not enough parking spots for the number of cars trying to get in. Even though some universities offer partial solutions, students still face long waits, uncertainty, and situations that feel out of their control before they've even started their day.
+</p>
+<p>
+The purpose of this interview was to understand how a university student currently experiences the search for parking on campus, what specifically frustrates her about the process, what she does when things don't go smoothly, and whether an early concept for a mobile app that shows real time parking availability.
+</p>
+<hr>
+<h2>Interview Information</h2>
+ 
+<ul>
+  <li><strong>Interviewer:</strong> Felipe Boada</li>
+  <li><strong>Interviewee:</strong> María Lucía</li>
+  <li><strong>Profile:</strong> University student</li>
+  <li><strong>Date:</strong> August 14, 2026</li>
+  <li><strong>Interview format:</strong> Semi-structured interview</li>
+  <li><strong>Problem explored:</strong> Parking Without the Wait</li>
+</ul>
+<h3>Interview Approach</h3>
+ 
+<p>
+The questions presented below were prepared before conducting the interview and were used as the initial interview guide.
+</p>
+<p>
+However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were rephrased, skipped, expanded, or followed by additional questions when an answer revealed information that was relevant to the problem.
+</p>
+<p>
+For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.
+</p>
+<hr>
+## Initial Interview Structure
+ 
+| # | Question | Purpose |
+|---|---|---|
+| 1 | How often do you actually bring your car to campus? | Gauge how exposed she is to the parking problem day to day. |
+| 2 | How would you describe your current experience looking for parking at the university? | Let her describe the problem in her own words, without steering her toward a specific complaint. |
+| 3 | Normally, how long do you end up waiting in line to get a spot? | Put a number on the friction — how much time is really being lost. |
+| 4 | Has a parking line ever made you late to class? | Check whether this is a real academic consequence, not just an annoyance. |
+| 5 | What would you say is the single biggest problem when it comes to parking here? | Get her to name the pain point, in priority order. |
+| 6 | Before you even try to park, do you know whether a lot is full, or do you only find out once you get there? | Understand how she currently makes decisions with little to no information. |
+| 7 | What do you actually do when a lot is full, wait it out, or go look for another one? | Understand her coping behavior once she hits the problem. |
+| 8 | Have you ever had to hand over your car keys to secure a spot? | Introduce a specific, common practice worth exploring further. |
+| 9 | And how do you feel about that? | Get at the emotional side behind that practice. |
+| 10 | How useful would it be to check real time parking availability from your phone before leaving home or arriving on campus? | Test the core value proposition of the app idea. |
+| 11 | If a lot is full, would it help to see an estimate of how long the wait usually is? | Validate a secondary feature meant to ease the anxiety of not knowing. |
+| 12 | What do you think about an app flagging which open spots are the "leave your keys" kind? | Check whether surfacing this information actually solves the discomfort she described earlier. |
+| 13 | Would you use a feature to reserve a spot ahead of time? | Gauge willingness to use a more proactive feature. |
+| 14 | If an app like this existed, would you actually use it? | Get a clear, final read on real intent to use the product. |
+ 
+---
+ 
+<hr>
+<h2>Main Takeaway</h2>
+ 
+<p>
+Unlike a case where the interview pokes holes in the original assumption, this one holds up: María Lucía's experience confirms that campus parking really is a source of daily stress, not just a minor inconvenience. Waits of up to 40 minutes, the risk of arriving late to class, and having to hand over the keys to a car that isn't even hers.
+</p>
+<p>
+More importantly, the interview validates the direction of the solution, not just the existence of the problem. She wasn't lukewarm about the app concept. She was enthusiastic about all three core pieces: seeing real time availability before leaving home, knowing in advance if a lot requires leaving keys, and reserving a spot ahead of time.
+</p>
+<p>
+So the opportunity here isn't "build something to fix parking" in the abstract. It is specifically about giving students information and control earlier in the process, before they're already stuck in line.
+</p>
+ 
+
+
