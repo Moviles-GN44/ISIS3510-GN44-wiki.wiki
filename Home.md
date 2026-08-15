@@ -85,8 +85,7 @@ engaging, easy-to-use, and healthy ways for students to take effective breaks du
 
 ## Problem: Free Time Matching at University
 
-University students have irregular gaps between classes sometimes short, sometimes several hours long and coordinating that free time with friends or classmates is often difficult. While students have informal ways of managing this (texting, running into people, planning ahead during slow periods), there is no clear, centralized way to know who else is free at the same time, which leads to missed plans, wasted time alone, or last-minute improvisation.
-
+University students have irregular gaps between classes sometimes short, sometimes several hours long and coordinating that free time with friends or classmates is often difficult. 
 The purpose of this interview was to understand how a university student currently manages and coordinates the free time they have between classes, how they decide between solo and social activities, what tools they use to organize plans with others, and what frustrations appear when schedules don't align.
 
 ---
@@ -102,12 +101,9 @@ The purpose of this interview was to understand how a university student current
 
 ### Interview Approach
 
-The questions presented below were prepared before conducting the interview and were used as the initial interview guide.
+The goal wasn't to confirm answers to a fixed set of predefined questions, but to understand how Alejandro actually thinks about his own free time something that's hard to fully anticipate before the conversation even starts.
 
-However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were rephrased, skipped, expanded, or followed by additional questions when an answer revealed information that was relevant to the problem.
-
-For this reason, there are some differences between the initial interview plan and the exact questions asked during the recorded interview. The objective was to maintain a natural conversation and explore the interviewee's real experiences instead of strictly following a fixed questionnaire.
-
+Because of that, the initial questions worked more like a map of topics to cover than a strict script. Some questions blended into one another as the conversation flowed, and a couple weren't even needed because Alejandro had already answered them while talking about something else.
 ---
 
 ## Initial Interview Structure
@@ -127,8 +123,8 @@ For this reason, there are some differences between the initial interview plan a
 
 ## Main Takeaway
 
-The interview does not suggest that Alejandro needs an entirely new way of organizing his day he already has an informal system based on habit, WhatsApp coordination, and occasional spontaneous encounters with friends. What the interview does reveal is a clear friction point: plans consistently depend on whether people's free time overlaps, and there is currently no easy way to see that overlap in advance. Coordination happens reactively, through back-and-forth messaging, rather than through any tool that shows availability upfront.
+Alejandro doesn't need a new way to organize his day. He already manages well with habit, WhatsApp, and sometimes meeting friends by chance. The real problem is different: plans only work when people's free time matches, and there's no easy way to see this before it happens. Right now, coordination happens through messages back and forth.
 
-The interview also surfaced a related but distinct need: the physical space to spend that free time in. Alejandro specifically pointed out that campus green spaces are limited, which affects how appealing it is to stay on campus during gaps rather than leaving.
+There's also a second need: a good place to spend that free time. Alejandro said the green spaces on campus are limited, so it's less nice to stay on campus during breaks.
 
-Therefore, a potential direction for the problem could shift from simply telling students when they're free toward helping them see who else is free at the same time reducing the back-and-forth of manual coordination — while also considering that the appeal of "matching" depends on having a good place to actually spend that time together.
+So the opportunity is not just showing when students are free. It's showing who else is free at the same time, so there's less need for back-and-forth messages. But this only works if there's also a good place to spend that time together.
