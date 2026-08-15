@@ -102,7 +102,6 @@ The purpose of this interview was to understand how a university student current
 ### Interview Approach
 
 The goal wasn't to confirm answers to a fixed set of predefined questions, but to understand how Alejandro actually thinks about his own free time something that's hard to fully anticipate before the conversation even starts.
-
 Because of that, the initial questions worked more like a map of topics to cover than a strict script. Some questions blended into one another as the conversation flowed, and a couple weren't even needed because Alejandro had already answered them while talking about something else.
 ---
 
