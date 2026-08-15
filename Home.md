@@ -242,4 +242,145 @@ So the opportunity here isn't "build something to fix parking" in the abstract. 
  
 <h2>[Audio](https://drive.google.com/file/d/1z6dJSmib2oVuZwmNeeiZpYgUPiWnes18/view?usp=drive_link)</h2>
 
+---
 
+<h2>Problem: University gastronomic offer</h2>
+<p>
+There are a lot of different places for eating breakfast, lunch, snacks, desserts or drink some coffee around the university. But, is there a place where to find the diverse offer? The answer is sadly negative. This hinders the possibility of people to know new places, prevents the gastronomic offer diversification and obstructs the growth of establishments with potential.
+</p>
+<p>
+Finally, nowadays the most powerful way in which a place can make itself known in the community is by voice to voice, using advertisements or being located on a concurrent place.
+</p>
+<hr>
+
+---
+
+<h2>Interview Information</h2>
+
+<ul>
+  <li><strong>Interviewer:</strong> Samuel Mauricio Carrillo Cruz</li>
+  <li><strong>Interviewee:</strong> Juan Felipe Salazar</li>
+  <li><strong>Profile:</strong> University student</li>
+  <li><strong>Date:</strong> August 13, 2026</li>
+  <li><strong>Interview format:</strong> Semi-structured interview</li>
+  <li><strong>Problem explored:</strong> University gastronomic offer</li>
+</ul>
+
+<h3>Interview Approach</h3>
+
+<p>
+The questions presented below were prepared to guide the conversation. However, since this was a semi-structured interview, the conversation was adapted according to the interviewee's answers. Some questions were explored deeper when the interviewee revealed relevant insights (such as the feeling of insecurity in certain areas), maintaining a natural conversation and exploring real experiences instead of strictly following a fixed questionnaire.
+</p>
+
+<hr>
+
+<h2>Initial Interview Structure</h2>
+
+<p><em>(Questions are classified by Type and Phase to maximize curiosity and avoid bias)</em></p>
+
+<ul>
+  <li>
+    <strong>1. "To start, tell me a little about your routine. When you are at the university and get hungry... where do you usually go?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To know the usual behavior, preferred places, and establish the initial context of the interviewee.</li>
+      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>2. "And why do you choose those places?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To understand the underlying motives and decision drivers behind their routine.</li>
+      <li><strong>Type:</strong> Probing Question / Open / <strong>Phase:</strong> Transition to Focused.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>3. "Since you mentioned you go mostly for the proximity, right? You also go for the price, do you feel it's affordable?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To confirm that the main motives (price and proximity) were correctly heard and understood.</li>
+      <li><strong>Type:</strong> Checking Question / Closed / <strong>Phase:</strong> Focused.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>4. "Thinking about all the places... have you ever felt that you always end up eating the same thing because you don't know what else is out there?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To identify a pain point and validate if the lack of information is a real problem for the user.</li>
+      <li><strong>Type:</strong> Closed Question (inviting further probing) / <strong>Phase:</strong> Focused.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>5. "How do you usually find out that a new restaurant opened... is it purely word of mouth from your friends, or do you see advertising...?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To discover the communication channels the user currently relies on to learn about new food offers.</li>
+      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> Focused.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>6. "Remember the last time you wanted to try something different... but ended up going to the usual place. I need you to tell me exactly what happened..."</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To dig into the real barriers or frictions that prevent the student from changing habits (This revealed the crucial insight about insecurity).</li>
+      <li><strong>Type:</strong> Probing Question / Open / <strong>Phase:</strong> Focused.</li>
+    </ul>
+  </li>
+  <li>
+    <strong>7. "Now, if you had a magic wand... and could invent the perfect way to discover all the gastronomic offer... how would you imagine it to be? And what information would you absolutely need to see?"</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To invite co-creation and understand the ideal expectation of the user regarding a potential solution (key features like location, reviews, and prices).</li>
+      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General (Ideation).</li>
+    </ul>
+  </li>
+  <li>
+    <strong>8. "Lastly, I would like to ask you if there is anything else about the food around the university that frustrates you and you haven't told me."</strong>
+    <ul>
+      <li><strong>Purpose:</strong> To provide a final, open space to capture any additional frustrations that didn't emerge earlier.</li>
+      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General (Closing).</li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+
+<h2>Situations Analyzed</h2>
+
+<h3>Situation 1: Routine Lunch at the RGD Building</h3>
+<ul>
+  <li><strong>What?</strong> Juan Felipe is deciding where to eat lunch while studying at the RGD building.</li>
+  <li><strong>How?</strong> He acts practically and routinely. He doesn't spend time or mental energy looking for new options; he goes on autopilot to usual nearby places (like Juan Burrito or Toninos). He seems comfortable with this routine to avoid "walking around too much."</li>
+  <li><strong>Why?</strong> His absolute priority is to optimize his time and protect his student budget. His academic load makes him seek the immediate convenience of the known and accessible, avoiding uncertainty.</li>
+  <li><strong>Who?</strong> Juan Felipe, a busy, practical university student on a budget who centralizes his academic life in the RGD building.</li>
+</ul>
+
+<h3>Situation 2: The Frustrated Desire to Try Something Different</h3>
+<ul>
+  <li><strong>What?</strong> Juan Felipe wants to eat something different near the university, but he evaluates the situation, gives up, and returns to eating the same old thing.</li>
+  <li><strong>How?</strong> He behaves with evident resignation and mild frustration. He recognizes options like <em>The Box</em>, but his attitude towards them is avoidant. The negative variables in his mind outweigh his appetite for variety.</li>
+  <li><strong>Why?</strong> He perceives too many barriers: the laziness of walking long distances, the suspicion of higher prices, and critically, the fear of insecurity (fear of having his backpack stolen if left unattended in certain areas). He prefers to sacrifice variety rather than expose his physical security or his wallet.</li>
+  <li><strong>Who?</strong> Juan Felipe and, indirectly, the student community whose previous experiences with theft have shaped their collective perception of insecurity.</li>
+</ul>
+
+<h3>Situation 3: Discovering Places Through "Social Validation"</h3>
+<ul>
+  <li><strong>What?</strong> Juan Felipe finds out that a new food place has opened near the campus.</li>
+  <li><strong>How?</strong> His behavior is passively receptive. He finds out by casually scrolling through Instagram posts or listening to his friends' word-of-mouth. He is not an active seeker; he waits for the information to reach him.</li>
+  <li><strong>Why?</strong> He trusts his close social circle and the content he consumes organically. Word-of-mouth acts as an indispensable filter for quality and price. He doesn't want to risk going blindly; he needs someone else to have validated the place first to feel safe.</li>
+  <li><strong>Who?</strong> Juan Felipe, his close group of friends, and local advertising accounts or profiles on Instagram.</li>
+</ul>
+
+<h3>Situation 4: Imagining the Ideal Centralization of Offer ("Magic Wand")</h3>
+<ul>
+  <li><strong>What?</strong> Juan Felipe is imagining the perfect solution to discover food around campus without wasting time or money.</li>
+  <li><strong>How?</strong> He behaves reflectively and constructively. He envisions a solution that instantly eliminates his physical barriers: a single, nearby place (at the RGD) that sells food from various distant locations. He emphatically demands to see fair prices and clear recommendations.</li>
+  <li><strong>Why?</strong> He yearns to solve the problem of fragmented food offerings and mistrust. Centralizing everything solves the laziness and the risk of insecurity. Seeing recommendations and clear prices gives him control and the guarantee that he won't lose money on low-quality fast food.</li>
+  <li><strong>Who?</strong> Juan Felipe (acting as a visionary user expressing deep needs) interacting with Samuel (the interviewer facilitating the ideation).</li>
+</ul>
+
+<hr>
+
+<h2>Main Takeaway</h2>
+
+<p>
+The interview confirms that students face a real problem regarding the discovery of gastronomic offers around the university, but the lack of a centralized platform is only a part of the issue. The real friction preventing students from exploring new places isn't just ignorance of what's out there; it is a combination of <strong>distance, fear of inflated prices, and a strong perception of insecurity</strong> in certain areas of the campus.
+</p>
+
+<p>
+The opportunity lies not only in creating a directory or an app to show different places, but in finding a way to <strong>centralize the access to that food</strong> (bringing the food closer to safe, highly populated study areas like the RGD building) and integrating social validation (reviews) with total transparency in pricing.
+</p>
