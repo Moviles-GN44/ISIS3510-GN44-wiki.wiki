@@ -120,6 +120,29 @@ Because of that, the initial questions worked more like a map of topics to cover
 | 8 | If you could change something about how you use or coordinate your free time between classes, what would it be? | To identify frustrations, limitations, and opportunities for improvement. |
 
 ---
+## Situation 1: Deciding What to Do by Habit
+
+What? Alejandro decides what to do during his free time between classes.
+How? During exams he studies alone; otherwise, he checks who's around to hang out with.
+Why? Focus matters more when deadlines are close; company matters more when they're not.
+
+## Situation 2: Coordinating a Plan Over WhatsApp
+
+What? Alejandro arranges to meet a friend during a free period.
+How? They message back and forth, proposing and adjusting times until both are free.
+Why? There's no way to know availability in advance, so it has to be negotiated in real time.
+
+## Situation 3: When Plans Fall Through
+
+What? The person Alejandro wanted to meet isn't available.
+How? For schoolwork he finds someone else; for casual plans, he just does it alone.
+Why? Group tasks require company; downtime doesn't.
+
+## Situation 4: Wanting Better Spaces on Campus
+
+What? Alejandro imagines what he'd change about his free time on campus.
+How? He points to a lack of green spaces, like a grassy area to actually relax in.
+Why? Without a good place to stay, leaving campus becomes the default even when inconvenient.
 
 ## Main Takeaway
 
