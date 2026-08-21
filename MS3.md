@@ -3,6 +3,17 @@
 ## 1. Brainstorming Process
 
 
+For this MS3 brainstorming session, our team met in person at the university for approximately **15 minutes** to generate possible solutions and smart features for the university food options problem.
+
+Each team member proposed different ideas based on the needs and difficulties identified during our previous interviews, journey maps, and empathy work. During this stage, we focused on generating a variety of ideas without immediately judging their feasibility, following a **divergent brainstorming approach**.
+
+As each idea was proposed, we discussed it briefly, built on each other's suggestions, and added it to our shared Canva board. We explored solutions such as a centralized campus food map, live waiting times, daily menu updates, food availability, budget and dietary filters, personalized recommendations, and pre-order options.
+
+We also discussed how **smart features** could make these solutions more useful by adapting them to the student's context, preferences, available time, and current needs.
+
+The purpose of the session was to create a broad set of possible solutions before moving into the convergence and selection stage.
+
+
 ## 2. Problem Description
 
 ### Selected Problem: University Food Options
