@@ -125,10 +125,9 @@ For our team, at least **five different empathy maps** will be included.
 
 
 
-### Empathy Map 4
+### Empathy Map 4 Karin Guerrero 
+<img width="976" height="818" alt="image" src="https://github.com/user-attachments/assets/2876259c-9b04-4cca-92fe-1e577efab351" />
 
-
-**[INSERT EMPATHY MAP]**
 
 ### Empathy Map 5
 
