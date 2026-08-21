@@ -147,7 +147,7 @@ These patterns will be used to develop at least **two personas** representing re
 
 ### Persona 2
 
-**[PERSONA TEMPLATE WILL BE INSERTED HERE]**
+<img width="810" height="909" alt="image" src="https://github.com/user-attachments/assets/9b274b13-76eb-41fd-a820-edb69888b435" />
 
 ---
 
