@@ -101,13 +101,12 @@ For our team, at least **five different empathy maps** will be included.
 <img width="1196" height="1315" alt="EnglishEmpathyMap1" src="https://github.com/user-attachments/assets/83002f80-dbfa-4c78-b84a-e377a2a3e669" />
 
 
-**[INSERT EMPATHY MAP]**
+
 
 ### Empathy Map 2
 
+<img width="1414" height="2000" alt="Emphaty Map Template" src="https://github.com/user-attachments/assets/07edd722-58d2-4f5f-8f28-1976e173149b" />
 
-
-**[INSERT EMPATHY MAP]**
 
 ### Empathy Map 3
 
