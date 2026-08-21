@@ -1,3 +1,5 @@
+CORRECTIONS WERE MADE FOR THE MS2 ON THE MS2 PAGE 
+
 # MS3 – Defining a Solution
 
 ## 1. Brainstorming Process
