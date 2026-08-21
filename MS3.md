@@ -143,7 +143,7 @@ These patterns will be used to develop at least **two personas** representing re
 
 ### Persona 1
 
-**[PERSONA TEMPLATE WILL BE INSERTED HERE]**
+<img width="812" height="886" alt="image" src="https://github.com/user-attachments/assets/2a8926e3-5332-4334-871c-8e969a99100f" />
 
 ### Persona 2
 
