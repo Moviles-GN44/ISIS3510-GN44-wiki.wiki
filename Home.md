@@ -54,6 +54,111 @@ For this reason, there are some differences between the initial interview plan a
 | 8 | If you could change something about the way you currently manage stressful moments, what would you change? | To identify frustrations, limitations, and opportunities for improving the interviewee's current coping strategies. |
 
 ---
+CORRECTIONS 
+## Interview Summary and Relevant Excerpts
+
+The interview with Juan Miguel showed that academic stress is mainly associated with exams, studying, and the pressure of completing academic work. However, he already has personal strategies to manage this stress and does not currently use digital wellness tools.
+
+A particularly relevant insight was that Juan Miguel understands the importance of taking breaks when stress starts affecting his productivity. However, he also recognizes that some of the distractions he chooses are not always healthy and can generate more stress later.
+
+### Relevant Excerpts
+
+**Academic stress — 00:00:49–00:01:09**
+
+> “Principalmente cuando tengo un parcial, por el tema de que tengo que estudiar, a veces trasnochar [...] tengo que hacer muchos ejercicios y hacer repeticiones.”
+
+**Current stress-management strategy — 00:02:17–00:02:29**
+
+> “No, lo intento siempre tener autocontrol o, por lo general, hablo con alguien más que esté como en mi misma situación [...] para tranquilizarme.”
+
+**Taking breaks — 00:02:57–00:03:29**
+
+> “Prefiero [...] tomarme un descanso y distraerme para poder volver a hacer las cosas de buena manera.”
+
+**Main opportunity identified — 00:03:45–00:04:14**
+
+> “Tal vez las distracciones que elijo, que no son tan sanas [...] prefiero salir a rumbear y luego tal vez quedo estresado un domingo, que me queda todo a última hora.”
+
+### Main Insight
+
+The interview suggests that the opportunity is not simply to remind students to take breaks, but to help them choose short and healthy activities that reduce stress without negatively affecting their academic responsibilities later.
+
+---
+
+## Full Interview Transcript
+
+**Interviewer:** Catalina Alvarez
+**Interviewee:** Juan Miguel Fonseca
+**Date:** August 13, 2026
+**Duration:** Approximately 4 minutes and 18 seconds
+**Format:** Semi-structured interview
+
+### Transcript
+
+**00:00:00 – 00:00:05**
+**Catalina:** Bueno, estamos con Juan Miguel Fonseca. Cuéntame un poco sobre ti, ¿cómo es normalmente tu rutina como estudiante?
+
+**00:00:05 – 00:00:39**
+**Juan Miguel:** Bueno, por lo general me levanto muy temprano para llegar a la universidad y coger parqueadero. Entonces, por ende, siempre me gusta desayunar en la casa. Llego a la universidad, me alisto, veo qué tengo en el día. Si es un día atareado, me voy al EML, al quinto piso, y ahí hago como la mayoría de trabajos, socializo y ya. Si no es un día atareado, prefiero dormir dentro del carro y pasar el día ahí. Luego almuerzo, por lo general almuerzo en la universidad, nunca llevo almuerzo, y termino clases y me devuelvo para la casa.
+
+**00:00:39 – 00:00:45**
+**Catalina:** ¿Qué situaciones de la universidad suelen generarte más estrés o hacerte sentir abrumado?
+
+**00:00:46 – 00:01:09**
+**Juan Miguel:** Yo creo que principalmente cuando tengo un parcial, por el tema de que tengo que estudiar, a veces trasnochar, y ahí yo no soy tanto de aprenderme las cosas, sino que tengo que aplicarlas. Entonces, tengo que hacer muchos ejercicios y hacer repeticiones, porque memorizarme algo se me hace muy difícil. Prefiero aplicar la misma solución para varios ejercicios.
+
+**00:01:09 – 00:01:15**
+**Catalina:** ¿Y la última situación en la que sentiste estrés por una situación de la universidad, qué pasó?
+
+**00:01:17 – 00:01:39**
+**Juan Miguel:** Yo siento que tengo muy buen autocontrol a pesar de que tenga estrés. Entonces, a pesar de todo, si no alcanzo a terminar de estudiar, pues nada, voy a lo que es e intento aplicar los conocimientos. Digamos, en este caso en un parcial, que es lo que más me estresa. Entonces, si no alcanzo a estudiar todo, llego a la clase y aplico hasta lo último que pude estudiar.
+
+**00:01:41 – 00:01:45**
+**Catalina:** ¿Qué haces normalmente para cuidar tu bienestar emocional o para relajarte?
+
+**00:01:47 – 00:02:10**
+**Juan Miguel:** Tengo una frase que digo a muchos compañeros y es: “Los tiempos de Dios son perfectos”. Puede sonar broma y también lo cogemos de broma, pero es una frase que me tranquiliza mucho, porque sin importar qué, las cosas van a su ritmo y a su tiempo. Entonces, cuando yo me afanaba mucho por una entrega o por un parcial, siempre intentaba ser tranquilo para no tener ese estrés todo el tiempo.
+
+**00:02:10 – 00:02:17**
+**Catalina:** ¿Has probado alguna aplicación, una página web, un video o alguna herramienta que te ayude a manejar el estrés y para sentirte mejor?
+
+**00:02:17 – 00:02:29**
+**Juan Miguel:** No. Intento siempre tener autocontrol o, por lo general, hablo con alguien más que esté como en mi misma situación o que haya pasado por lo mismo para tranquilizarme.
+
+**00:02:29 – 00:02:36**
+**Catalina:** ¿Y entonces qué hace que tengas un hábito o una actividad durante varios días o varias semanas? ¿Como que te mantengas...?
+
+**00:02:36**
+**Juan Miguel:** ¿Activo?
+
+**00:02:38 – 00:02:48**
+**Juan Miguel:** Yo creo que lo que hace es como el interés, o tal vez la intriga, o cómo llegar a tener ese objetivo, cómo llegar a esa meta. Es lo que me hace decir como: “Bueno, tengo que meterle y mantenerme haciendo esa cosa”.
+
+**00:02:50 – 00:02:54**
+**Catalina:** Cuando estás muy ocupado o muy estresado, ¿qué tan fácil es sacar tiempo para hacer algo por tu bienestar?
+
+**00:02:57 – 00:03:29**
+**Juan Miguel:** Yo creo que es muy fácil, en el sentido de que si estoy muy estresado o muy ocupado, prefiero, con ese nivel de estrés que a veces manejo, tomarme un descanso y distraerme para poder volver a hacer las cosas de buena manera. Entonces, no sé, estoy muy ocupado haciendo un trabajo, veo que ya le he metido mucho tiempo, entonces paro, digo como: “Sé que de lo estresado que estoy no voy a rendir lo mismo”. Paro, me tomo algo, juego algo o hablo con alguien y vuelvo después de un tiempo a seguir dando porque sé que ya no estoy tan estresado como antes.
+
+**00:03:29 – 00:03:34**
+**Catalina:** O sea, ¿podrías decir que la mayoría de las veces que te sientes así sí te tomas una pausa para hacer algo por ti?
+
+**00:03:34 – 00:03:36**
+**Juan Miguel:** Sí, totalmente de acuerdo.
+
+**00:03:36 – 00:03:42**
+**Catalina:** Y si pudieras cambiar algo de la forma en la que manejas actualmente esos momentos de estrés, ¿qué cambiarías?
+
+**00:03:45 – 00:04:14**
+**Juan Miguel:** La forma en que manejo mis momentos de estrés, yo creo que sería tal vez las distracciones que elijo, que no son tan sanas. Entonces, no sé, puede ser que a veces tenga un trabajo para el lunes y es un fin de semana. Sé que puedo trabajarlo el viernes, pero prefiero salir a rumbear y luego tal vez quedo estresado un domingo, que me queda todo a última hora. Entonces, yo creo que cambiaría las cosas que elijo para tener otro punto de atención.
+
+**00:04:15 – 00:04:17**
+**Catalina:** Listo, Juan Miguel, muchas gracias por tu tiempo.
+
+**00:04:17 – 00:04:18**
+**Juan Miguel:** De nada.
+---
+
 
 ## Journey Map
 
