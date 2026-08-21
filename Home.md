@@ -338,10 +338,10 @@ For this reason, there are some differences between the initial interview plan a
 <h2>Main Takeaway</h2>
  
 <p>
-Unlike a case where the interview pokes holes in the original assumption, this one holds up: María Lucía's experience confirms that campus parking really is a source of daily stress, not just a minor inconvenience. Waits of up to 40 minutes, the risk of arriving late to class, and having to hand over the keys to a car that isn't even hers.
+Unlike a case where the interview pokes holes in the original assumption, this one holds up: María Lucía's experience confirms that campus parking really is a source of daily stress, not just a minor inconvenience. She describes the process as "quite complex." Waits of up to 40 minutes, the risk of arriving late to class, and having to hand over the keys to a car that isn't even hers, something she was clear about, saying "I don't like doing it."
 </p>
 <p>
-More importantly, the interview validates the direction of the solution, not just the existence of the problem. She wasn't lukewarm about the app concept. She was enthusiastic about all three core pieces: seeing real time availability before leaving home, knowing in advance if a lot requires leaving keys, and reserving a spot ahead of time.
+More importantly, the interview validates the direction of the solution, not just the existence of the problem. She wasn't lukewarm about the app concept. She was enthusiastic about all three core pieces: seeing real time availability before leaving home, which she called "very useful," knowing in advance if a lot requires leaving keys, and reserving a spot ahead of time, which she said she'd use "100%."
 </p>
 <p>
 So the opportunity here isn't "build something to fix parking" in the abstract. It is specifically about giving students information and control earlier in the process, before they're already stuck in line.
