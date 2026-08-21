@@ -509,3 +509,16 @@ https://www.youtube.com/watch?v=KyxNsnLU7lM
 
 ## brainstorm
 https://www.canva.com/design/DAHSU0kf8sA/IMLnM93OcnOF_R-JkoU-Hg/edit
+
+## Brainstorming Process
+
+For the MS2 brainstorming activity, our team met through **Google Meet in the evening for approximately 15 minutes**. During the call, we opened a shared Canva board where all team members could add and discuss ideas at the same time.
+
+We used the different problems explored during our interviews as the starting point. Each member shared ideas related to the needs, frustrations, and opportunities identified with their interviewee. While one person explained an idea, the rest of the team could suggest improvements, complementary features, or alternative approaches, and we continuously added them to the board.
+
+During this first stage, we focused on **generating ideas freely without judging their feasibility**, prioritizing quantity and variety. This resulted in proposals related to several of our problems, such as stress-relief challenges, break reminders, parking reservations, real-time parking availability, verified food prices, peer reviews, walking-time filters, safety information around campus, sports events, and tools for coordinating free time.
+
+Each team member's contributions were visually organized on the Canva board, allowing us to keep evidence of the collaborative process and clearly identify the different ideas generated during the session.
+
+After everyone had contributed, we briefly reviewed the complete board together and discussed which ideas appeared most relevant or interesting to continue exploring in the next stage of the Design Thinking process.
+
