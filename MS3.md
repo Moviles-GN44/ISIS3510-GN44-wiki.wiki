@@ -108,7 +108,7 @@ Each empathy map should correspond to a **different prospective user** and shoul
 
 For our team, at least **five different empathy maps** will be included.
 
-### Empathy Map 1
+### Empathy Map 1 Catalina ALvarez
 <img width="1196" height="1315" alt="EnglishEmpathyMap1" src="https://github.com/user-attachments/assets/83002f80-dbfa-4c78-b84a-e377a2a3e669" />
 
 
