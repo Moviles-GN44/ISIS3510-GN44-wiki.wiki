@@ -1,0 +1,148 @@
+# MS3 – Defining a Solution
+
+## 1. Brainstorming Process
+
+
+## 2. Problem Description
+
+### Selected Problem: University Food Options
+
+During MS2, our team explored different problems experienced by university students. For MS3, we selected the experience of **finding and choosing food options at the university** as the problem that we will continue developing throughout the Sprint.
+
+The problem is not necessarily the absence of food options. Instead, the main difficulty is that students do not always have an easy way to identify which available food alternative best fits their needs at a particular moment.
+
+University students often need to eat between classes, meetings, study sessions, and other academic activities. Because their available time can be limited, choosing where and what to eat becomes a decision influenced by several factors, including:
+
+* Available time between activities.
+* Price and personal budget.
+* Distance from their current location.
+* Restaurant opening hours.
+* Waiting times and queues.
+* Food availability.
+* Dietary preferences or restrictions.
+* Type and variety of food available.
+
+Information about these factors is not always available before the student reaches a food location. Students may therefore have to visit different restaurants, ask other students, check different sources of information, or simply choose an option they already know.
+
+This situation can lead students to spend part of their limited break searching for food, encounter long queues, discover that a desired meal is unavailable, or repeatedly choose the same familiar alternatives because they do not have enough information to confidently explore other options.
+
+### Problem Statement
+
+**University students have difficulty quickly identifying which food option best fits their available time, budget, location, dietary preferences, and current needs because relevant information about university food alternatives is fragmented or not easily accessible.**
+
+### Users Affected
+
+The main prospective users are **university students who eat on or around campus during their academic day**.
+
+However, different students may experience the problem differently. Some may prioritize speed because they have very little time between classes, while others may prioritize price, dietary preferences, proximity, or food variety.
+
+These differences will be explored through the empathy maps and personas.
+
+### Main User Needs
+
+Based on the problem identified, the main user needs include:
+
+* Knowing what food alternatives are currently available.
+* Understanding prices before choosing a place.
+* Finding options that fit within a limited amount of time.
+* Knowing the location and distance of different food alternatives.
+* Identifying food that matches dietary preferences or restrictions.
+* Avoiding unnecessary waiting in long queues.
+* Discovering alternatives beyond the restaurants they already know.
+* Making the food selection process faster and easier.
+
+### Problem Context
+
+The context is especially important because the same student may make different food decisions depending on their situation.
+
+For example, a student with one hour available may be willing to walk farther or wait for a preferred meal, while a student with only twenty minutes between classes may prioritize the closest option with the shortest waiting time.
+
+Therefore, the problem depends not only on the student's preferences, but also on contextual factors such as:
+
+* Current location.
+* Time of day.
+* Time available.
+* Academic schedule.
+* Restaurant congestion.
+* Current food availability.
+* Student budget.
+
+### How Might We?
+
+**How might we help university students make faster and better-informed decisions about where and what to eat during their time on campus?**
+
+---
+
+## 3. Decision Process
+
+> **Pending:** This section will be completed after the team's brainstorming and convergence activities.
+
+Once the brainstorming process is completed, this section will explain:
+
+* How the team moved from divergence to convergence.
+* Which technique taught in class was used to evaluate the ideas.
+* Which alternatives were considered.
+* How the team selected the idea that will be developed during the semester.
+* Why the selected idea was considered appropriate for the identified problem.
+
+**[CONVERGENCE / VOTING EVIDENCE WILL BE ADDED HERE]**
+
+---
+
+## 4. Empathy Maps
+
+The empathy maps are used to understand how different prospective users experience the selected problem.
+
+Each empathy map should correspond to a **different prospective user** and should explore the user's thoughts, observations, feelings, behaviors, pains, and desired outcomes related to finding food at the university.
+
+For our team, at least **five different empathy maps** will be included.
+
+### Empathy Map 1
+<img width="1196" height="1315" alt="EnglishEmpathyMap1" src="https://github.com/user-attachments/assets/83002f80-dbfa-4c78-b84a-e377a2a3e669" />
+
+
+**[INSERT EMPATHY MAP]**
+
+### Empathy Map 2
+
+
+
+**[INSERT EMPATHY MAP]**
+
+### Empathy Map 3
+
+
+**[INSERT EMPATHY MAP]**
+
+### Empathy Map 4
+
+
+**[INSERT EMPATHY MAP]**
+
+### Empathy Map 5
+
+---
+
+## 5. Personas
+
+After analyzing the different prospective users through the empathy maps, the team will identify patterns in their behaviors, goals, needs, and pain points.
+
+These patterns will be used to develop at least **two personas** representing relevant groups of users for the selected problem.
+
+### Persona 1
+
+**[PERSONA TEMPLATE WILL BE INSERTED HERE]**
+
+### Persona 2
+
+**[PERSONA TEMPLATE WILL BE INSERTED HERE]**
+
+---
+
+## 6. Solution Description
+
+> **Pending until the brainstorming and convergence processes are completed.**
+
+The solution should not be defined before completing the ideation process. Once the team generates and evaluates the different alternatives, this section will provide a general description of the selected solution and explain how it addresses the university food options problem.
+
+**[FINAL SELECTED SOLUTION WILL BE ADDED HERE]**
