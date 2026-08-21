@@ -493,6 +493,11 @@ The opportunity lies not only in creating a directory or an app to show differen
 
 ## Audio: https://youtu.be/pmoaV3djRMA
 
+## CORRECTIONS 
+## Journey map
+<img width="906" height="647" alt="image" src="https://github.com/user-attachments/assets/96bc4af3-316d-4974-9531-61600d4a841e" />
+
+
 ---
 # Problem: Sports Matching at University
 
