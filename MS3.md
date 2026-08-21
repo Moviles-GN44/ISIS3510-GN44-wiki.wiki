@@ -114,15 +114,16 @@ For our team, at least **five different empathy maps** will be included.
 
 
 
-### Empathy Map 2
+### Empathy Map 2 Samuel Mauricio Carrillo
 
 <img width="1414" height="2000" alt="Emphaty Map Template" src="https://github.com/user-attachments/assets/07edd722-58d2-4f5f-8f28-1976e173149b" />
 
 
-### Empathy Map 3
+### Empathy Map 3 Felipe Boada
+<img width="1240" height="1748" alt="EMPATHY MAP" src="https://github.com/user-attachments/assets/5930d9de-3607-472d-bd02-5ee6508eafda" />
 
 
-**[INSERT EMPATHY MAP]**
+
 
 ### Empathy Map 4
 
