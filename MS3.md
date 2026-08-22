@@ -132,6 +132,8 @@ For our team, at least **five different empathy maps** will be included.
 
 
 ### Empathy Map 5
+<img width="583" height="936" alt="image" src="https://github.com/user-attachments/assets/109bc75e-1bae-49ca-b01f-00389ff6dc6b" />
+
 
 ---
 
