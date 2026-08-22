@@ -14,6 +14,8 @@ As each idea was proposed, we discussed it briefly, built on each other's sugges
 We also discussed how **smart features** could make these solutions more useful by adapting them to the student's context, preferences, available time, and current needs.
 
 The purpose of the session was to create a broad set of possible solutions before moving into the convergence and selection stage.
+<img width="1286" height="715" alt="image" src="https://github.com/user-attachments/assets/4f31fb3b-5b08-4d08-bbf1-6e9f5e29d0dc" />
+
 
 
 ## 2. Problem Description
