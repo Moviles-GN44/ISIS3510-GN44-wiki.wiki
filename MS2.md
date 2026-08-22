@@ -1,4 +1,4 @@
-<h1>MS2</h1>
+<h1>MS2 - Design thinking process practic</h1>
 
 <h2>Problem: Wellness Made Fun</h2>
 
