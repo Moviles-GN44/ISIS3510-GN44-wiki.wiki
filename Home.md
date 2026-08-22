@@ -400,37 +400,46 @@ The questions presented below were prepared to guide the conversation. However, 
 
 <h2>Situations Analyzed</h2>
 
-<h3>Situation 1: Routine Lunch at the RGD Building</h3>
-<ul>
-  <li><strong>What?</strong> Juan Felipe is deciding where to eat lunch while studying at the RGD building.</li>
-  <li><strong>How?</strong> He acts practically and routinely. He doesn't spend time or mental energy looking for new options; he goes on autopilot to usual nearby places (like Juan Burrito or Toninos). He seems comfortable with this routine to avoid "walking around too much."</li>
-  <li><strong>Why?</strong> His absolute priority is to optimize his time and protect his student budget. His academic load makes him seek the immediate convenience of the known and accessible, avoiding uncertainty.</li>
-  <li><strong>Who?</strong> Juan Felipe, a busy, practical university student on a budget who centralizes his academic life in the RGD building.</li>
-</ul>
-
-<h3>Situation 2: The Frustrated Desire to Try Something Different</h3>
-<ul>
-  <li><strong>What?</strong> Juan Felipe wants to eat something different near the university, but he evaluates the situation, gives up, and returns to eating the same old thing.</li>
-  <li><strong>How?</strong> He behaves with evident resignation and mild frustration. He recognizes options like <em>The Box</em>, but his attitude towards them is avoidant. The negative variables in his mind outweigh his appetite for variety.</li>
-  <li><strong>Why?</strong> He perceives too many barriers: the laziness of walking long distances, the suspicion of higher prices, and critically, the fear of insecurity (fear of having his backpack stolen if left unattended in certain areas). He prefers to sacrifice variety rather than expose his physical security or his wallet.</li>
-  <li><strong>Who?</strong> Juan Felipe and, indirectly, the student community whose previous experiences with theft have shaped their collective perception of insecurity.</li>
-</ul>
-
-<h3>Situation 3: Discovering Places Through "Social Validation"</h3>
-<ul>
-  <li><strong>What?</strong> Juan Felipe finds out that a new food place has opened near the campus.</li>
-  <li><strong>How?</strong> His behavior is passively receptive. He finds out by casually scrolling through Instagram posts or listening to his friends' word-of-mouth. He is not an active seeker; he waits for the information to reach him.</li>
-  <li><strong>Why?</strong> He trusts his close social circle and the content he consumes organically. Word-of-mouth acts as an indispensable filter for quality and price. He doesn't want to risk going blindly; he needs someone else to have validated the place first to feel safe.</li>
-  <li><strong>Who?</strong> Juan Felipe, his close group of friends, and local advertising accounts or profiles on Instagram.</li>
-</ul>
-
-<h3>Situation 4: Imagining the Ideal Centralization of Offer ("Magic Wand")</h3>
-<ul>
-  <li><strong>What?</strong> Juan Felipe is imagining the perfect solution to discover food around campus without wasting time or money.</li>
-  <li><strong>How?</strong> He behaves reflectively and constructively. He envisions a solution that instantly eliminates his physical barriers: a single, nearby place (at the RGD) that sells food from various distant locations. He emphatically demands to see fair prices and clear recommendations.</li>
-  <li><strong>Why?</strong> He yearns to solve the problem of fragmented food offerings and mistrust. Centralizing everything solves the laziness and the risk of insecurity. Seeing recommendations and clear prices gives him control and the guarantee that he won't lose money on low-quality fast food.</li>
-  <li><strong>Who?</strong> Juan Felipe (acting as a visionary user expressing deep needs) interacting with Samuel (the interviewer facilitating the ideation).</li>
-</ul>
+### Situation 1: Routine Lunch at the RGD Building
+**What?** 
+Juan Felipe is deciding where to eat lunch while studying at the RGD building.
+**How?** 
+He acts practically and routinely. He doesn't spend time or mental energy looking for new options; he goes on autopilot to usual nearby places (like Juan Burrito or Toninos). He seems comfortable with this routine to avoid "walking around too much."
+**Why?** 
+His absolute priority is to optimize his time and protect his student budget. His academic load makes him seek the immediate convenience of the known and accessible, avoiding uncertainty.
+* **Interview Excerpt:** *"I spend a lot of time studying at the RGD, so in order not to deviate too much and not walk around a lot, I just go right there because it's the closest, it's tasty, and it's very accessible to the pocket."*
+**Who?** 
+Juan Felipe, a busy, practical university student on a budget who centralizes his academic life in the RGD building.
+### Situation 2: The Frustrated Desire to Try Something Different
+**What?** 
+Juan Felipe wants to eat something different near the university, but he evaluates the situation, gives up, and returns to eating the same old thing.
+**How?** 
+He behaves with evident resignation and mild frustration. He recognizes options like The Box, but his attitude towards them is avoidant. The negative variables in his mind outweigh his appetite for variety.
+**Why?** 
+He perceives too many barriers: the laziness of walking long distances, the suspicion of higher prices, and critically, the fear of insecurity (fear of having his backpack stolen if left unattended in certain areas). He prefers to sacrifice variety rather than expose his physical security or his wallet.
+* **Interview Excerpt:** *"...I stop myself a lot from going there because... one, I have to walk extra... two, the price is a bit high... and three, and most important, The Box is a bit insecure. There are many cases of friends and acquaintances who leave their bags around and in a moment they just steal them."*
+**Who?** 
+Juan Felipe and, indirectly, the student community whose previous experiences with theft have shaped their collective perception of insecurity.
+### Situation 3: Discovering Places Through "Social Validation"
+**What?** 
+Juan Felipe finds out that a new food place has opened near the campus.
+**How?** 
+His behavior is passively receptive. He finds out by casually scrolling through Instagram posts or listening to his friends' word-of-mouth. He is not an active seeker; he waits for the information to reach him.
+**Why?** 
+He trusts his close social circle and the content he consumes organically. Word-of-mouth acts as an indispensable filter for quality and price. He doesn't want to risk going blindly; he needs someone else to have validated the place first to feel safe.
+* **Interview Excerpt:** *"Many times through Instagram, a lot of people from the U post photos or videos like 'hey there's a new place here near the university, come check it out', and it's also by word-of-mouth from friends and acquaintances."*
+**Who?** 
+Juan Felipe, his close group of friends, and local advertising accounts or profiles on Instagram.
+### Situation 4: Imagining the Ideal Centralization of Offer ("Magic Wand")
+**What?** 
+Juan Felipe is imagining the perfect solution to discover food around campus without wasting time or money.
+**How?** 
+He behaves reflectively and constructively. He envisions a solution that instantly eliminates his physical barriers: a single, nearby place (at the RGD) that sells food from various distant locations. He emphatically demands to see fair prices and clear recommendations.
+**Why?** 
+He yearns to solve the problem of fragmented food offerings and mistrust. Centralizing everything solves the laziness and the risk of insecurity. Seeing recommendations and clear prices gives him control and the guarantee that he won't lose money on low-quality fast food.
+* **Interview Excerpt:** *"It would be setting up a single place that is close to me, for example, the RGD... and that right there they sell everything that is around the university. That they sell Juan Burrito, Toninos, everything from The Box, and also at a very good price."*
+**Who?** 
+Juan Felipe (acting as a visionary user expressing deep needs) interacting with Samuel (the interviewer facilitating the ideation).
 
 <hr>
 
