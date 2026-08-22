@@ -282,6 +282,47 @@ So the opportunity is not just showing when students are free. It's showing who 
 
 #Audio: https://drive.google.com/file/d/1u5CTYHkfihQDNBAPdOEb13qoNVIFPC5P/view?usp=sharing
 
+## Relevant Excerpts
+### Free Time & Gaps
+
+* "Por ejemplo, entre clases de los martes tengo un hueco de cuatro horas, y los jueves tengo dos huecos de tres horas cada uno."
+
+
+* "Usualmente depende del momento del semestre. Si estamos en época de parciales, es muy común que aproveche esos huecos para adelantar tareas. Pero si hay poco de eso, prefiero verme con gente."
+
+
+
+### Individual vs. Group Activities
+
+* "Si es algo como comer, busco hacerlo con amigos. Si es para estudiar, suelo hacerlo solo porque me concentro más así."
+
+
+* "Si es solo para pasar el rato, no importa tanto que la persona no esté disponible, lo hago solo."
+
+
+
+### Spontaneous Encounters & Coordination
+
+* "Sí, me ha pasado que voy caminando de una clase a otra dentro de la universidad y me encuentro con algunos amigos, y terminamos yendo a comer o a hacer algo juntos."
+
+
+* "Es muy importante que tengamos el mismo espacio de tiempo disponible, porque de eso depende si podemos ir a comer juntos o hacer algo..."
+
+
+
+### Productive Schedule Patterns
+
+* "Diría que antes de las nueve de la mañana no suelo hacer cosas académicas..."
+
+
+* "Entre las nueve y las cinco de la tarde sí suelo aprovechar los huecos para hacer trabajos, talleres y otras responsabilidades de la universidad."
+
+
+
+### Campus Infrastructure
+
+* "Me gustaría que se integraran más zonas verdes, como una terraza con pasto, algo más agradable y cuidado. Que hubiera más espacios así, más verdes, para poder pasar el tiempo entre huecos sin tener que salir de la universidad."
+
 <h2>Problem: Parking Without the Wait</h2>
  
 <p>
