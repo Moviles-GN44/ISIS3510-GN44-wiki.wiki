@@ -384,64 +384,17 @@ The questions presented below were prepared to guide the conversation. However, 
 
 <p><em>(Questions are classified by Type and Phase to maximize curiosity and avoid bias)</em></p>
 
-<ul>
-  <li>
-    <strong>1. "To start, tell me a little about your routine. When you are at the university and get hungry... where do you usually go?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To know the usual behavior, preferred places, and establish the initial context of the interviewee.</li>
-      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>2. "And why do you choose those places?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To understand the underlying motives and decision drivers behind their routine.</li>
-      <li><strong>Type:</strong> Probing Question / Open / <strong>Phase:</strong> Transition to Focused.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>3. "Since you mentioned you go mostly for the proximity, right? You also go for the price, do you feel it's affordable?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To confirm that the main motives (price and proximity) were correctly heard and understood.</li>
-      <li><strong>Type:</strong> Checking Question / Closed / <strong>Phase:</strong> Focused.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>4. "Thinking about all the places... have you ever felt that you always end up eating the same thing because you don't know what else is out there?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To identify a pain point and validate if the lack of information is a real problem for the user.</li>
-      <li><strong>Type:</strong> Closed Question (inviting further probing) / <strong>Phase:</strong> Focused.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>5. "How do you usually find out that a new restaurant opened... is it purely word of mouth from your friends, or do you see advertising...?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To discover the communication channels the user currently relies on to learn about new food offers.</li>
-      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> Focused.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>6. "Remember the last time you wanted to try something different... but ended up going to the usual place. I need you to tell me exactly what happened..."</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To dig into the real barriers or frictions that prevent the student from changing habits (This revealed the crucial insight about insecurity).</li>
-      <li><strong>Type:</strong> Probing Question / Open / <strong>Phase:</strong> Focused.</li>
-    </ul>
-  </li>
-  <li>
-    <strong>7. "Now, if you had a magic wand... and could invent the perfect way to discover all the gastronomic offer... how would you imagine it to be? And what information would you absolutely need to see?"</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To invite co-creation and understand the ideal expectation of the user regarding a potential solution (key features like location, reviews, and prices).</li>
-      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General (Ideation).</li>
-    </ul>
-  </li>
-  <li>
-    <strong>8. "Lastly, I would like to ask you if there is anything else about the food around the university that frustrates you and you haven't told me."</strong>
-    <ul>
-      <li><strong>Purpose:</strong> To provide a final, open space to capture any additional frustrations that didn't emerge earlier.</li>
-      <li><strong>Type:</strong> Open Question / <strong>Phase:</strong> General (Closing).</li>
-    </ul>
-  </li>
-</ul>
+| # | Question | Purpose |
+|---|---|---|
+| **1** | "To start, tell me a little about your routine. When you are at the university and get hungry... where do you usually go?" | To know the usual behavior, preferred places, and establish the initial context of the interviewee. |
+| **2** | "And why do you choose those places?" | To understand the underlying motives and decision drivers behind their routine. |
+| **3** | "Since you mentioned you go mostly for the proximity, right? You also go for the price, do you feel it's affordable?" | To confirm that the main motives (price and proximity) were correctly heard and understood. |
+| **4** | "Thinking about all the places... have you ever felt that you always end up eating the same thing because you don't know what else is out there?" | To identify a pain point and validate if the lack of information is a real problem for the user. |
+| **5** | "How do you usually find out that a new restaurant opened... is it purely word of mouth from your friends, or do you see advertising...?" | To discover the communication channels the user currently relies on to learn about new food offers. |
+| **6** | "Remember the last time you wanted to try something different... but ended up going to the usual place. I need you to tell me exactly what happened..." | To dig into the real barriers or frictions that prevent the student from changing habits (This revealed the crucial insight about insecurity). |
+| **7** | "Now, if you had a magic wand... and could invent the perfect way to discover all the gastronomic offer... how would you imagine it to be? And what information would you absolutely need to see?" | To invite co-creation and understand the ideal expectation of the user regarding a potential solution (key features like location, reviews, and prices). |
+| **8** | "Lastly, I would like to ask you if there is anything else about the food around the university that frustrates you and you haven't told me." | To provide a final, open space to capture any additional frustrations that didn't emerge earlier. |
+
 
 <hr>
 
