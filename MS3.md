@@ -157,8 +157,6 @@ These patterns will be used to develop at least **two personas** representing re
 
 ## 6. Solution Description
 
-> **Pending until the brainstorming and convergence processes are completed.**
+The solution selected by the team is a mobile application that centralizes the food options available on and around the university campus, displays them on an interactive map, and allows students to rate and review them, building a food community based on the experiences of the students themselves.
 
-The solution should not be defined before completing the ideation process. Once the team generates and evaluates the different alternatives, this section will provide a general description of the selected solution and explain how it addresses the university food options problem.
-
-**[FINAL SELECTED SOLUTION WILL BE ADDED HERE]**
+Each registered establishment has a QR code displayed at its physical location, which the student scans to open the review screen directly. Moreover, the scope of the application is deliberately limited to the campus and its surroundings, so the map is not saturated with options that are irrelevant to the student's situation. In addition, the application organizes the options through filters such as the price and the relative location from the university buildings.
