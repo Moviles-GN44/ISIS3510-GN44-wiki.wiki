@@ -648,6 +648,39 @@ So the opportunity isn't just "connecting people who want to play sports" — it
 
 **#Audio:** https://drive.google.com/file/d/1GjlgQy2zDRrj4xfga_RYds6Lo8wwqkUo/view?usp=sharing
 
+# Corrections:
+
+## Relevant Excerpts:
+
+### Sports Routine & Motivation
+
+- "Usualmente voy al gimnasio de cuatro a cinco veces por semana... me apasiona mucho el fútbol, el tenis, el básque, voleibol, el waterpolo, todos los deportes, la verdad."
+"Si él no falta, pues yo claramente no va a faltar, pero si él no va, me dan ganas como de faltar."
+
+### Finding Training Partners
+
+- "Cuando voy al gimnasio con las personas con las que vivo aquí en el apartamento aquí en Bogotá... Normalmente de dónde conoces a la gente con la que vas a practicar esos deportes? Amigos."
+"Todo el tiempo lo voy recordando a la persona todos los días que vamos a ir a entrenar o cuándo vamos a entrenar y qué vamos a entrenar y la hora en la que vamos a entrenar."
+
+### Tournament-Level Matching
+
+- "Probablemente en las clases de fútbol que ofrece la universidad por medio de banner, hay uno pues conoce gente que le gusta ese mismo deporte, quizás algunos pueden estar por encima de mi nivel y otros muy por debajo."
+"Excluyendo clases donde buscaría gente... honestamente, pregunta difícil, pregunta difícil, la verdad."
+
+### Trust and University Context
+
+- "Sí, porque si lo pones en ese contexto, sí me sentiré cómodo porque estoy en la universidad. Si fuera en otro lugar, aparte de la universidad y lejos, no me sentiría cómodo."
+
+### Gaps in Existing Apps
+
+- "Pues yo he visto por ahí que hay aplicaciones que te ayudan a conseguir gente, por ejemplo para realizar partidos de tenis... cada uno se contacta con el otro y buscan una ubicación cercana a una cancha cercana a los dos y ahí juegan."
+"Porque nada más conozco eso que hace de tenis o de pádel, y hay mucho más deportes que una persona quiere practicar y no hay un lugar donde uno puede encontrar personas con esos intereses."
+
+### Feature Expectations (App Presentation)
+
+- "Sería muy bueno que en la aplicación se pudiera especificar el nivel real de la persona con la que va a practicar el deporte... uno trata de jugar con gente de su mismo nivel para foguearse, estar preparado para los distintos torneos."
+
+
 
 ---
 
