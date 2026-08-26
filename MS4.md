@@ -13,7 +13,9 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 # 3. PAS
 
-# 4. Context Canvas for the proposed solutio
+# 4. Context Canvas for the proposed solution
+<img width="1296" height="712" alt="ContextCanvas" src="https://github.com/user-attachments/assets/64be2f50-627e-4310-b94c-267527a5313c" />
+
 
 # 5. business question
 
