@@ -18,5 +18,9 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 
 # 5. business question
+## Type 2 Questions
+- **Catalina:** Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences?
 
+## Type 3 Questions
+- **Catalina:** Which functionalities of the app are used least frequently when students are deciding where to eat?
 # 6. VD Map
