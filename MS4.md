@@ -19,7 +19,7 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 # 5. business question
 ## Type 1 Questions
--**Felipe:** How many different dining options does a student actually visit in a month, and what share of their meals is concentrated in the same two or three places?
+- **Felipe:** How many different dining options does a student actually visit in a month, and what share of their meals is concentrated in the same two or three places?
 ## Type 2 Questions
 - **Catalina:** Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences?
 
