@@ -13,6 +13,41 @@ This causes students to waste time during their breaks, arrive at places with lo
 <img width="1100" height="1150" alt="analyticsPersona drawio" src="https://github.com/user-attachments/assets/68835778-d4de-4677-8d6d-a5bde806a854" />
 
 # 3. PAS
+### Cata
+
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+| Students with limited time between classes struggle to quickly identify an available dining option with a reasonable waiting time. | They usually choose the closest/familiar restaurant, ask friends, or walk around checking alternatives. | Provide a mobile app that compares nearby options using distance, waiting time, opening hours and availability |
+| Students have difficulty finding food that fits their budget and dietary preferences because dining information is fragmented. | They check restaurants individually, ask friends, search social media, or repeatedly eat at familiar places. | Centralize menus, prices and restaurant information in an app with filters for budget, dietary preferences, location and food type. |
+
+
+### Samuel
+
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+| Students are afraid to explore distant or hidden food options around campus because they perceive those areas as insecure and do not want to risk walking there without certainty. | They avoid unknown areas entirely, sacrificing food variety, and stick strictly to the safe, immediately adjacent buildings (like the RGD building). | Provide an app that not only shows the location of the restaurants but also includes student peer-reviews verifying the safety of the route and exact prices, so they don't wander aimlessly in insecure areas. |
+| Students don't trust traditional advertising from unknown restaurants and only want to spend their limited budget on places that have been socially validated by their peers. | They passively wait for friends to recommend places via WhatsApp or rely on sporadic Instagram stories to find trustworthy food spots. | Create a community-driven feature where students can scan QR codes at restaurants to leave verified, honest peer reviews and ratings, effectively digitizing the "word-of-mouth" experience in one centralized platform. |
+
+### Karin
+
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+| Students don't want to try new places because they don't know the menu, the prices, or the portion sizes. So they go back to restaurants they already know, to avoid wasting money on food they might not like. | They ask a friend who already ate there, they look for the restaurant's Instagram, or they just walk in and decide in the moment, taking a risk with their limited budget. | Each restaurant profile in the app can show a photo menu with the price of each dish (added by the restaurant or by other students). This way, users can see exactly what they will get before walking there. |
+| When a group of friends wants to eat together, it's hard to find one place that fits everyone's budget, diet, and time. So they usually pick the easiest restaurant to agree on, even if it's not a good option for anyone. | One person chooses a place based on their own preference, the group votes informally on WhatsApp, or they just split up and eat in different places, losing the chance to eat together. | Add a "suggest for a group" button where one student picks how many friends are joining and their diet, budget and time range. The app then shows a short list of nearby restaurants that fit with that range so the group has easier options to choose. |
+
+### jj
+
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+|  |  |  |
+|  |  |  |
+
+### Felipe
+
+| Problem | Alternative | Solution |
+|---------|-------------|----------|
+| Students concentrate almost all their meals in the same two or three places and never discover other nearby options, because there is no single view of what else exists around campus. | They find new places only by chance: a friend mentions one or they walk past it | A map that shows all nearby options with student reviews left through QR codes, highlighting places the student has not tried yet |
+| Students arrive at the same restaurants during the same peak hours, so they find long lines or sold-out items and lose their break waiting or walking to another place. | They go anyway and wait, leave and try somewhere else on foot, or skip the meal and go back to class hungry. | The app tracks occupancy and reported waiting times per hour and suggests less crowded alternatives nearby at peak moments, so the student reaches a place |
 
 # 4. Context Canvas for the proposed solution
 <img width="1296" height="712" alt="ContextCanvas" src="https://github.com/user-attachments/assets/64be2f50-627e-4310-b94c-267527a5313c" />
