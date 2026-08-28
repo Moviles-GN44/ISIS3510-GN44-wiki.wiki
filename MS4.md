@@ -46,7 +46,7 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 | Problem | Alternative | Solution |
 |---------|-------------|----------|
-| Students concentrate almost all their meals in the same two or three places and never discover other nearby options, because there is no single view of what else exists around campus. | They find new places only by chance: a friend mentions one or they walk past it | A map that shows all nearby options with student reviews left through QR codes, highlighting places the student has not tried yet |
+| Students have only a few minutes between classes, so if the map takes too long to load the nearby options they abandon the app and go back to deciding on their own. | They close the app and walk to the place they already know, or ask a friend over WhatsApp while the screen is still loading. | Measure loading times and abandonment inside the app, and cache the options closest to the student's current building so results appear immediately when the map opens.|
 | Students arrive at the same restaurants during the same peak hours, so they find long lines or sold-out items and lose their break waiting or walking to another place. | They go anyway and wait, leave and try somewhere else on foot, or skip the meal and go back to class hungry. | The app tracks occupancy and reported waiting times per hour and suggests less crowded alternatives nearby at peak moments, so the student reaches a place |
 
 # 4. Context Canvas for the proposed solution
@@ -55,13 +55,14 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 # 5. business question
 ## Type 1 Questions
-- **Felipe:** How many different dining options does a student actually visit in a month, and what share of their meals is concentrated in the same two or three places?
+- **Felipe:**At which times of the day should the app suggest alternative restaurants to students, so that demand is spread out and fewer students arrive at places with long lines or sold-out items?
 ## Type 2 Questions
 - **Catalina:** Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences?
 - **Karin:** What percentage of students check a restaurant's photo menu before deciding to go, compared to those who go without checking it first?
 
 ## Type 3 Questions
 - **Catalina:** Which functionalities of the app are used least frequently when students are deciding where to eat?
-- **Felipe:** At which times of the day should the app suggest alternative restaurants to students, so that demand is spread out and fewer students arrive at places with long lines or sold-out items?
 - **Karin:** How often is the suggest for a group feature used compared to individual searches when students are deciding where to eat?
+## Type 4 Questions
+- **Felipe:** At which times of the day should the app suggest alternative restaurants to students, so that demand is spread out and fewer students arrive at places with long lines or sold-out items?
 # 6. VD Map
