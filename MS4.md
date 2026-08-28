@@ -13,7 +13,7 @@ This causes students to waste time during their breaks, arrive at places with lo
 <img width="1100" height="1150" alt="analyticsPersona drawio" src="https://github.com/user-attachments/assets/68835778-d4de-4677-8d6d-a5bde806a854" />
 
 # 3. PAS
-### Cata
+### Catalina
 
 | Problem | Alternative | Solution |
 |---------|-------------|----------|
