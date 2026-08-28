@@ -39,8 +39,8 @@ This causes students to waste time during their breaks, arrive at places with lo
 
 | Problem | Alternative | Solution |
 |---------|-------------|----------|
-|  |  |  |
-|  |  |  |
+|  Students often do not know whether a restaurant accepts their preferred payment method, so they may arrive without enough cash or be unable to pay conveniently.| They carry extra cash, ask at the restaurant when they arrive, or choose the same places they already know accept their payment method. | Show accepted payment methods for every restaurant, including cash, cards, and digital wallets, so students can choose confidently before walking there. |
+| Students with allergies or strict dietary needs struggle to know whether meals contain ingredients they must avoid. | They ask restaurant staff directly, avoid unfamiliar meals, or bring food from home to reduce the risk. | Include detailed ingredient and allergen information, plus filters for dietary restrictions such as vegetarian, vegan, gluten-free, and lactose-free options. |
 
 ### Felipe
 
