@@ -124,7 +124,7 @@ For our team, at least **five different empathy maps** will be included.
 
 
 ### Empathy Map 3 Felipe Boada
-<img width="1240" height="1748" alt="EMPATHY MAP" src="https://github.com/user-attachments/assets/5930d9de-3607-472d-bd02-5ee6508eafda" />
+<img width="976" height="818" alt="EMPATHY MAP" src="https://github.com/user-attachments/assets/5930d9de-3607-472d-bd02-5ee6508eafda" />
 
 
 
