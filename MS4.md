@@ -10,7 +10,7 @@ This causes students to waste time during their breaks, arrive at places with lo
 [Nombre de la app] is a mobile app for students that centralizes dining options on and near campus. The app displays restaurants on a map, allows users to filter them by price, location relative to a building, and preferences, and provides relevant information to help users make an informed decision. It also fosters a sense of community by allowing users to leave reviews using a QR code and share restaurant details on social media.
 
 # 2. analytic persona 
-<img width="1100" height="1150" alt="analyticsPersona drawio" src="https://github.com/user-attachments/assets/68835778-d4de-4677-8d6d-a5bde806a854" />
+<img width="1100" height="1100" alt="analyticsPersona drawio" src="https://github.com/user-attachments/assets/68835778-d4de-4677-8d6d-a5bde806a854" />
 
 # 3. PAS
 ### Catalina
