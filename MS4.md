@@ -67,3 +67,4 @@ Uniandes Food is a mobile app for students that centralizes dining options on an
 ## Type 4 Questions
 - **Felipe:** At which times of the day should the app suggest alternative restaurants to students, so that demand is spread out and fewer students arrive at places with long lines or sold-out items?
 # 6. VD Map
+<img width="1990" height="1040" alt="VDMAP drawio" src="https://github.com/user-attachments/assets/5f74e39e-59cb-46db-a45a-6c668df27b26" />
