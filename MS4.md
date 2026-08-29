@@ -59,7 +59,8 @@ Uniandes Food is a mobile app for students that centralizes dining options on an
 ## Type 2 Questions
 - **Catalina:** Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences?
 - **Karin:** What percentage of students check a restaurant's photo menu before deciding to go, compared to those who go without checking it first?
-
+- **Samuel:** What is the completion rate of users scanning a QR code at a physical location to leave a review versus users searching manually to leave a review?
+- **Samuel:** How much time on average does a student spend setting up filters (price, distance, dietary) before finally selecting a restaurant profile?
 ## Type 3 Questions
 - **Catalina:** Which functionalities of the app are used least frequently when students are deciding where to eat?
 - **Karin:** How often is the suggest for a group feature used compared to individual searches when students are deciding where to eat?
