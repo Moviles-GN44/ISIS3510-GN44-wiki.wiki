@@ -168,8 +168,19 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 
 ## 4.1 Prospective Persona 1
 
-⚠️
+<img width="1522" height="1672" alt="Persona Template drawio (1)" src="https://github.com/user-attachments/assets/b01b61e6-2031-4438-bccf-2dea8e4cc51d" />
 
+### Description
+* **Profile & Demographics:** An undergraduate university student (aged 18–23) on a limited student budget who views lunchtime as a vital social anchor in their daily academic routine. They enjoy organizing group meals and discovering new food experiences with friends.
+* **Goals & Motivations:** 
+  * *Wants Variety & Quality:* Strives to discover hidden culinary gems around campus and avoid generic low-quality fast food, placing high trust in authentic student word-of-mouth rather than commercial advertising.
+  * *Wants Quick & Frictionless Dining:* Needs food spots located conveniently close to class buildings to avoid wasting limited break times in long peak-hour queues.
+* **Pain Points & Frustrations:**
+  * Fear of crime and insecurity when walking to secluded or unfamiliar food spots.
+  * Encountering unexpectedly high prices at hidden spots without prior budget warnings.
+  * Wasting valuable study breaks searching across fragmented social media channels (Instagram/TikTok).
+  * Frustration when group plans fall apart due to inaccurate menu or scheduling information.
+* **Environment & Tech Literacy:** A tech-savvy digital native and early adopter who relies heavily on mobile apps, GPS mapping, digital wallets (Nequi/Daviplata), and social platforms to coordinate daily campus activities via smartphone and laptop.
 
 ## 4.2 Prospective Persona 2
 
@@ -209,7 +220,20 @@ Together, these observations reinforce the selected problem: students need a fas
 
 ## 5.2 Empathy Map – Samuel Mauricio Carrillo
 
-⚠️
+<img width="1414" height="2000" alt="Emphaty Map Template" src="https://github.com/user-attachments/assets/b68da8c4-8653-4b02-b4a9-40a1e0c60809" />
+
+### Description
+This empathy map represents a university student who seeks culinary variety and enjoys social food experiences, but finds their choices heavily restricted by distance, student budget constraints, and concerns regarding campus security.
+
+The **Thinks** section reveals the student's internal dilemma: they feel exhausted by eating the exact same meals every week, worry about wasting their tight budget on unverified hidden spots, and fear having their academic equipment (backpack/laptop) stolen if they walk to distant, secluded areas around campus.
+
+The **Sees** section captures their daily visual environment: the same four repetitive food spots right outside their primary study building, friend recommendations and food stories on Instagram that lack clear price tags or exact locations, and distant food stalls that appear uncertain or lack visible menus.
+
+The **Feels** section reflects emotional pain points: anxiety and hypervigilance regarding physical safety when venturing beyond familiar university zones, boredom and frustration with an "autopilot" eating routine, and immediate relief whenever they secure an affordable, tasty, and safe meal close to their lecture halls.
+
+The **Does** section highlights current coping behaviors: sticking to known spots out of convenience, relying heavily on direct word-of-mouth from trusted friends, and actively refusing to walk to distant food areas unless accompanied or properly validated.
+
+Together with the identified **Pains** (fear of insecurity, hidden costs, wasted time searching social media) and **Gains** (centralized peer-reviewed directory, route safety awareness, budget transparency), this empathy map underscores the core value proposition of Uniandes Food: democratizing access to diverse dining options while eliminating distance and safety frictions.
 
 
 ## 5.3 Empathy Map – Felipe Boada
