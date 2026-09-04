@@ -82,7 +82,15 @@ The objective of Uniandes Food is to help students make faster and better-inform
 
 ## 1.3 Revenue Model
 
-⚠️
+Uniandes Food operates under a multi-sided platform business model designed to remain 100% free and frictionless for university students while monetizing through local food businesses, commercial partners, and institutional insights:
+1. **Featured Listings and Promoted Placements (Freemium for Vendors):**
+   * While basic registration, menu display, and QR reviews are completely free for all campus food establishments, restaurants can purchase monthly featured placements on the map and top positions in search/filter results to increase student foot traffic during low-demand hours.
+2. **Promotional Banners and Student Deals:**
+   * Local restaurants can sponsor exclusive student discounts, combo promotions, or flash deals highlighted on the home screen feed, paying a small flat fee or cost-per-click (CPC) for targeted impressions within the campus geofence.
+3. **B2B Market Analytics and Demand Reports:**
+   * Aggregated, anonymized student demand data (peak dining hours, high-demand food categories, underserved dietary preferences, and price sensitivities) can be packaged into periodic market intelligence reports sold to local restaurants to help them optimize their inventory, staffing, and pricing strategies.
+4. **Sponsored Food Pop-Up Fairs:**
+   * The platform can partner with university student councils or local culinary brands to sponsor rotating food events or "pop-up stalls" on campus, charging a vendor registration commission for providing digital visibility, pre-orders, and promotional marketing.
 
 
 ## 1.4 Value Proposition
