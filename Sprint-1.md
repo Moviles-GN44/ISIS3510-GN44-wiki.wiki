@@ -257,6 +257,21 @@ Together with the identified **Pains** (fear of insecurity, hidden costs, wasted
 
 <img width="1414" height="2000" alt="EMPATHY MAP" src="https://github.com/user-attachments/assets/5930d9de-3607-472d-bd02-5ee6508eafda" />
 
+### Description
+
+This empathy map describes a university student who has very little time between classes and has to decide where to eat in windows of about fifteen or twenty minutes. What matters most to this student is not price or variety, but speed and knowing what to expect.
+
+In the Thinks section, the student is basically doing math against the clock. Fifteen minutes is not enough to gamble on a line, so the thoughts revolve around wanting to know in advance which places are empty. There is also a resigned idea here: if it comes down to eating well or getting to class on time, class wins. One of the thoughts sums it up well, saying that if there is a line, the break is already gone.
+
+The Sees section covers what the student actually notices around campus. Lines form at exactly the wrong moment, during the class change. Classmates end up eating standing up or while walking to the next building. The fast-food stalls closest to the classrooms are always the most packed ones. The overall picture is people rushing between buildings trying to find something before the bell.
+
+The Feels section is where the cost of all this shows up. There is anxiety when the clock is running and the line has not moved, frustration at ending up with something unhealthy just because it was the fast option, and relief on the days when an empty spot appears. What stands out is that the uncertainty about the wait bothers the student more than being hungry.
+
+The Does section shows how the student copes right now. They go to the closest place without comparing anything, ask a classmate to hold their spot, and sometimes just skip the meal when nothing quick is available. The end result is eating whatever turns up first, which is usually not what they wanted.
+
+The pains all come from the same place: no visibility. The student cannot know how long a line is before leaving the classroom, walks to places that turn out to be full, cannot compare options quickly, skips meals, and shows up late. The gains are the other side of that coin: knowing the wait beforehand, seeing nearby options ordered by how long they take, and deciding in a few seconds instead of walking around to check.
+
+All of this points back to the same problem. Students need real-time information about wait times and availability nearby so they can make a decision that actually fits the time they have.
 
 ## 5.4 Empathy Map – Karin Guerrero
 
