@@ -245,6 +245,20 @@ Together with the identified **Pains** (fear of insecurity, hidden costs, wasted
 
 <img width="1196" height="1315" alt="image" src="https://github.com/user-attachments/assets/4834e21f-e77e-4a61-bf0d-73c75d91ba1b" />
 
+### Description
+
+This empathy map represents a university student with strict dietary restrictions (such as being vegan or having food allergies) who faces the daily challenge of finding safe and suitable food options on campus.
+
+The Thinks section reflects the student's constant worry about what food is actually made of, their wish for more plant-based protein options instead of just meat-based meals with the meat removed, and their need to find a trustworthy place to eat so they don't get sick before their next class.
+
+The Sees section shows the external conditions the student notices around campus: staff who don't always seem sure how the food was prepared, the same two "safe" options every day without much variety, the risk of cross-contamination at salad bars or self-service areas, and menus that don't list all the ingredients or show allergen icons.
+
+The Feels section captures the emotional toll this situation causes. The student feels frustrated by the lack of clear labeling on food sold on campus, stressed when staff seem annoyed by their detailed questions, and relieved and loyal when they find a place that truly understands their needs.
+
+Finally, the Does section shows the behaviors the student uses to cope with the problem. They ask staff very specific questions about oils and broths before paying, stick rigidly to the one or two restaurants they already trust, and obsessively read ingredient labels on packaged snacks.
+
+Students with dietary restrictions need clear, standardized information regarding allergens and ingredients and safe food options, as well as to avoid spending the time and energy required to determine where they can eat safely.
+
 ## 5.5 Empathy Map – Juan José Ortiz
 
 ⚠️
