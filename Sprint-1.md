@@ -236,7 +236,7 @@ Together, these observations reinforce the selected problem: students need a fas
 
 **Which screens or features of Uniandes Food have the highest average loading time during use?**
 
-### BQ2
+### BQ2 - Felipe
 
 ⚠️
 
@@ -279,14 +279,14 @@ Together, these observations reinforce the selected problem: students need a fas
 **How often is the "Suggest for a Group" feature used compared with individual searches when students are deciding where to eat?**
 
 
-### BQ9
+### BQ9 - Juan José
 
 ⚠️
 
 
-### BQ10
+### BQ10 - Samuel
 
-⚠️
+**How often do students filter dining options by 'proximity to a specific university building' (e.g., RGD, ML) compared to generic GPS radius filtering, and should building-based filtering be set as the default view?**
 
 
 ---
@@ -307,7 +307,7 @@ Together, these observations reinforce the selected problem: students need a fas
 
 ## 6.5 Type 5 Questions
 
-### BQ13
+### BQ13 - Juan José
 
 ⚠️
 
