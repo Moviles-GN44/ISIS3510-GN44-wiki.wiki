@@ -293,7 +293,7 @@ Students with dietary restrictions need clear, standardized information regardin
 
 ### BQ2 - Felipe
 
-⚠️
+**How long does the map take to load nearby dining options, and what percentage of students close the app before the results finish loading?**
 
 
 ---
