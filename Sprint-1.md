@@ -168,7 +168,7 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 
 ## 4.1 Prospective Persona 1
 
-<img width="1522" height="1672" alt="Persona Template drawio (1)" src="https://github.com/user-attachments/assets/b01b61e6-2031-4438-bccf-2dea8e4cc51d" />
+<img width="1183" height="1329" alt="Persona Template drawio (1)" src="https://github.com/user-attachments/assets/b01b61e6-2031-4438-bccf-2dea8e4cc51d" />
 
 ### Description
 * **Profile & Demographics:** An undergraduate university student (aged 18–23) on a limited student budget who views lunchtime as a vital social anchor in their daily academic routine. They enjoy organizing group meals and discovering new food experiences with friends.
