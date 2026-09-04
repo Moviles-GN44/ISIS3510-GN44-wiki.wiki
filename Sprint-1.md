@@ -347,15 +347,23 @@ Together, these observations reinforce the selected problem: students need a fas
 | **System Response** | The application identifies the restaurant linked to the QR code, opens its review form, allows the student to submit a rating and comments, and adds the review to the restaurant profile after successful submission. |
 | **Execution Context** | The student has just finished eating at the restaurant and wants to share their experience with other university students. The QR code is physically available at the establishment and provides direct access to the correct restaurant profile. |
 
+## Samuel Carrillo – Functional Scenarios
 
-## Functional Scenario 3
+### Functional Scenario 3 – Filter Restaurants by Proximity to a Specific Campus Building and Price
 
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** | A student currently in the RGD building selects "RGD" as their reference building, sets a maximum walking time filter of "under 5 minutes", and sets a price filter of "< $15,000 COP". |
+| **System Response** | The application filters all registered restaurants, recalculates the walking distance relative to the selected building, and displays nearby options meeting the budget criteria along with their estimated walking duration and menu status. |
+| **Execution Context** | The student has a short 20-minute break between lectures and needs to grab lunch quickly without walking long distances or exceeding their daily student budget. |
 
+### Functional Scenario 4 – Consult Verified Student Reviews and Portion Photos Before Walking to an Unfamiliar Spot
 
-## Functional Scenario 4
-
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** | A student discovers an unfamiliar food option on the map and taps its profile to inspect peer ratings, verified student reviews, and real dish photos uploaded by classmates. |
+| **System Response** | The application displays the restaurant profile with verified student reviews, photo previews of meal portions, accepted payment methods, and an average student safety and price rating for the surrounding area. |
+| **Execution Context** | The student wants to break their usual food routine and try something new, but is hesitant to walk blindly without social validation and certainty about prices and meal quality. |
 
 
 ## Functional Scenario 5
@@ -416,14 +424,29 @@ Together, these observations reinforce the selected problem: students need a fas
 | **System Reaction** | The application should continue responding without becoming unavailable or significantly delaying the main user flow. Restaurant lists, map results, and essential information should remain accessible, while less critical updates may be temporarily delayed or served from cached data if necessary. |
 
 
-## Quality Scenario 3
 
-⚠️
+## Samuel Carrillo – Quality Scenarios
+
+### Quality Scenario 3 – Degraded GPS Accuracy Inside University Concrete Buildings and Basements
+
+| Element | Description |
+|---|---|
+| **Scenario Name** | Degraded GPS Accuracy in Indoor Campus Environments |
+| **Quality Attributes** | Usability, Fault Tolerance, Robustness |
+| **App Status and Context** | A student is studying in a campus basement (e.g., Mario Laserna or RGD basement) where GPS satellite precision is weak or unavailable, attempting to locate nearby dining spots. |
+| **Changes in the Context** | The mobile device's GPS signal is lost or returns highly inaccurate coordinates due to heavy concrete interference. |
+| **System Reaction** | The application detects degraded GPS accuracy, prevents erratic map repositioning, and prompts the user with a quick manual selector to choose their current university building, ensuring nearby dining results remain instantly relevant. |
 
 
-## Quality Scenario 4
 
-⚠️
+### Quality Scenario 4 – High Concurrency of QR Code Reviews and Photo Submissions During Peak Lunch Hours
+| Element | Description |
+|---|---|
+| **Scenario Name** | Concurrent Review and Photo Submissions at Peak Lunch Time |
+| **Quality Attributes** | Scalability, Performance, Data Integrity |
+| **App Status and Context** | Uniandes Food is operating during peak lunch hours (12:30 PM - 1:30 PM) when hundreds of students are simultaneously finishing meals and scanning QR codes to submit reviews and photos. |
+| **Changes in the Context** | A sudden spike of concurrent write requests (text reviews, star ratings, and photo uploads) hits the backend server within a short timeframe. |
+| **System Reaction** | The application provides immediate optimistic feedback on the student's screen, queues image compression and uploads asynchronously in the background, and processes submissions reliably without app freezes, duplicate entries, or HTTP 500 server crashes. |
 
 
 ## Quality Scenario 5
