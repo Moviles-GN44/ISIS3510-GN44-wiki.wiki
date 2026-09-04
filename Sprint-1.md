@@ -255,7 +255,7 @@ Together with the identified **Pains** (fear of insecurity, hidden costs, wasted
 
 ## 5.3 Empathy Map – Felipe Boada
 
-⚠️
+<img width="1414" height="2000" alt="EMPATHY MAP" src="https://github.com/user-attachments/assets/5930d9de-3607-472d-bd02-5ee6508eafda" />
 
 
 ## 5.4 Empathy Map – Karin Guerrero
