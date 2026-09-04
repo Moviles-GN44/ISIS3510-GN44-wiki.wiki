@@ -294,7 +294,9 @@ Students with dietary restrictions need clear, standardized information regardin
 
 ## 5.5 Empathy Map – Juan José Ortiz
 
-⚠️
+
+<img width="1166" height="1315" alt="image" src="https://github.com/user-attachments/assets/52af10bd-685b-457a-8d93-de1265dfeeec" />
+
 
 
 ---
