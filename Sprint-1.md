@@ -186,6 +186,15 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 
 <img width="1183" height="1329" alt="image" src="https://github.com/user-attachments/assets/1eab41d5-76b4-4292-9b62-1cfb012e5d4a" />
 
+### Description
+Daniela Torres is a 21-year-old vegan university student with food allergies and a busy schedule who eats on campus every day.
+
+Her main goal is to eat safely and confidently, without constantly worrying about hidden ingredients or cross-contamination. This is hard because most campus menus don't list ingredients or allergens, and staff often aren't sure how food was prepared — so she relies on a short list of trusted restaurants, double-checks every order, and reads labels obsessively.
+
+Her key pain points are accidental allergen exposure, the high cost of specialized food, feeling excluded when friends pick places with no options for her, and wasting time questioning staff. What she wants most is an app to filter food by dietary restriction, plus staff trained on cross-contamination.
+
+She's tech-comfortable and mainly uses her smartphone and laptop.
+
 
 ## 4.3 Prospective Persona 3
 <img width="1183" height="1329" alt="persona 3" src="https://github.com/user-attachments/assets/d66ebe03-ecb1-4387-8f90-1d7894557eb7" />
@@ -194,6 +203,14 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 ## 4.4 Analytics Persona
 
 <img width="1522" height="1537" alt="image" src="https://github.com/user-attachments/assets/68e3b949-e1fc-492f-a71d-ab4f012658fa" />
+
+### Description
+
+Mateo Rincón is a Product Manager with a Business Administration background, middle-class and a private university graduate who is active in tech and startup circles.
+
+His main goal is to understand how students actually use the app so he can prove and grow its value. This is hard because restaurant information comes from scattered sources instead of one system, wait-time data is limited to self-reported QR reviews, and he can't easily tell whether long lines come from bad schedule info or unpredictable student behavior so he relies on whatever analytics and reviews he can gather to guide decisions.
+
+His key pain points are not knowing which filters and restaurants students really use, seeing students view a restaurant on the map but never follow through with a visit or review, and struggling to measure real demand when he doesn't know why students skip certain places. What he wants most is solid analytics on student behavior and restaurant visits, both to bring on new restaurant partners with real data and to show investors the app genuinely saves students time.
 
 ---
 
@@ -404,14 +421,23 @@ Students with dietary restrictions need clear, standardized information regardin
 | **Execution Context** | The student wants to break their usual food routine and try something new, but is hesitant to walk blindly without social validation and certainty about prices and meal quality. |
 
 
-## Functional Scenario 5
+## Karin Guerrero – Functional Scenarios
+### Functional Scenario 5 – Filter Restaurants by Dietary Restrictions and Allergen Information
 
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** | A student with dietary restrictions (e.g., vegan, gluten-free, or with food allergies) opens Uniandes Food, activates the "dietary restrictions" filter, and selects the specific restrictions and allergens they need to avoid. |
+| **System Response** | The application filters out restaurants whose menus do not offer compatible options, highlights dishes that match the selected restrictions on each remaining restaurant profile, and flags menu items where allergen information is incomplete or unavailable. |
+| **Execution Context** | The student is on campus, has a short time before their next class, and needs to avoid the stress and health risk of guessing whether a restaurant can safely accommodate their diet. |
 
 
-## Functional Scenario 6
+### Functional Scenario 6 – Check a Restaurant's Opening Hours Before Walking There
 
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** | A student taps on a restaurant on the map to check if it is currently open. |
+| **System Response** | The application shows the restaurant's opening hours and whether it is open or closed at that moment. |
+| **Execution Context** | The student is deciding where to go and wants to avoid walking to a restaurant that turns out to be closed. |
 
 
 ## Functional Scenario 7
@@ -487,14 +513,27 @@ Students with dietary restrictions need clear, standardized information regardin
 | **System Reaction** | The application provides immediate optimistic feedback on the student's screen, queues image compression and uploads asynchronously in the background, and processes submissions reliably without app freezes, duplicate entries, or HTTP 500 server crashes. |
 
 
-## Quality Scenario 5
+## Karin Guerrero – Quality Scenarios
 
-⚠️
+### Quality Scenario 5 – Low Battery Mode
 
+| Element | Description |
+|---|---|
+| **Scenario Name** | Reduced Functionality Under Low Battery Conditions |
+| **Quality Attributes** | Performance, Resilience |
+| **App Status and Context** | A student is using Uniandes Food near the end of the day, and their phone battery is critically low after a full day of classes. |
+| **Changes in the Context** | The phone enters low-power/battery-saving mode, restricting background processes and reducing available resources for the app. |
+| **System Reaction** | The application detects the low battery state, reduces non-essential background activity (such as live location updates and image pre-loading), keeps core features (search, filters, restaurant info) responsive, and avoids crashing or freezing due to resource constraints. |
 
-## Quality Scenario 6
+### Quality Scenario 6 – Accessibility for Students with Visual Impairments
 
-⚠️
+| Element | Description |
+|---|---|
+| **Scenario Name** | Screen Reader Compatibility While Browsing Restaurant Options |
+| **Quality Attributes** | Accessibility, Usability |
+| **App Status and Context** | A student with a visual impairment is using a screen reader on their phone to navigate Uniandes Food and find a restaurant that fits their dietary needs and available time. |
+| **Changes in the Context** | The student moves through filters, restaurant cards, and menu details using voice navigation instead of visual interaction.|
+| **System Reaction** | The application adds clear labels and descriptions to all buttons, filters, and icons so the screen reader can read them, keeps the reading order simple and logical, and gives sound feedback when the student does something, like applying a filter or placing an order. |
 
 
 ## Quality Scenario 7
