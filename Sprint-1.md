@@ -165,7 +165,7 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 
 ## 4.2 Prospective Persona 2
 
-⚠️
+<img width="1183" height="1329" alt="image" src="https://github.com/user-attachments/assets/1eab41d5-76b4-4292-9b62-1cfb012e5d4a" />
 
 
 ## 4.3 Prospective Persona 3
@@ -174,8 +174,7 @@ The Analytics Persona, Mateo Rincón, represents a stakeholder who uses applicat
 
 ## 4.4 Analytics Persona
 
-⚠️
-
+<img width="1522" height="1537" alt="image" src="https://github.com/user-attachments/assets/68e3b949-e1fc-492f-a71d-ab4f012658fa" />
 
 ---
 
@@ -212,8 +211,7 @@ Together, these observations reinforce the selected problem: students need a fas
 
 ## 5.4 Empathy Map – Karin Guerrero
 
-⚠️
-
+<img width="1196" height="1315" alt="image" src="https://github.com/user-attachments/assets/4834e21f-e77e-4a61-bf0d-73c75d91ba1b" />
 
 ## 5.5 Empathy Map – Juan José Ortiz
 
