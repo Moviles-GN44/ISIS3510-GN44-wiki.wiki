@@ -369,9 +369,9 @@ Students with dietary restrictions need clear, standardized information regardin
 **At which times of the day should the app suggest alternative restaurants to students so that demand is distributed and fewer students arrive at places with long lines or unavailable items?**
 
 
-### BQ12
+### BQ12 - Felipe
 
-⚠️
+**Which food categories and dietary preferences are most demanded by students but least covered by the restaurants currently registered in the app?**
 
 
 ---
@@ -455,15 +455,23 @@ Students with dietary restrictions need clear, standardized information regardin
 | **System Response** | The application shows the restaurant's opening hours and whether it is open or closed at that moment. |
 | **Execution Context** | The student is deciding where to go and wants to avoid walking to a restaurant that turns out to be closed. |
 
+## Felipe Boada - Functional Scenarios
+### Functional Scenario 7 - Receive an Alternative When the Chosen Restaurant Is Congested
 
-## Functional Scenario 7
+| Element | Description |
+|---|---|
+| **User Action** | A student taps a restaurant on the map and indicates they are heading there before their next class. |
+| **System Response** | The application detects that the restaurant is in a congestion peak for that hour, warns the student that the expected wait exceeds the time they have left, and proposes two nearby alternatives with shorter expected waits, showing for each one the walking time from the student's current building. |
+| **Execution Context** | It is class-change hour, the student has around twenty minutes, and the place they picked is the one everyone goes to at that time. |
 
-⚠️
 
+### Functional Scenario 8 - Share a Restaurant with a Friend Outside the App
 
-## Functional Scenario 8
-
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** | A student finds a restaurant that fits what their group is looking for and uses the share option on the restaurant profile. |
+| **System Response** | The application generates a link containing the restaurant name, its location on campus, price range, and current opening status, and hands it to the phone's native share sheet so the student can send it through WhatsApp, Instagram, or any other installed application. |
+| **Execution Context** | The group is coordinating lunch through WhatsApp and one member wants the others to see the same information instead of describing the place in words. |
 
 
 ## Functional Scenario 9
@@ -551,15 +559,27 @@ Students with dietary restrictions need clear, standardized information regardin
 | **Changes in the Context** | The student moves through filters, restaurant cards, and menu details using voice navigation instead of visual interaction.|
 | **System Reaction** | The application adds clear labels and descriptions to all buttons, filters, and icons so the screen reader can read them, keeps the reading order simple and logical, and gives sound feedback when the student does something, like applying a filter or placing an order. |
 
+## Felipe Boada - Quality Scenarios
+### Quality Scenario 7
 
-## Quality Scenario 7
+| Element | Description |
+|---|---|
+| **Scenario Name** | Damaged, Unreadable or Tampered QR Code |
+| **Quality Attributes** | Fault Tolerance, Data Integrity, Usability |
+| **App Status and Context** | A student finishes eating at a participating restaurant and opens the scanner to leave a review through the QR code displayed at the establishment. |
+| **Changes in the Context** | The printed code is scratched, poorly lit, partially covered, or has been replaced by a sticker pointing to a different restaurant. |
+| **System Reaction** | The application should fail explicitly instead of opening a wrong review form. If the code cannot be decoded after a few seconds it offers a manual search restricted to restaurants near the student's current position; if the code decodes but does not correspond to a registered establishment, or the student's location does not match the restaurant it points to, the review is rejected and the incident is logged for the operations team. |
 
-⚠️
 
+### Quality Scenario 8
 
-## Quality Scenario 8
-
-⚠️
+| Element | Description |
+|---|---|
+| **Scenario Name** | Protection of Student Location and Behavioral Data |
+| **Quality Attributes** | Security, Privacy, Compliance |
+| **App Status and Context** | The application collects location and interaction events to recommend nearby restaurants and to build the aggregated demand reports sold to restaurant partners. |
+| **Changes in the Context** | The student sends the app to the background or denies the location permission, and a restaurant partner requests the demand data of their establishment. |
+| **System Reaction** | The application stops requesting location as soon as it goes to the background, keeps working with a manually selected building when the permission is denied, and exposes data to partners only in aggregated and anonymized form. Any group small enough to identify a single student is suppressed from the report. |
 
 
 ## Quality Scenario 9
