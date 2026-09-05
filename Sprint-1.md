@@ -402,13 +402,11 @@ Which payment methods do the restaurants around campus actually accept, and how 
 # 7. VD Map
 
 <p align="center">
-  <a href="[URL_DE_TU_IMAGEN_AQUI](https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab)">
-    <img src="[URL_DE_TU_IMAGEN_AQUI](https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab)" alt="Uniandes Food - Visualization Data Map" width="100%">
+  <a href="https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab">
+    <img src="https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab" alt="Uniandes Food - Visualization Data Map" width="100%">
   </a>
 </p>
 <p align="center"><em>(Click on the image to view in full resolution)</em></p>
-<img width="1800" height="1272" alt="VDMAP drawio (1) drawio" src="https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab" />
-
 
 
 ---
