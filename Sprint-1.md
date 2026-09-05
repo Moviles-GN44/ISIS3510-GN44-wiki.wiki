@@ -401,7 +401,8 @@ Which payment methods do the restaurants around campus actually accept, and how 
 
 # 7. VD Map
 
-⚠️
+<img width="2000" height="1272" alt="VDMAP drawio (1) drawio" src="https://github.com/user-attachments/assets/f258ae30-78a0-4d5e-ae9a-3bf04a543fab" />
+
 
 
 ---
