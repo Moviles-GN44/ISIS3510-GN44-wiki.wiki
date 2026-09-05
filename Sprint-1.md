@@ -627,4 +627,4 @@ System Reaction | The system should allow authorized administrators to create or
 
 # 10. Ethics Video
 
-⚠️
+https://youtu.be/EOIlo6P_7kw
