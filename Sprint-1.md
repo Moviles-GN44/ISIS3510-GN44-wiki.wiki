@@ -354,8 +354,7 @@ Students with dietary restrictions need clear, standardized information regardin
 
 ### BQ9 - Juan José
 
-⚠️
-
+How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most?
 
 ### BQ10 - Samuel
 
@@ -382,7 +381,7 @@ Students with dietary restrictions need clear, standardized information regardin
 
 ### BQ13 - Juan José
 
-⚠️
+Which payment methods do the restaurants around campus actually accept, and how far is that from the methods students say they prefer to use?
 
 
 ### BQ14
