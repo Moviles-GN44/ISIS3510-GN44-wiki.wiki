@@ -499,7 +499,7 @@ Which payment methods do the restaurants around campus actually accept, and how 
 | Element | Description |
 |---|---|
 | **User Action** |A student notices that a restaurant profile shows an outdated menu price or incorrect opening hour and selects the “Report outdated information” option. |
-| **System Response** | TThe application asks the student to select the incorrect information and optionally provide an update or a photo of the current menu. It records the report, reduces the confidence of the outdated information while it is pending verification, and notifies the restaurant administrator or moderation process to review it.|
+| System Response | The application asks the student to select the incorrect information and optionally provide an update or a photo of the current menu. It records the report and automatically sends an email notification to the restaurant administrator so they can review and update the restaurant profile.|
 | **Execution Context** | The student is comparing food options before class and needs trustworthy information because their budget and available time are limited.|
 
 
