@@ -392,7 +392,7 @@ How often do students use the allergen and dietary restriction filters compared 
 Which payment methods do the restaurants around campus actually accept, and how far is that from the methods students say they prefer to use?
 
 
-### BQ14
+### BQ14 - Samuel
 
 **How does dish photo loading latency (Type 1) affect the percentage of students who inspect photo menus before deciding (Type 2), and how does this correlate with overall profile view engagement across different food categories (Type 3)?**
 
