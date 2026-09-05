@@ -394,7 +394,7 @@ Which payment methods do the restaurants around campus actually accept, and how 
 
 ### BQ14
 
-⚠️
+**How does dish photo loading latency (Type 1) affect the percentage of students who inspect photo menus before deciding (Type 2), and how does this correlate with overall profile view engagement across different food categories (Type 3)?**
 
 
 ---
