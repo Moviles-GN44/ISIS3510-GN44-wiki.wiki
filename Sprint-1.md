@@ -298,6 +298,14 @@ Students with dietary restrictions need clear, standardized information regardin
 <img width="1166" height="1315" alt="image" src="https://github.com/user-attachments/assets/52af10bd-685b-457a-8d93-de1265dfeeec" />
 
 
+### Description
+This empathy map represents an undergraduate student who enjoys trying new food options around the university and has enough time and budget to do so, but lacks a reliable and centralized way to discover them.
+The Thinks section shows that the student would explore new restaurants more often if they knew where to look. They do not want to waste time or money visiting a place that turns out to be mediocre, and they feel uncertain about choosing a new option without reliable information.
+The Sees section reflects the student’s environment: classmates repeatedly return to the same familiar restaurants out of habit, while new places open nearby without receiving much attention because students do not know whether they are worth visiting.
+The Feels section captures a mixture of curiosity and frustration. The student feels restless and slightly bored with the limited options they already know, and frustrated that discovering something new depends mostly on word-of-mouth. However, they feel satisfied and excited when they happen to find a genuinely good new restaurant.
+The Does section shows that the student actively searches for new places during free time between classes, talks with friends to obtain recommendations, but still ends up eating at the same restaurants every day when no clear alternative is available.
+The main pains are the lack of a centralized directory of food options, limited access to trustworthy reviews and ratings, and the time wasted trying to discover places through informal channels. The main gains would be one app to browse all nearby food options, access to honest student reviews, and the ability to discover restaurants they have not tried before.
+
 
 ---
 
@@ -599,11 +607,10 @@ Which payment methods do the restaurants around campus actually accept, and how 
 Element | Description
 -- | --
 Scenario Name | Detection and Handling of Outdated Restaurant Information
-Quality Attributes | Information Quality, Reliability, Timeliness
+Quality Attributes | Information Quality, Modifiability
 App Status and Context | Uniandes Food displays restaurant profiles containing menus, prices, opening hours, dietary information, and estimated waiting times. Students rely on this information to choose where to eat within a limited break.
 Changes in the Context | A restaurant changes its prices, menu, or opening hours, but the information stored in the application has not been confirmed or updated for a defined period of time.
-System Reaction | The application should display the last verification date for relevant information and clearly label information that may be outdated. It should avoid presenting expired data as current, allow students to report inaccurate information, and prioritize verified updates when showing restaurant details.
-
+| System Reaction | The application should always display current and verified restaurant information. When a restaurant updates its prices, menu, opening hours, dietary information, or availability, the system must update the restaurant profile before showing that information to students in the map, search results, filters, and restaurant details. |
 
 
 ### Quality Scenario 10
