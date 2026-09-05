@@ -1,5 +1,7 @@
 # Sprint 1 – Solution Context and Design
 
+> **Project Management:** You can review our task tracking and team distribution on the [Sprint 1 Kanban Board (GitHub Projects)](https://github.com/users/mono15/projects/1/views/1).
+
 # 1. Problem, Proposed Solution, Revenue Model and Value Proposition
 
 ## 1.1 Problem Description
