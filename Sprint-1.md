@@ -475,14 +475,25 @@ Which payment methods do the restaurants around campus actually accept, and how 
 | **Execution Context** | The group is coordinating lunch through WhatsApp and one member wants the others to see the same information instead of describing the place in words. |
 
 
-## Functional Scenario 9
+# Juan Jose Ortiz Rouille - functional scenarios
+## Functional Scenario 9 
 
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** |A student finishes eating at a restaurant and scans the QR code displayed at the location to leave a review. |
+| **System Response** | The application opens the review form for that specific restaurant, confirms the student’s visit through the QR code, and allows them to rate the restaurant, comment on their experience, and confirm information such as prices, menu items, and waiting time. Once submitted, the review is marked as verified and becomes visible on the restaurant profile. |
+| **Execution Context** | The student is physically at the restaurant after lunch and wants to share reliable information with other students who are deciding whether to visit the place. |
+
 
 
 ## Functional Scenario 10
 
-⚠️
+| Element | Description |
+|---|---|
+| **User Action** |A student notices that a restaurant profile shows an outdated menu price or incorrect opening hour and selects the “Report outdated information” option. |
+| **System Response** | TThe application asks the student to select the incorrect information and optionally provide an update or a photo of the current menu. It records the report, reduces the confidence of the outdated information while it is pending verification, and notifies the restaurant administrator or moderation process to review it.|
+| **Execution Context** | The student is comparing food options before class and needs trustworthy information because their budget and available time are limited.|
+
 
 
 ---
@@ -582,16 +593,28 @@ Which payment methods do the restaurants around campus actually accept, and how 
 | **Changes in the Context** | The student sends the app to the background or denies the location permission, and a restaurant partner requests the demand data of their establishment. |
 | **System Reaction** | The application stops requesting location as soon as it goes to the background, keeps working with a manually selected building when the permission is denied, and exposes data to partners only in aggregated and anonymized form. Any group small enough to identify a single student is suppressed from the report. |
 
+## Juan Jose Ortiz Rouille - Quality Scenarios
+### Quality Scenario 9
 
-## Quality Scenario 9
+Element | Description
+-- | --
+Scenario Name | Detection and Handling of Outdated Restaurant Information
+Quality Attributes | Information Quality, Reliability, Timeliness
+App Status and Context | Uniandes Food displays restaurant profiles containing menus, prices, opening hours, dietary information, and estimated waiting times. Students rely on this information to choose where to eat within a limited break.
+Changes in the Context | A restaurant changes its prices, menu, or opening hours, but the information stored in the application has not been confirmed or updated for a defined period of time.
+System Reaction | The application should display the last verification date for relevant information and clearly label information that may be outdated. It should avoid presenting expired data as current, allow students to report inaccurate information, and prioritize verified updates when showing restaurant details.
 
-⚠️
 
 
-## Quality Scenario 10
+### Quality Scenario 10
 
-⚠️
-
+Element | Description
+-- | --
+Scenario Name | Adding New Dining Options Without Releasing a New App Version
+Quality Attributes | Modifiability, Maintainability, Deployability
+App Status and Context | Uniandes Food is operating normally and students use the map to discover food options on and near campus. A new restaurant opens, or an existing restaurant needs to update its profile information.
+Changes in the Context | An administrator needs to add the new restaurant—including its location, opening hours, price range, menu, dietary options, and QR code—or modify an existing profile.
+System Reaction | The system should allow authorized administrators to create or update the restaurant profile through a management interface. Once validated, the change should become available in the app map, search results, and filters without requiring students to download a new version of the application.
 
 ---
 
