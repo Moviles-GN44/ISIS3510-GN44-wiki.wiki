@@ -35,56 +35,15 @@ the establishments in order to access the review functionality.
 
 ### 1.3 Value Proposition
 
-⚠️ Final value proposition
-
-### 1.4 Differentiation from Existing Solutions
-
-⚠️ Final differentiation statement
-# 1. Value Proposition
-
-## 1.1 Problem Context
-
-During the previous micro-sprints, the team identified that university students
-have difficulty quickly identifying which food option best fits their available
-time, budget, location, dietary preferences and current needs because the
-relevant information is fragmented or difficult to access.
-
-Research from previous sprints also showed that students often rely on familiar
-places, recommendations from friends and social media, and may avoid exploring
-other options because of distance, price uncertainty, waiting times or lack of
-information.
-
-
-## 1.2 Selected Solution
-
-The selected solution is a mobile application focused on food options available
-on and around the university campus.
-
-The application centralizes these alternatives in an interactive map and allows
-students to explore them using information such as:
-
-- Price
-- Location
-- Distance
-- Dietary preferences
-- Availability
-- Waiting time
-- Reviews and ratings
-
-Students can also interact with restaurants through QR codes located at the
-establishments in order to access the review functionality.
-
-
-## 1.3 Value Proposition
-
 **Uniandes Food** is a context-aware campus dining platform designed for university students with limited break times and tight budgets. 
+
 Unlike generic maps and delivery services, our application provides a centralized, student-verified food directory that organizes dining options by walking time from specific campus buildings, real dish prices, verified student ratings, and dietary restrictions. 
+
 By eliminating distance uncertainty, price opacity, and fear of unsafe routes, Uniandes Food empowers students to make fast, reliable, and healthy food decisions within their daily academic schedule, while democratizing digital visibility for local campus food businesses without charging predatory commissions.
 
 ---
 
-
-## 1.4 Differentiation from Existing Solutions
+### 1.4 Differentiation from Existing Solutions
 
 | Dimension | Google Maps / Apple Maps | Delivery Apps (Rappi, Didi Food) | Social Media / Word-of-Mouth (Instagram, WhatsApp) | **Uniandes Food (Our Solution)** |
 |---|---|---|---|---|
