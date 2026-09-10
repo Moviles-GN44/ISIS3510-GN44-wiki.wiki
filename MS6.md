@@ -65,14 +65,14 @@ By eliminating distance uncertainty, price opacity, and fear of unsafe routes, U
 
 Our colour system was designed using a high-contrast, accessible palette (WCAG AA/AAA compliant) tailored for outdoor mobile visibility across campus:
 
-| Role | Colour Name | HEX Code | Preview | Usage in the Interface |
-|---|---|---|:---:|---|
-| **Primary Brand (Hero)** | Uniandes Amber | `#FFAA00` | 🟧 | Main CTA buttons, featured restaurant map pins, active navigation states, and promotion badges. |
-| **Primary Dark** | Shadow Grey | `#1E232A` | ⬛ | Top app bar, screen headings, secondary action buttons, and primary high-contrast typography. |
-| **Accent / Fresh** | Light Sea Green | `#2EC4B6` | 🟦 | Healthy and vegan filters, QR scan success confirmations, "Open Now" badges, and route lines. |
-| **Surface / Light Tint** | Lavender Blush | `#FCEFEF` | 🟪 | Soft card backgrounds, highlight badges, and modal container tints. |
-| **Background** | Pure Off-White | `#F8F9FA` | ⬜ | Main screen background to minimize glare under bright outdoor sunlight. |
-| **Card Surface** | Pure White | `#FFFFFF` | ⬜ | Restaurant cards, pop-ups, bottom sheets, and form inputs. |
+| Role | Colour Name | HEX Code | Usage in the Interface |
+|---|---|---|---|
+| **Primary Brand (Hero)** | Uniandes Amber | `#FFAA00` | Main CTA buttons, featured restaurant map pins, active navigation states, and promotion badges. |
+| **Primary Dark** | Shadow Grey | `#1E232A` | Top app bar, screen headings, secondary action buttons, and primary high-contrast typography. |
+| **Accent / Fresh** | Light Sea Green | `#2EC4B6` | Healthy and vegan filters, QR scan success confirmations, "Open Now" badges, and route lines. |
+| **Surface / Light Tint** | Lavender Blush | `#FCEFEF` | Soft card backgrounds, highlight badges, and modal container tints. |
+| **Background** | Pure Off-White | `#F8F9FA` | Main screen background to minimize glare under bright outdoor sunlight. |
+| **Card Surface** | Pure White | `#FFFFFF` | Restaurant cards, pop-ups, bottom sheets, and form inputs. |
 
 #### Semantic Status & Wait Times (Traffic Light Logic)
 To help students with 10–20 minute breaks make split-second decisions:
