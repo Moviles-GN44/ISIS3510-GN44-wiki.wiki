@@ -77,12 +77,22 @@ establishments in order to access the review functionality.
 
 ## 1.3 Value Proposition
 
-⚠️ Final value proposition
+**Uniandes Food** is a context-aware campus dining platform designed for university students with limited break times and tight budgets. 
+Unlike generic maps and delivery services, our application provides a centralized, student-verified food directory that organizes dining options by walking time from specific campus buildings, real dish prices, verified student ratings, and dietary restrictions. 
+By eliminating distance uncertainty, price opacity, and fear of unsafe routes, Uniandes Food empowers students to make fast, reliable, and healthy food decisions within their daily academic schedule, while democratizing digital visibility for local campus food businesses without charging predatory commissions.
+
+---
 
 
 ## 1.4 Differentiation from Existing Solutions
 
-⚠️ Final differentiation statement
+| Dimension | Google Maps / Apple Maps | Delivery Apps (Rappi, Didi Food) | Social Media / Word-of-Mouth (Instagram, WhatsApp) | **Uniandes Food (Our Solution)** |
+|---|---|---|---|---|
+| **Campus-Specific Context** | Generic city-wide search; does not understand university building boundaries. | Focuses on city delivery; not designed for quick walking breaks between classes. | Highly fragmented across individual accounts and group chats. | **Tailored specifically to the campus perimeter and reference buildings (e.g., RGD, ML, Mario Laserna).** |
+| **Pricing & Menu Transparency** | Menus are often outdated, crowd-sourced from years ago, or completely missing. | Inflated dish prices with high delivery fees and service charges. | Photos often lack explicit price tags and portion sizes. | **Real-time, student-reported menus and verified dish pricing with no added fees.** |
+| **Time & Proximity Optimization** | Calculates driving/walking to street addresses, not indoor class transitions. | Takes 35–60 minutes for delivery; impossible for 15-minute class breaks. | Requires manual chatting and waiting for friends to reply. | **Filters options by walking duration (<5 min, <10 min) and estimated queue waiting times.** |
+| **Social Validation & Safety** | Generic global reviews; vulnerable to fake reviews. | Reviews focused strictly on delivery speed, not student dining experience. | High trust, but very slow and limited to close friends. | **Verified student peer reviews unlocked via physical in-store QR scans and route safety ratings.** |
+| **Dietary & Allergen Filtering** | Very limited dietary filters; no cross-contamination or ingredient warnings. | Focuses on commercial combos rather than specific student allergen safety. | Relies on asking restaurant staff directly upon arrival. | **Granular filters for vegetarian, vegan, lactose-free, and specific allergen warnings.** |
 
 ---
 
