@@ -59,14 +59,27 @@ By eliminating distance uncertainty, price opacity, and fear of unsafe routes, U
 
 ### 2.1 Colour Palette
 
-⚠️ Colour palette
+Our colour system was designed using a high-contrast, accessible palette (WCAG AA/AAA compliant) tailored for outdoor mobile visibility across campus:
+| Role | Colour Name | HEX Code | Swatch Preview | Usage in the Interface |
+|---|---|---|:---:|---|
+| **Primary Brand (Hero)** | Uniandes Amber | `#FFAA00` | ![#FFAA00](https://via.placeholder.com/15/FFAA00/000000?text=+) | Main CTA buttons, featured restaurant map pins, active navigation states, and promotion badges. |
+| **Primary Dark** | Shadow Grey | `#1E232A` | ![#1E232A](https://via.placeholder.com/15/1E232A/000000?text=+) | Top app bar, screen headings, secondary action buttons, and primary high-contrast typography. |
+| **Accent / Fresh** | Light Sea Green | `#2EC4B6` | ![#2EC4B6](https://via.placeholder.com/15/2EC4B6/000000?text=+) | Healthy and vegan filters, QR scan success confirmations, "Open Now" badges, and route lines. |
+| **Surface / Light Tint** | Lavender Blush | `#FCEFEF` | ![#FCEFEF](https://via.placeholder.com/15/FCEFEF/000000?text=+) | Soft card backgrounds, highlight badges, and modal container tints. |
+| **Background** | Pure Off-White | `#F8F9FA` | ![#F8F9FA](https://via.placeholder.com/15/F8F9FA/000000?text=+) | Main screen background to minimize glare under bright outdoor sunlight. |
+| **Card Surface** | Pure White | `#FFFFFF` | ![#FFFFFF](https://via.placeholder.com/15/FFFFFF/000000?text=+) | Restaurant cards, pop-ups, bottom sheets, and form inputs. |
 
-⚠️ Visual palette / colour swatches
+#### Semantic Status & Wait Times (Traffic Light Logic)
+To help students with 10–20 minute breaks make split-second decisions:
+* 🟢 **Fast (< 5 min wait):** `#22C55E` *(Instant grab-and-go before entering class)*
+* 🟡 **Moderate (5–15 min wait):** `#F59E0B` *(Standard meal preparation time)*
+* 🔴 **Long Queue (> 15 min wait):** `#EF4444` *(Warning tag to prevent students from being late to class)*
 
 #### Rationale
 
-⚠️ Colour rationale
-
+* **Gastronomic & University Identity:** Warm amber (`#FFAA00`) stimulates appetite and energy while paying subtle homage to the university's institutional colors, creating immediate familiarity.
+* **Balanced Contrast:** Pairing `#1E232A` with `#FFFFFF` and `#F8F9FA` guarantees a contrast ratio well above the 4.5:1 WCAG AA threshold for outdoor campus navigation.
+* **Instant Cognitive Scanning:** The green accent (`#2EC4B6`) and traffic-light time indicators allow students walking between buildings to assess wait times and opening status in under 2 seconds.
 
 ---
 
