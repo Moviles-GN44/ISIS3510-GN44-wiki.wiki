@@ -90,20 +90,28 @@ To help students with 10–20 minute breaks make split-second decisions:
 
 ### 2.2 Fonts
 
-⚠️ Primary font
+* **Primary Font (Headings & Titles):** **Plus Jakarta Sans**
+* **Secondary Font (Body Text, Menus & Prices):** **Inter**
+* **Android Fallback Font:** `Roboto, sans-serif`
 
-⚠️ Secondary font if needed
+#### Typography Hierarchy
 
-⚠️ Typography hierarchy:
-- Titles
-- Subtitles
-- Body text
-- Labels / buttons
+| Level | Font | Size (sp) | Weight | Line Height | Usage in UI |
+|---|---|---|---|---|---|
+| **Display / Screen Title (H1)** | Plus Jakarta Sans | `26 sp` | ExtraBold (800) | `32 sp` | Main screen titles (*"What to eat today?"*). |
+| **Section Header (H2)** | Plus Jakarta Sans | `18 sp` | Bold (700) | `24 sp` | List titles (*"3 min away from ML"*). |
+| **Card / Restaurant Title (H3)** | Plus Jakarta Sans | `15 sp` | SemiBold (600) | `20 sp` | Restaurant names on cards, dish titles. |
+| **Body Text** | Inter | `14 sp` | Regular (400) | `21 sp` | Restaurant descriptions, student reviews. |
+| **Price Badges** | Inter | `16–18 sp` | Bold (700) | `20 sp` | Dish prices (`$14,500 COP`) for quick reading. |
+| **Caption / Metadata** | Inter | `12 sp` | Regular (400) | `16 sp` | Opening hours, distance in meters, payment tags. |
+| **Status Tags** | Inter | `11 sp` | Bold (700) | `14 sp` | Badges: `< 5 MIN`, `VEGAN`, `PROMO`. |
+| **Buttons / CTAs** | Plus Jakarta Sans | `14 sp` | SemiBold (600) | `16 sp` | "Apply Filters", "Scan QR Review", "View Menu". |
 
 #### Rationale
 
-⚠️ Font rationale
-
+* **Exclusion of Serif Fonts:** Serif fonts have small decorative lines at the ends of letters. On mobile screens and under outdoor campus sunlight, these lines blur together, making letters look cramped and causing students to misread characters (such as confusing a `u` with an `a`, or `rn` with `m`). Using pure Sans-Serif guarantees clear and error-free reading.
+* **Why Plus Jakarta Sans for Headings?:** It is modern and clean, giving the application a fresh and friendly identity for university students.
+* **Why Inter for Body & Prices:** Inter was created specifically for mobile user interfaces. Its open shapes and aligned numbers ensure that prices and distances can be read in a few seconds while walking between classes.
 
 ---
 
