@@ -60,10 +60,8 @@ By eliminating distance uncertainty, price opacity, and fear of unsafe routes, U
 ### 2.1 Colour Palette
 
 <p align="center">
-  <!-- ARRASTRA Y PEGA AQUÍ TU IMAGEN DE COOLORS -->
-  <img src="https://github.com/user-attachments/assets/aaf34cf6-1b0e-4914-8434-e3a1a941699e" alt="Uniandes Food - Colour Palette" width="100%">
+  <img src="https://github.com/user-attachments/assets/aa57b5ce-e6cd-4f5b-856f-d5b0378e4270" alt="Uniandes Food - Colour Palette" width="100%">
 </p>
-
 
 Our colour system was designed using a high-contrast, accessible palette (WCAG AA/AAA compliant) tailored for outdoor mobile visibility across campus:
 
