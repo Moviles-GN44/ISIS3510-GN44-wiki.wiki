@@ -274,12 +274,15 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 #### Examples / Visual Evidence
 
 **Sheet A — Icon construction, variants, scale and colour rules**
+<img width="2320" height="2588" alt="sheet-a-icon-style" src="https://github.com/user-attachments/assets/f4fc27fd-7a53-480e-82b2-1fd7bedf2555" />
 
 
 **Sheet B — The complete icon set, grouped by task**
+<img width="2320" height="2892" alt="sheet-b-icon-set" src="https://github.com/user-attachments/assets/97a7bb15-5b1b-4fd0-973c-6b3ce4124bd0" />
 
 
 **Sheet C — Icons in context and the image system**
+<img width="2320" height="2204" alt="sheet-c-images" src="https://github.com/user-attachments/assets/fdfb24cc-ac4a-4db7-90bb-c681665810fc" />
 
 
 
@@ -384,6 +387,3 @@ The QR scanner is kept as a contextual action because it supports a specific tas
 
 Overall, the structure is intended to keep common tasks short and simple, which is especially important for university students who may have limited time between classes.
 
-#### Rationale
-
-⚠️ Navigation rationale
