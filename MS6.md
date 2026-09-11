@@ -117,17 +117,179 @@ To help students with 10–20 minute breaks make split-second decisions:
 
 ### 2.3 Icons and Images
 
-⚠️ Icon style
+* **Icon Family:** Custom outline set built on a 24 × 24 dp grid.
+* **Variants:** **Outline** (default) and **Filled** (active navigation and status tags).
+* **Image Formats:** `16:9` hero, `4:3` card thumbnail, `1:1` dish and student review.
 
-⚠️ Main icons
+#### Icon Style
 
-⚠️ Image style
+| Attribute | Specification |
+|---|---|
+| **Grid** | `24 × 24 dp` with a `20 × 20 dp` live area (2 dp margin on every side). |
+| **Stroke** | `2 dp`, uniform. No tapering and no variable weight. |
+| **Terminals** | Round caps and round joins. |
+| **Corner Radius** | `2 dp` on rectangular forms; `1 dp` on forms below 16 dp. |
+| **Optical Balance** | Circular glyphs drawn 1 dp larger than square ones so they read at the same size. |
+| **Minimum Touch Target** | `48 × 48 dp`, independent of the drawn size. |
 
-⚠️ Examples / visual evidence
+##### Icon Size Scale
+
+Icon size is derived from the type it sits beside, so optical weight stays matched across the interface.
+
+| Icon Size | Paired Type | Usage in UI |
+|---|---|---|
+| **12 dp** | Inter `11 sp` Bold | Status tags: `< 5 MIN`, `VEGAN`, `PROMO`. |
+| **16 dp** | Inter `12 sp` Regular | Caption and metadata rows. |
+| **20 dp** | Plus Jakarta Sans `14 sp` SemiBold | Buttons and CTAs. |
+| **24 dp** | Inter `12 sp` / Plus Jakarta Sans `15 sp` | Bottom navigation and filters screen. |
+| **32 dp** | No label | QR contextual action (floating button). |
+
+##### Colour Rules
+
+Icon contrast is measured against **WCAG 1.4.11**, which requires a minimum of `3:1` for non-text interface components.
+
+| Combination | Ratio | Verdict |
+|---|---|---|
+| Shadow Grey `#1E232A` glyph on White / Off-White | `15.8:1` | Default for all outline icons. |
+| Shadow Grey `#1E232A` glyph on Amber `#FFAA00` fill | `8.3:1` | CTA buttons, active map pins. |
+| White glyph on darkened Teal `#12897E` fill | `4.3:1` | Vegan and "Open Now" badges. |
+
+* **Rule:** Amber and Teal are **surface colours, never stroke colours**. When an accent colour must carry an icon, it becomes the container and the glyph is drawn in Shadow Grey or white on top of it.
+* **Colour is never the sole carrier of meaning.** The three wait-time states use three distinct silhouettes, so the information survives greyscale, colour-vision deficiency and the screen-reader flow committed to in Quality Scenario 6.
+* Every icon ships with a semantic label for the screen reader; decorative marks are excluded from the accessibility tree.
+
+---
+
+#### Main Icons
+
+##### Primary Navigation
+
+The active tab uses the filled variant in Amber over Shadow Grey; the remaining tabs use the outline variant.
+
+| Icon | Name | Purpose |
+|---|---|---|
+| Folded map | **Map** | Food options on and around campus. |
+| Compass | **Explore** | Browsing and comparing with filters. |
+| Heart | **Favorites** | Saved restaurants. |
+| Person | **Profile** | Preferences and account. |
+
+##### Contextual Action — QR
+
+The navigation structure in §2.5 gives the scanner **two destinations**: Restaurant Detail and Write Review. A single glyph would leave the student unable to predict where they will land, so the two entry points use two glyphs built on the same frame.
+
+| Icon | Name | Purpose | Scenario |
+|---|---|---|---|
+| QR frame with scan line | **Scan to view** | Opens the restaurant profile. | FS 9 |
+| QR frame with star | **Scan to review** | Opens the verified review form. | FS 2, FS 9 |
+| QR frame with cross | **Unreadable code** | Explicit failure state. | QS 7 |
+| Rosette with check | **Verified review** | Marks a review confirmed by an on-site scan. | FS 9 |
+
+##### Filters and Decision Criteria
+
+The filters screen presents these together as one dense grid, so they are drawn as a single coherent subsystem with constant stroke weight and optical size.
+
+| Icon | Name | Purpose | Scenario |
+|---|---|---|---|
+| Clock | **Time available** | Time before the next class. | FS 1, FS 3 |
+| Walking figure | **Walking distance** | Walking duration to the option. | FS 1, FS 3 |
+| Building | **Campus building** | Reference building (RGD, ML) instead of a GPS radius. | FS 3, QS 3 |
+| Price tag | **Price range** | Budget filter. | FS 1, FS 3 |
+| Bowl | **Food type** | Category of food. | FS 1 |
+| Leaf | **Dietary option** | Vegetarian, vegan, gluten-free, lactose-free. | FS 5 |
+| Shield with alert | **Allergen warning** | Allergen presence or missing allergen data. | FS 5 |
+| Storefront | **Open now** | Current opening status. | FS 6 |
+| Card | **Payment method** | Cash, cards, digital wallets. | FS 10 |
+
+##### Wait-Time Status
+
+| Icon | State | Colour | Scenario |
+|---|---|---|---|
+| Bolt | **Under 5 min** | `#22C55E` | FS 1, FS 7 |
+| Hourglass | **5–15 min** | `#F59E0B` | FS 1, FS 7 |
+| Two queuing figures | **Over 15 min** | `#EF4444` | FS 7 |
+
+##### Restaurant Detail
+
+| Icon | Name | Purpose | Scenario |
+|---|---|---|---|
+| List | **Menu** | Dishes and prices. | FS 4 |
+| Camera | **Dish photos** | Student and restaurant photography. | FS 4 |
+| Speech bubble | **Reviews** | Peer reviews. | FS 4 |
+| Star | **Rating** | Aggregate score. | FS 4 |
+| Share nodes | **Share** | Native share sheet. | FS 8 |
+| Bookmark | **Save** | Add to Favorites. | — |
+| Flag | **Report outdated** | Report an incorrect price or opening hour. | FS 10, QS 9 |
+
+##### System States
+
+| Icon | Name | Purpose | Scenario |
+|---|---|---|---|
+| Cloud with slash | **Cached / offline** | Data shown is cached and may not be current. | QS 1 |
+| Crosshair with slash | **GPS unavailable** | Triggers manual building selection. | QS 3 |
+
+---
+
+#### Image Style
+
+Photography is the one visual element the team does not fully control, because part of it is produced by students through the QR review flow. The system therefore constrains images at the point of capture rather than correcting them afterwards.
+
+##### Image Formats
+
+Corner radius always matches the card the image sits in, so photography never introduces a competing shape language.
+
+| Ratio | Usage in UI | Minimum Resolution | Radius |
+|---|---|---|---|
+| **16:9** | Restaurant hero on the profile screen. | `1600 × 900` | `16 dp` |
+| **4:3** | Card thumbnails on Map and Explore. | `800 × 600` | `12 dp` |
+| **1:1** | Menu dishes and student review photos. | `1080 × 1080` | `12 dp` |
+
+##### Treatment
+
+* **Natural light.** No filters, no colour grading, no heavy saturation — the photograph must represent the portion the student will actually receive.
+* **Framing.** The dish occupies at least 70% of the frame. Wide interior shots are reserved for the hero image.
+* **No text burned into images.** Prices, wait times and dietary status live in tags, which keeps them translatable, legible to a screen reader, and updatable without re-shooting a photograph.
+* **Scrim.** When text must overlay a photo, a `rgba(30, 35, 42, 0.55)` scrim keeps contrast against white type above `4.5:1`.
+
+##### Student Photography Through the QR Flow
+
+| Step | Rule |
+|---|---|
+| **Scan** | The QR code confirms the student is physically at the restaurant, tying the photo to a real visit. |
+| **Capture** | A `1:1` frame guide is shown in the camera, so the crop is decided before the shot rather than corrected after. |
+| **Compress** | Resized to `1080 px` and compressed on device, then queued for background upload (QS 4). |
+| **Publish** | Approved photos carry the verified mark. A student photo never replaces the restaurant's hero image; it appears in the review gallery. |
+
+##### When There Is No Image
+
+A missing photograph is a normal state on a campus directory, not an error. Each fallback still carries the information the student came for.
+
+| State | Treatment |
+|---|---|
+| **No photo yet** | Lavender Blush `#FCEFEF` tint with the food-type glyph. The card keeps its price, distance and wait tag. |
+| **Loading from cache** | Neutral grey tint with the offline glyph and the timestamp of the cached data (QS 1). |
+| **Allergen data missing** | Flagged explicitly in red rather than left blank. For a student with allergies, the absence of information is itself information (FS 5). |
+
+---
+
+#### Examples / Visual Evidence
+
+**Sheet A — Icon construction, variants, scale and colour rules**
+
+
+**Sheet B — The complete icon set, grouped by task**
+
+
+**Sheet C — Icons in context and the image system**
+
+
+
+---
 
 #### Rationale
 
-⚠️ Icons and images rationale
+* **Icons Follow the Typography, Not a Generic Library:** Plus Jakarta Sans is a geometric typeface with open counters and softened terminals. Sharp-cornered, hairline icons would visibly disagree with it. Matching a `2 dp` uniform stroke and round terminals to the weight and geometry of the headings keeps the interface reading as one designed object rather than a UI with a stock icon pack dropped into it.
+* **Why Two Variants?:** This corrects a measurable failure, not a stylistic preference. §2.2 sets status tags in Inter `11 sp` Bold, which places the accompanying icon at `12–14 dp`; at that scale a `2 dp` outline stroke closes the interior of the glyph and it degrades into an indistinct mark. The set was tested at 13, 20 and 32 dp, and the filled variant was adopted for every badge-sized use.
+* **Why Shape Carries the Wait-Time States:** The three states are the fastest-read element of the product. Distinguishing them only by green, amber and red would fail WCAG 1.4.1 and exclude students with colour-vision deficiency. Giving each state its own silhouette means the tag still works in greyscale, under bright sunlight, and when read aloud by the screen reader committed to in QS 6.
 
 
 ---
