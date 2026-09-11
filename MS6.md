@@ -274,16 +274,22 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 #### Examples / Visual Evidence
 
 **Sheet A — Icon construction, variants, scale and colour rules**
-<img width="2320" height="2588" alt="sheet-a-icon-style" src="https://github.com/user-attachments/assets/f4fc27fd-7a53-480e-82b2-1fd7bedf2555" />
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f4fc27fd-7a53-480e-82b2-1fd7bedf2555" alt="Uniandes Food - Icon Construction, Variants, Scale and Colour Rules" width="100%">
+</p>
 
 **Sheet B — The complete icon set, grouped by task**
-<img width="2320" height="2892" alt="sheet-b-icon-set" src="https://github.com/user-attachments/assets/97a7bb15-5b1b-4fd0-973c-6b3ce4124bd0" />
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/97a7bb15-5b1b-4fd0-973c-6b3ce4124bd0" alt="Uniandes Food - Complete Icon Set" width="100%">
+</p>
 
 **Sheet C — Icons in context and the image system**
-<img width="2320" height="2204" alt="sheet-c-images" src="https://github.com/user-attachments/assets/fdfb24cc-ac4a-4db7-90bb-c681665810fc" />
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fdfb24cc-ac4a-4db7-90bb-c681665810fc" alt="Uniandes Food - Icons in Context and Image System" width="100%">
+</p>
 
 
 ---
