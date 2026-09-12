@@ -74,11 +74,6 @@ Our colour system was designed using a high-contrast, accessible palette (WCAG A
 | **Background** | Pure Off-White | `#F8F9FA` | Main screen background to minimize glare under bright outdoor sunlight. |
 | **Card Surface** | Pure White | `#FFFFFF` | Restaurant cards, pop-ups, bottom sheets, and form inputs. |
 
-#### Semantic Status & Wait Times (Traffic Light Logic)
-To help students with 10–20 minute breaks make split-second decisions:
-* 🟢 **Fast (< 5 min wait):** `#22C55E` *(Instant grab-and-go before entering class)*
-* 🟡 **Moderate (5–15 min wait):** `#F59E0B` *(Standard meal preparation time)*
-* 🔴 **Long Queue (> 15 min wait):** `#EF4444` *(Warning tag to prevent students from being late to class)*
 
 #### Rationale
 
