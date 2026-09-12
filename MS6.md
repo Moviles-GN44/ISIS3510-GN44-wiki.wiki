@@ -305,13 +305,13 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 
 ### 2.4 UI Prototype
 
-Home screen
+##Home screen
 <img width="500" height="911" alt="image" src="https://github.com/user-attachments/assets/2db88fd8-7e35-4cb9-88b6-71986e039a68" />
 
-Exploration screen
+##Exploration screen
 <img width="500" height="912" alt="image" src="https://github.com/user-attachments/assets/1f542f1b-0605-404e-a682-7cec7419ed23" />
 
-Restaurant detail screen
+##Restaurant detail screen
 <img width="383" height="837" alt="image" src="https://github.com/user-attachments/assets/6ffb74d5-117c-47cf-9a59-18705a8622c6" />
 
 
