@@ -305,26 +305,30 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 
 ### 2.4 UI Prototype
 
-##Home screen
-<img width="500" height="911" alt="image" src="https://github.com/user-attachments/assets/2db88fd8-7e35-4cb9-88b6-71986e039a68" />
+##### Home screen
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/2db88fd8-7e35-4cb9-88b6-71986e039a68" />
 
-##Exploration screen
-<img width="500" height="912" alt="image" src="https://github.com/user-attachments/assets/1f542f1b-0605-404e-a682-7cec7419ed23" />
+##### Exploration screen
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/1f542f1b-0605-404e-a682-7cec7419ed23" />
 
-##Restaurant detail screen
-<img width="383" height="837" alt="image" src="https://github.com/user-attachments/assets/6ffb74d5-117c-47cf-9a59-18705a8622c6" />
+##### Restaurant detail screen
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/6ffb74d5-117c-47cf-9a59-18705a8622c6" />
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/d603a7e3-dffe-408f-a01c-0f1ddeb0456b" />
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/5eb8cfed-00a1-487e-a4cb-391f592eb804" />
 
+##### Filters screen
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/c0304bb9-11d4-4ded-9b31-3a8d61df54af" />
 
-⚠️ Filters screen
+##### Review / QR flow
+<img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/a3eb2248-405a-4cdb-910c-d8e82de87be3" />
 
-⚠️ Review / QR flow
+##### Any additional core screens
+<img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/a76d1e66-8ce1-4874-a727-8e4af51a86c0" />
+<img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/d6e36654-5e5d-44c5-abe2-d802658216fa" />
+<img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/f405a1eb-0bb3-40bb-969c-d1414b10ad60" />
 
-⚠️ Any additional core screens
-
-⚠️ Prototype images
-
-⚠️ Prototype link
-
+##### Prototype link
+https://www.figma.com/design/u74H4fcAS1I4EeT1suFhDO/Untitled?node-id=0-1&t=Ifx4RyigyPcT9J2n-1
 
 ---
 
