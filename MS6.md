@@ -328,7 +328,7 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 <img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/f405a1eb-0bb3-40bb-969c-d1414b10ad60" />
 
 ##### Prototype link
-https://www.figma.com/design/u74H4fcAS1I4EeT1suFhDO/Untitled?node-id=0-1&t=Ifx4RyigyPcT9J2n-1
+https://www.figma.com/design/u74H4fcAS1I4EeT1suFhDO/Uniandes-food?node-id=0-1&t=Ifx4RyigyPcT9J2n-1
 
 ---
 
