@@ -322,7 +322,7 @@ A missing photograph is a normal state on a campus directory, not an error. Each
 ##### Review / QR flow
 <img width="300" height="550" alt="image" src="https://github.com/user-attachments/assets/a3eb2248-405a-4cdb-910c-d8e82de87be3" />
 
-##### Any additional core screens
+##### Additional core screens
 <img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/a76d1e66-8ce1-4874-a727-8e4af51a86c0" />
 <img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/d6e36654-5e5d-44c5-abe2-d802658216fa" />
 <img width="270" height="550" alt="image" src="https://github.com/user-attachments/assets/f405a1eb-0bb3-40bb-969c-d1414b10ad60" />
