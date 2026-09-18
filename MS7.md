@@ -9,40 +9,34 @@ CAS features create value because they adapt the application to the student’s 
 
 ---
 
+---
+
 # 2. Native Prototype
 
 For MS7, the UI/UX decisions defined in MS6 are being applied to the native prototype.
 
 The prototype keeps the same colour palette, fonts, icons, images and navigation structure defined before.
 
-## Views
+## Home screen
 
-### Map
 ⚠️ Native screenshot pending.
 
-### Explore / Filters
+## Exploration screen
+
 ⚠️ Native screenshot pending.
 
-### Restaurant Detail – Menu
+## Restaurant detail screen
+
+⚠️ Native screenshots pending.
+
+## Filters screen
+
 ⚠️ Native screenshot pending.
 
-### Restaurant Detail – Information
-⚠️ Native screenshot pending.
+## Review / QR flow
 
-### Restaurant Detail – Reviews
-⚠️ Native screenshot pending.
+⚠️ Native screenshots pending.
 
-### Preferences
-⚠️ Native screenshot pending.
+## Additional core screens
 
-### Write Review
-⚠️ Native screenshot pending.
-
-### Profile
-⚠️ Native screenshot pending.
-
-### QR Scanner
-⚠️ Native screenshot pending.
-
-### Favorites
-⚠️ Native screenshot pending.
+⚠️ Native screenshots pending.
