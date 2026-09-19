@@ -24,12 +24,16 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 ⚠️ Native screenshot pending.
 
 ## Restaurant detail screen
-<img width="1080" height="2400" alt="Restaurant Detail Screen" src="https://github.com/user-attachments/assets/cdae4272-f4ed-484c-a11d-0ba42c86cdd6" />
 
+<p align="center">
+  <img width="320" alt="Restaurant Detail Screen - Native Android Implementation" src="https://github.com/user-attachments/assets/cdae4272-f4ed-484c-a11d-0ba42c86cdd6" />
+</p>
 
 ## Filters screen
-<img width="1080" height="2400" alt="Filters Screen" src="https://github.com/user-attachments/assets/47499b64-5ce9-4e70-b324-7b734fb5c412" />
 
+<p align="center">
+  <img width="320" alt="Filters Screen - Native Android Implementation" src="https://github.com/user-attachments/assets/47499b64-5ce9-4e70-b324-7b734fb5c412" />
+</p>
 
 ## Review / QR flow
 
