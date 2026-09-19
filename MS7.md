@@ -29,6 +29,11 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
   <img width="245" alt="Restaurant Detail Screen - Native Android Implementation" src="https://github.com/user-attachments/assets/cdae4272-f4ed-484c-a11d-0ba42c86cdd6" />
 </p>
 
+<img width="455" height="964" alt="image" src="https://github.com/user-attachments/assets/60f34a61-dc6b-4bef-a59e-ddf7298fe1b6" />
+
+<img width="460" height="1000" alt="image" src="https://github.com/user-attachments/assets/a695e27e-11fa-47f5-bf0d-cbdeb6631e2f" />
+
+
 ## Filters screen
 
 <p align="center">
