@@ -44,4 +44,8 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 PROFILE 
 <img width="622" height="907" alt="image" src="https://github.com/user-attachments/assets/b0a81430-aab4-462d-a475-5a9309b891b7" />
 
+FAVORITES 
+<img width="590" height="903" alt="image" src="https://github.com/user-attachments/assets/2ba62935-1e97-4af7-8a7a-836b1866f0dd" />
+
+
 ⚠️
