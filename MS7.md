@@ -20,7 +20,7 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 ## Home screen
 
 <img width="245" height="404" alt="Captura de pantalla 2026-09-18 190112" src="https://github.com/user-attachments/assets/fc39b8c8-a5e2-4673-b362-3575a0606933" />
-pending.
+
 
 ## Exploration screen
 
@@ -36,8 +36,12 @@ pending.
 
 ## Review / QR flow
 
-⚠️ Native screenshots pending.
+<img width="244" height="403" alt="Captura de pantalla 2026-09-18 190225" src="https://github.com/user-attachments/assets/cc87033d-3bd4-4564-8773-47de513f9ba3" />
 
+
+<img width="243" height="402" alt="Captura de pantalla 2026-09-18 190509" src="https://github.com/user-attachments/assets/664cbb4b-80e2-408c-8f39-6c3836acb91a" />
+
+<img width="244" height="403" alt="Captura de pantalla 2026-09-18 190603" src="https://github.com/user-attachments/assets/f6a075da-ed4c-4eab-8080-be1b2da0ad88" />
 ## Additional core screens
 
 ⚠️ Native screenshots pending.
