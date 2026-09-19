@@ -19,7 +19,8 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 
 ## Home screen
 
-⚠️ Native screenshot pending.
+<img width="245" height="404" alt="Captura de pantalla 2026-09-18 190112" src="https://github.com/user-attachments/assets/fc39b8c8-a5e2-4673-b362-3575a0606933" />
+pending.
 
 ## Exploration screen
 
