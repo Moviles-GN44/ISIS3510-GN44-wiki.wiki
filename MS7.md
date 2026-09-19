@@ -6,9 +6,6 @@ smart features create value by transforming this information into useful recomme
 ##  How do the CAS features help me to generate value?
 
 CAS features create value because they adapt the application to the student’s immediate context. By considering the student’s location or selected campus building, the current time, available break time, saved preferences, and restaurant occupancy information, Uniandes Food can show the most relevant options first.
-
----
-
 ---
 
 # 2. Native Prototype
@@ -44,5 +41,7 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 <img width="244" height="403" alt="Captura de pantalla 2026-09-18 190603" src="https://github.com/user-attachments/assets/f6a075da-ed4c-4eab-8080-be1b2da0ad88" />
 
 ## Additional core screens
+PROFILE 
+<img width="622" height="907" alt="image" src="https://github.com/user-attachments/assets/b0a81430-aab4-462d-a475-5a9309b891b7" />
 
-⚠️ Native screenshots pending.
+⚠️
