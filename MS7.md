@@ -42,6 +42,7 @@ The prototype keeps the same colour palette, fonts, icons, images and navigation
 <img width="243" height="402" alt="Captura de pantalla 2026-09-18 190509" src="https://github.com/user-attachments/assets/664cbb4b-80e2-408c-8f39-6c3836acb91a" />
 
 <img width="244" height="403" alt="Captura de pantalla 2026-09-18 190603" src="https://github.com/user-attachments/assets/f6a075da-ed4c-4eab-8080-be1b2da0ad88" />
+
 ## Additional core screens
 
 ⚠️ Native screenshots pending.
