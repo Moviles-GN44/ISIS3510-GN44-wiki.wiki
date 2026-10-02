@@ -60,8 +60,7 @@ The events are stored in the `telemetry_events` collection. These interactions c
 | Creational | **Singleton** | AuthRepository.instance | Felipe | The app has exactly one user session and one instance with a global access point. |
 | Structural | Adapter | AuthRepository and ReviewRepository | Felipe | Firebase returns its own types and the repositories convert them into the app's types, so ViewModels can work with the data. |
 | Behavioral | Observer | ChangeNotifier + ListenableBuilder and authStateChanges() stream | Felipe | Views subscribe to ViewModels and redraw when notified and AuthViewModel observes the session to react to sign-in and sign-out. |
-| ⚠️ | ⚠️ | ⚠️ | Catalina | ⚠️ Design pattern responsibility pending. |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Behavioral | **Strategy** | RestaurantRecommendationStrategy + FasterRestaurantStrategy | Catalina | The restaurant recommendation algorithm is separated from the repository and can be changed without modifying the UI or the repository logic. || ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 
 ### 3.4 Architectural Tactics
