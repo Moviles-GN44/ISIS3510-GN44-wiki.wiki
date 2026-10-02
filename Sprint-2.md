@@ -11,7 +11,52 @@
 
 ## 2. Analytics Pipeline
 
-⚠️ **Analytics pipeline diagram pending**
+The analytics pipeline connects user interactions in the Flutter application with the Business Questions defined for Sprint 2.
+
+The general process is:
+
+`User interaction → Event generation → Cloud Firestore → Processing → Aggregation → Business Question result`
+
+### Analytics Pipeline Diagram
+
+```mermaid
+flowchart TD
+    A[Student uses the Flutter app] --> B{User interaction}
+
+    B --> C[BQ3 - Restaurant comparison]
+    B --> D[BQ5 - Review flow]
+
+    C --> E[TelemetryService]
+    E --> F[restaurant_comparison_criterion]
+    F --> G[(Cloud Firestore - telemetry_events)]
+
+    G --> H[BQ3AnalyticsService]
+    H --> I[Filter BQ3 comparison events]
+    I --> J[Group by criterion]
+
+    J --> K1[Price]
+    J --> K2[Distance]
+    J --> K3[Waiting time]
+    J --> K4[Menu]
+    J --> K5[Dietary preferences]
+
+    K1 --> L[Count interactions]
+    K2 --> L
+    K3 --> L
+    K4 --> L
+    K5 --> L
+
+    L --> M[Calculate counts and percentages]
+    M --> N[Identify most consulted criterion]
+    N --> O[BQ3 result]
+
+    D --> P[Review telemetry events]
+    P --> G
+    G --> Q[Review funnel analysis]
+    Q --> R[Compare QR vs manual completion]
+    R --> S[BQ5 result]
+```
+
 
 ### BQ5 events
 
@@ -21,14 +66,20 @@
 | review_method_selected | Valid QR scanned or restaurant picked manually | method: qr or manual |
 | review_published | Review saved | method, verified |
 
+BQ5 uses events from the review flow to identify whether the user followed the QR or manual path and whether the review was eventually published.
+
+These events can be used to compare completion between the two methods.
+
 
 ### BQ3 events
 
-BQ3 tracks interactions with information used by students while comparing restaurants. These interactions are sent from the Flutter app to the telemetry service and stored in Cloud Firestore.
+BQ3 tracks interactions with information used by students while comparing restaurants.
 
-**Flow:**
+These interactions are sent from the Flutter app to `TelemetryService` and stored in Cloud Firestore.
 
-`User interaction → View → HomeViewModel / interaction handler → TelemetryService → Cloud Firestore (telemetry_events)`
+**Collection flow:**
+
+`User interaction → View / HomeViewModel → TelemetryService → Cloud Firestore (telemetry_events)`
 
 | Event | When | Params |
 |---|---|---|
@@ -38,9 +89,47 @@ BQ3 tracks interactions with information used by students while comparing restau
 | restaurant_comparison_criterion | User consults restaurant menu information where prices are displayed | criterion: price, restaurantId |
 | restaurant_comparison_criterion | User consults restaurant menu information where dietary tags are displayed | criterion: dietary_preferences, restaurantId |
 
-The events are stored in the `telemetry_events` collection. They can later be grouped by `criterion` to compare how often each type of information is consulted during the restaurant decision process.
+The events are stored in the `telemetry_events` collection.
 
 When an authenticated user is available, the user's UID can also be included in the telemetry event.
+
+
+### BQ3 Analytics Processing
+
+The BQ3 pipeline does not stop after collecting the telemetry events.
+
+`BQ3AnalyticsService` processes the stored information to obtain results for the Business Question.
+
+**Processing flow:**
+
+`telemetry_events → Filter BQ3 events → Group by criterion → Count interactions → Calculate percentages → Identify most consulted criterion`
+
+The service considers the five BQ3 criteria:
+
+- Price
+- Distance
+- Waiting time
+- Menu availability
+- Dietary preferences
+
+`BQ3AnalyticsService` reads events where:
+
+`eventName = restaurant_comparison_criterion`
+
+It then reads the `criterion` stored inside the event parameters and counts the interactions corresponding to each of the five supported criteria.
+
+The service provides:
+
+- Interaction count for each criterion.
+- Total number of comparison interactions.
+- Percentage represented by each criterion.
+- Most consulted criterion.
+
+Unknown criteria are ignored.
+
+This transforms the collected telemetry into aggregated information that can be used to answer BQ3.
+
+The interaction frequency is used as an indicator of which information students consult the most during the restaurant comparison process. It does not by itself prove that a criterion was the final reason for choosing a restaurant.
 
 
 ## 3. Architectural Design
@@ -93,6 +182,7 @@ This keeps UI responsibilities separated from state management, recommendation l
 | Maintainability | Separation of concerns | BQ3 interaction handling is separated between the View, HomeViewModel and TelemetryService instead of placing analytics logic directly in the UI | Catalina |
 | Performance | Asynchronous processing | BQ3 telemetry events are sent asynchronously to Firestore without placing the database operation directly in the UI | Catalina |
 | Maintainability | Strategy-based recommendation | Restaurant recommendation algorithms are separated from the repository through RestaurantRecommendationStrategy | Catalina |
+| Maintainability | Analytics separation | BQ3 aggregation is handled by BQ3AnalyticsService instead of mixing analytics processing with telemetry collection or UI logic | Catalina |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 
@@ -115,7 +205,7 @@ This keeps UI responsibilities separated from state management, recommendation l
 | Item | Feature |
 |---|---|
 | a. Sensor | Camera access for adding a dish photo to a restaurant review, including photo selection, preview and removal before publishing |
-| b. Type 2 BQ | BQ3 comparison analytics to track which information students consult when comparing dining options |
+| b. Type 2 BQ | BQ3 comparison analytics to collect and aggregate the information students consult when comparing dining options |
 | c. Context aware | Detects a high waiting-time context using current/reported waiting information and offers the user a restaurant alternative |
 | d. Smart | Ranks restaurant alternatives using waiting time, walking distance, rating and average menu price |
 | e. Authentication | Associates BQ3 comparison telemetry with the currently authenticated user's UID |
@@ -126,7 +216,7 @@ This keeps UI responsibilities separated from state management, recommendation l
 
 **BQ3:** Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences?
 
-The implementation records restaurant comparison interactions using the existing `restaurant_comparison_criterion` telemetry event.
+The implementation covers both the collection and processing sides of the BQ3 analytics pipeline.
 
 The five comparison criteria covered are:
 
@@ -136,11 +226,25 @@ The five comparison criteria covered are:
 - Menu availability
 - Dietary preferences
 
-The events are sent through `TelemetryService` and stored in the `telemetry_events` collection in Firestore.
+When a comparison interaction occurs, the app records a `restaurant_comparison_criterion` event through `TelemetryService`.
 
-These events can later be grouped by criterion to compare how often each type of information is consulted during the restaurant decision process.
+The events are stored in the `telemetry_events` collection in Firestore.
+
+`BQ3AnalyticsService` then processes these events by grouping them according to their comparison criterion.
+
+For every criterion, the service can obtain:
+
+- Number of interactions.
+- Percentage of total comparison interactions.
+
+It also calculates:
+
+- Total comparison interactions.
+- Most consulted criterion.
 
 When an authenticated user is available, the user's UID can also be associated with the telemetry event.
+
+This provides the processing required to transform the BQ3 telemetry into aggregated results.
 
 
 #### Catalina – Sensor
@@ -218,11 +322,40 @@ Each comparison event contains information such as:
 - Restaurant ID
 - Authenticated user ID when available
 
-The general telemetry flow is:
+The collection flow is:
 
 `User interaction → View / HomeViewModel → TelemetryService → Cloud Firestore`
 
+The processing flow is:
+
+`Cloud Firestore → BQ3AnalyticsService → Aggregation → BQ3 result`
+
 ⚠️ Firestore persistence could not yet be verified from the Flutter Web environment because the shared Firebase project does not currently include the Firebase Web configuration in the repository.
+
+
+#### Catalina – Analytics Contribution
+
+Catalina implemented the collection and processing flow for BQ3.
+
+`TelemetryService` is responsible for recording the comparison interactions in Firestore.
+
+`BQ3AnalyticsService` is responsible for reading and aggregating the comparison events.
+
+The analytics flow is:
+
+`Interaction → TelemetryService → telemetry_events → BQ3AnalyticsService → counts and percentages → BQ3 result`
+
+The analytics service recognizes:
+
+- `price`
+- `distance`
+- `waiting_time`
+- `menu`
+- `dietary_preferences`
+
+It calculates the interaction count and percentage for each criterion and identifies the most consulted criterion.
+
+This keeps telemetry collection and analytics processing as separate responsibilities.
 
 
 #### Catalina – Architectural Pattern Contribution
@@ -242,9 +375,11 @@ Catalina's implementation contributes to this architecture through the restauran
 - BQ3 telemetry interactions.
 - The authenticated user ID used by BQ3 telemetry.
 
-The ViewModel delegates restaurant access and recommendations to `RestaurantRepository` and analytics operations to `TelemetryService`.
+The ViewModel delegates restaurant access and recommendations to `RestaurantRepository` and analytics event recording to `TelemetryService`.
 
-This avoids placing recommendation, state-management and Firestore telemetry logic directly inside the UI.
+BQ3 result processing is kept separately in `BQ3AnalyticsService`.
+
+This avoids placing recommendation, state-management, Firestore telemetry and analytics-processing logic directly inside the UI.
 
 
 #### Catalina – Design Pattern Contribution
