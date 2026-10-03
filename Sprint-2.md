@@ -426,37 +426,56 @@ This contribution preserves the existing review functionality while adding the s
 ## 2. Analytics Pipeline
 ⚠️ Group architecture diagram and rationale pending.
 
+# BQ4 events
+| Event | When | Params |
+|---|---|---|
+| `karin_bq_menu_inspection` | The student opens a dish photo in a restaurant menu | "restaurant_id", "dish_id", "dish_count", "checked_photos", `session_id` |
+| `qr_review_submission` | The student scans the QR and sends or cancels the review | "restaurant_id", "rating", "is_completed", "session_id" |
+
 ## 3. Architectural Design
 a. Architecture:
+
 b. Architecture design:
+
 c. Design patterns and tactics:
-Patterns
+Desing patterns
 | Category | Pattern | Where | Responsible | Why |
 |---|---|---|---|---|
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Data access | Repository | PopularDishesRepository, RestaurantRepository.saveReview, AnalyticsRepository, AuthRepository | Karin | The ViewModel does not know about Firestore. If the backend changes, only the repository changes. |
+| Behavioral | Observer | ⚠️ | ⚠️ | ⚠️ |
+| Creational | Dependency Injection (constructor) | ReviewViewModel(analyticsRepository, restaurantRepository), PopularDishesViewModel(repository) | Karin | We can pass mocks in the unit tests (MockK) instead of the real Firebase. |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 
 Architectural Tactics
 | Quality attribute | Tactic | Where | Responsible |
 |---|---|---|---|
+| Security | Authentication | Password recovery through Firebase Auth reset email | Karin |
+| Security | Input validation | "validateEmail" is applied before "resetPassword" calls Firebase | Karin |
+| Security | Limit exposure of information | Generic reset message, so account existence is not revealed | Karin |
+| Security | Least privilege | Camera permission is requested at runtime only when the QR scanner opens | Karin |
+| Performance | Asynchronous processing | AnalyticsRepository.logEvent sends events to Firestore in the background, so the screen never waits for the network | Karin |
+| Performance | Caching | The BQ4 analytics reader caches the Firestore pages for 10 seconds | Karin |
+| Maintainability | Separation of concerns | Telemetry collection ("AnalyticsRepository") is separated from BQ4 processing ("bq4_analysis.py") | Karin |
+| Testability | Dependency injection | ViewModels receive repositories through the constructor, so JUnit tests use Mockito mocks | Karin |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 
 
 ## 4. Implemented Features
+We chose a over b
+
+### 4.1 Karin
 | Item | Feature |
 |---|---|
-| a. Sensor |  |
-| b. Type 2 BQ |  |
-| c. Context aware |  |
-| d. Smart |  |
-| e. Authentication |  |
-| f. External service |  |
+| a. Sensor |QR scanner with the real camera and a runtime camera permission request  |
+| b. Type 2 BQ | Telemetry for dish photo inspection and QR visits, and the analytics that calculates the percentage |
+| d. Smart | "Popular with students" label: it recommends the most viewed dishes of a restaurant, using the real behavior of other users (telemetry events). |
+| e. Authentication | Password recovery by Firebase reset email, from the login screen |
+| f. External service | QR reviews saved in the backend (Cloud Firestore): rating, comment and user id go to the reviews collection, and the restaurant rating and review count are updated.  |
 
 ## 5. Ethics Video
 
