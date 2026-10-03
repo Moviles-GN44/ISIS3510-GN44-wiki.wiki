@@ -433,21 +433,23 @@ This contribution preserves the existing review functionality while adding the s
 | `qr_review_submission` | The student scans the QR and sends or cancels the review | "restaurant_id", "rating", "is_completed", "session_id" |
 
 ## 3. Architectural Design
-a. Architecture:
+### a. Architecture:
 
-b. Architecture design:
+### b. Architecture design:
 
-c. Design patterns and tactics:
-Desing patterns
+### c. Design patterns and tactics:
+#### Desing patterns
 | Category | Pattern | Where | Responsible | Why |
 |---|---|---|---|---|
-| Data access | Repository | PopularDishesRepository, RestaurantRepository.saveReview, AnalyticsRepository, AuthRepository | Karin | The ViewModel does not know about Firestore. If the backend changes, only the repository changes. |
-| Behavioral | Observer | ⚠️ | ⚠️ | ⚠️ |
-| Creational | Dependency Injection (constructor) | ReviewViewModel(analyticsRepository, restaurantRepository), PopularDishesViewModel(repository) | Karin | We can pass mocks in the unit tests (MockK) instead of the real Firebase. |
+| Architectural | MVVM | `ReviewScreen`, `ReviewViewModel`, `RestaurantRepository` | Karin | The screen and the logic are separate, so we can test the logic.|
+| Data access | Repository | `PopularDishesRepository`, `RestaurantRepository.saveReview` | Karin |The ViewModel does not know about Firestore|
+| Creational | Dependency Injection | `ReviewViewModel(analyticsRepository, restaurantRepository)` | Karin |We can use mocks in the unit tests.|
+| Behavioral | Observer | `StateFlow` + `collectAsState` in `RestaurantDetailScreen` | Karin |The screen updates when the data changes.|
+| Structural | Facade | `AnalyticsRepository.logEvent` | Karin |One call hides the local list, the Firestore write and the HTTP send.|
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 
-Architectural Tactics
+#### Architectural Tactics
 | Quality attribute | Tactic | Where | Responsible |
 |---|---|---|---|
 | Security | Authentication | Password recovery through Firebase Auth reset email | Karin |
@@ -458,8 +460,6 @@ Architectural Tactics
 | Performance | Caching | The BQ4 analytics reader caches the Firestore pages for 10 seconds | Karin |
 | Maintainability | Separation of concerns | Telemetry collection ("AnalyticsRepository") is separated from BQ4 processing ("bq4_analysis.py") | Karin |
 | Testability | Dependency injection | ViewModels receive repositories through the constructor, so JUnit tests use Mockito mocks | Karin |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
@@ -476,6 +476,15 @@ We chose a over b
 | d. Smart | "Popular with students" label: it recommends the most viewed dishes of a restaurant, using the real behavior of other users (telemetry events). |
 | e. Authentication | Password recovery by Firebase reset email, from the login screen |
 | f. External service | QR reviews saved in the backend (Cloud Firestore): rating, comment and user id go to the reviews collection, and the restaurant rating and review count are updated.  |
+
+### 4.2 ...
+| Item | Feature |
+|---|---|
+| a. Sensor |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
 
 ## 5. Ethics Video
 
