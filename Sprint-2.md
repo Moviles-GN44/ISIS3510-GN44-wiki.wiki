@@ -835,4 +835,4 @@ We chose a over c
 
 ## 5. Ethics Video
 
-⚠️
+https://youtu.be/MWfdNHcyS5U
