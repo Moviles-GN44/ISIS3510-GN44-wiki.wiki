@@ -415,6 +415,48 @@ This contribution preserves the existing review functionality while adding the s
 
 ⚠️
 
+# Kotlin app
+## 1. Business Questions
+
+| BQ | Type | Implemented by | Platform | Rationale |
+|---|---|---|---|---|
+| **BQ4** - What percentage of students check a restaurant's photo menu before deciding to go?| Type 2 | Karin | Kotlin | Shows whether dish photos influence the decision to visit a restaurant. A visit is confirmed by the QR review flow, so the answer compares visits made after looking at dish photos against visits made without looking at them. |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+## 2. Analytics Pipeline
+⚠️ Group architecture diagram and rationale pending.
+
+## 3. Architectural Design
+a. Architecture:
+b. Architecture design:
+c. Design patterns and tactics:
+Patterns
+| Category | Pattern | Where | Responsible | Why |
+|---|---|---|---|---|
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+
+Architectural Tactics
+| Quality attribute | Tactic | Where | Responsible |
+|---|---|---|---|
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+
+## 4. Implemented Features
+| Item | Feature |
+|---|---|
+| a. Sensor |  |
+| b. Type 2 BQ |  |
+| c. Context aware |  |
+| d. Smart |  |
+| e. Authentication |  |
+| f. External service |  |
 
 ## 5. Ethics Video
 
