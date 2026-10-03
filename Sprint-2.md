@@ -439,6 +439,9 @@ When a student opens a dish photo, the app saves an event. The event goes throug
 | `qr_review_submission` | The student scans the QR and sends or cancels the review | "restaurant_id", "rating", "is_completed", "session_id" |
 
 ### BQ6
+<img width="2264" height="8192" alt="Analytics pipeline BQ6" src="https://github.com/user-attachments/assets/e3ded957-41ac-4fee-bc1a-0a037a1ebf1d" />
+
+
 When a student configures filters in ExploreScreen and clicks "Apply Filters", the app records the duration of the configuration session (in seconds) along with the selected origin building, budget range, and dietary restrictions (vegan, gluten-free). The event is dispatched via `AnalyticsRepository` with an active session ID and persisted to Cloud Firestore (`telemetry_events`). The Python analytics microservice (`analytics_pipeline/app.py`) queries Firestore, extracts all `samuel_bq_filter_session` events, computes the average duration in seconds, categorizes times into distribution buckets (`<5s`, `5-10s`, `10-20s`, `>20s`), and identifies the most consulted campus reference buildings (ML, RGD, Franco, SD, C, W).
 
 ### BQ6 events
@@ -510,7 +513,7 @@ We chose a over c
 | e. Authentication | Password recovery by Firebase reset email, from the login screen |
 | f. External service | QR reviews saved in the backend (Cloud Firestore): rating, comment and user id go to the reviews collection, and the restaurant rating and review count are updated.  |
 
-### 4.2 ...
+### 4.2 Samuel
 | Item | Feature |
 |---|---|
 | c. Context-Aware | Campus-aware dining discovery: The app dynamically recalculates walking times, contextual distance badges ("X min walk from [Building]"), and reachable eateries based on the student's selected campus reference building (ML, C, RGD, Franco, SD, W). |
