@@ -421,7 +421,7 @@ This contribution preserves the existing review functionality while adding the s
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ4** - How often do students open dish photos when they inspect a restaurant menu?| Type 2 | Karin | Kotlin | Shows whether dish photos get attention. The result is the share of menu inspection events where a student opened a photo  |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| **BQ6** - How much time on average do students spend configuring price, distance, and dietary filters before selecting a restaurant? | Type 2 | Samuel | Kotlin | Analyzes decision friction in restaurant discovery based on campus building origin, budget, and dietary preferences. |
 
 * BQ4 was changed to make it more specific and measurable. The new version focuses on how often students open dish photos during menu inspection, which can be directly measured through telemetry events. 
 
@@ -437,6 +437,14 @@ When a student opens a dish photo, the app saves an event. The event goes throug
 |---|---|---|
 | `karin_bq_menu_inspection` | The student opens a dish photo in a restaurant menu | "restaurant_id", "dish_id", "dish_count", "checked_photos", `session_id` |
 | `qr_review_submission` | The student scans the QR and sends or cancels the review | "restaurant_id", "rating", "is_completed", "session_id" |
+
+### BQ6
+When a student configures filters in ExploreScreen and clicks "Apply Filters", the app records the duration of the configuration session (in seconds) along with the selected origin building, budget range, and dietary restrictions (vegan, gluten-free). The event is dispatched via `AnalyticsRepository` with an active session ID and persisted to Cloud Firestore (`telemetry_events`). The Python analytics microservice (`analytics_pipeline/app.py`) queries Firestore, extracts all `samuel_bq_filter_session` events, computes the average duration in seconds, categorizes times into distribution buckets (`<5s`, `5-10s`, `10-20s`, `>20s`), and identifies the most consulted campus reference buildings (ML, RGD, Franco, SD, C, W).
+
+### BQ6 events
+| Event | When | Params |
+|---|---|---|
+| `samuel_bq_filter_session` | The student adjusts dining filters and clicks "Apply Filters" | "duration_sec", "building", "budget_range", "is_vegan", "is_gluten_free", `session_id` |
 
 ## 3. Architectural Design
 ### a. Architecture:
@@ -466,7 +474,11 @@ Communication in the app goes in one direction: the screen talks to the ViewMode
 | Creational | Dependency Injection | `ReviewViewModel(analyticsRepository, restaurantRepository)` | Karin |We can use mocks in the unit tests.|
 | Behavioral | Observer | `StateFlow` + `collectAsState` in `RestaurantDetailScreen` | Karin |The screen updates when the data changes.|
 | Structural | Facade | `AnalyticsRepository.logEvent` | Karin |One call hides the local list, the Firestore write and the HTTP send.|
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Architectural | MVVM | `ExploreScreen`, `MapScreen`, `RestaurantViewModel` | Samuel | The UI passively observes reactive ViewModels via StateFlow, separating GIS rendering and filter logic from data streams. |
+| Data access | Repository | `RestaurantRepository`, `AnalyticsRepository` | Samuel | Acts as Single Source of Truth, handling in-memory caching and real-time synchronization with Cloud Firestore. |
+| Behavioral | Observer | `StateFlow` + `collectAsStateWithLifecycle` in `ExploreScreen` & `MapScreen` | Samuel | The screen updates reactively when filters, distance thresholds, or reference buildings change without tight coupling. |
+| Behavioral | Strategy | Dynamic filtering predicates & campus walking distance calculation in `RestaurantRepository` | Samuel | Interchangeable filtering strategies based on user criteria (origin building, max walking time, budget, dietary restrictions). |
+| Structural | Adapter | `AndroidBridge` interface in `MapScreen` | Samuel | Bridges external Leaflet JavaScript map click events with native Jetpack Compose callback methods. |
 
 
 #### Architectural Tactics
@@ -480,9 +492,10 @@ Communication in the app goes in one direction: the screen talks to the ViewMode
 | Performance | Caching | The BQ4 analytics reader caches the Firestore pages for 10 seconds | Karin |
 | Maintainability | Separation of concerns | Telemetry collection ("AnalyticsRepository") is separated from BQ4 processing ("bq4_analysis.py") | Karin |
 | Testability | Dependency injection | ViewModels receive repositories through the constructor, so JUnit tests use Mockito mocks | Karin |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | 
+| Performance | Caching | `RestaurantRepository` maintains an in-memory cache of restaurants and menu items to prevent redundant Firestore network reads | Samuel |
+| Performance | Pre-computation | Pre-computed walking distance matrix per campus building (ML, C, RGD, Franco, SD, W) for instant client-side calculation | Samuel |
+| Security | Data Minimization | Campus location is determined through user-selected origin building without harvesting background GPS traces | Samuel |
+| Maintainability | Layered Separation | Cartographic Leaflet web engine is decoupled from native Compose navigation via strongly typed bridge interfaces | Samuel |
 
 
 ## 4. Implemented Features
@@ -500,11 +513,11 @@ We chose a over c
 ### 4.2 ...
 | Item | Feature |
 |---|---|
-| a. Sensor |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| c. Context-Aware | Campus-aware dining discovery: The app dynamically recalculates walking times, contextual distance badges ("X min walk from [Building]"), and reachable eateries based on the student's selected campus reference building (ML, C, RGD, Franco, SD, W). |
+| b. Type 2 BQ | BQ6: Filter session duration tracking (`samuel_bq_filter_session`) measuring time spent configuring price, distance, and dietary criteria, processed by the Python Flask microservice to compute averages and distribution histograms. |
+| d. Smart | Interactive Campus Map with spatial building routing and multi-criteria constraint solver: cross-references geographic coordinates of campus buildings and restaurants with budget, dietary, and walking-time constraints. |
+| e. Authentication | Firebase Authentication: user registration, login, institutional email domain validation (`@uniandes.edu.co`), session persistence, and secure logout in ProfileScreen. |
+| f. External service | Google Cloud Firestore & GIS Web Tile Services: bidirectional synchronization of restaurant catalog and telemetry events to Cloud Firestore, along with real-time satellite tile streaming from Esri and OpenStreetMap. |
 
 ## 5. Ethics Video
 
