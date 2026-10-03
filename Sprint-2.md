@@ -364,6 +364,56 @@ sequenceDiagram
     R-->>VM: updated restaurants
 ```
 
+
+
+```mermaid
+flowchart LR
+    MAPV["<b>Map / Home screen</b>"]
+    EXV["<b>Explore screen</b>"]
+    REVV["<b>QR + Review screens</b>"]
+    AUV["<b>Login + Profile screens</b>"]
+
+    HVM["<b>HomeViewModel</b><br/>CampusMapViewModel"]
+    EVM["<b>ExploreViewModel</b>"]
+    RVM["<b>ScanQrViewModel</b><br/>WriteReviewViewModel"]
+    AVM["<b>AuthViewModel</b><br/>ProfileViewModel"]
+
+    LOC["<b>UserLocationTracker</b><br/>GPS / Building strategy"]
+    TEL["<b>TelemetryService</b>"]
+    REPO["<b>Repositories</b><br/>Restaurant · Review · Auth · UserProfile"]
+
+    FS[("<b>Cloud Firestore</b>")]
+    FA[("<b>Firebase Auth</b>")]
+    GPS["<b>GPS sensor</b>"]
+
+    MAPV -- "method call" --> HVM
+    EXV -- "method call" --> EVM
+    REVV -- "method call" --> RVM
+    AUV -- "method call" --> AVM
+
+    HVM -. "notifyListeners()" .-> MAPV
+    EVM -. "notifyListeners()" .-> EXV
+    RVM -. "notifyListeners()" .-> REVV
+    AVM -. "notifyListeners()" .-> AUV
+
+    HVM -- "Future / Stream" --> REPO
+    EVM -- "Stream" --> REPO
+    RVM -- "Future" --> REPO
+    AVM -- "Future / Stream" --> REPO
+
+    LOC -. "location changed" .-> HVM
+    LOC -. "location changed" .-> EVM
+    GPS -- "position Stream" --> LOC
+
+    HVM -- "fire-and-forget" --> TEL
+    EVM -- "fire-and-forget" --> TEL
+    RVM -- "fire-and-forget" --> TEL
+
+    REPO -- "snapshots() / get / set" --> FS
+    REPO -- "authStateChanges()" --> FA
+    TEL -- "telemetry_events" --> FS
+```
+
 **Rationale**
 
 Solid arrows are requests (one component asks another to do something); dotted arrows are notifications (one component tells another that something changed).
