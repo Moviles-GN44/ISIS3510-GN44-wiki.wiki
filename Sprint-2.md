@@ -423,6 +423,8 @@ This contribution preserves the existing review functionality while adding the s
 | **BQ4** - How often do students open dish photos when they inspect a restaurant menu?| Type 2 | Karin | Kotlin | Shows whether dish photos get attention. The result is the share of menu inspection events where a student opened a photo  |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
+* BQ4 was changed to make it more specific and measurable. The new version focuses on how often students open dish photos during menu inspection, which can be directly measured through telemetry events. 
+
 ## 2. Analytics Pipeline
 ### BQ4
 <img width="482" height="562" alt="aaaaaa drawio" src="https://github.com/user-attachments/assets/6d7f3cc2-dd74-4190-9cdc-378162f4ecab" />
