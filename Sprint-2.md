@@ -1,12 +1,15 @@
 # Sprint 2 – App Implementation
 
+# flutter app
+
 ## 1. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ5** – What is the completion rate of users scanning a QR code at a physical location to leave a review versus users searching manually to leave a review? | Type 2 | Felipe Boada | Flutter | Shows whether scanning the QR helps or hurts users finishing a review, since QR reviews are the most reliable data. |
 | **BQ3** – Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences? | Type 2 | Catalina Álvarez | Flutter | Helps identify which information students consult the most when comparing dining options, so the app can understand which criteria are more relevant during the decision process. |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+|  **BQ6** – How much time on average does a student spend setting up filters such as price, distance, and dietary preferences before finally selecting a restaurant profile? | Type 2 | Juan José Ortiz | Flutter | Measures the friction students face when deciding where to eat with little time between classes. Comparing sessions with and without the "Suggested for you" filters shows whether the app makes that decision faster.|
+| **BQ9** – How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most? | Type 3 | Juan José Ortiz | Flutter | Shows whether dietary filters are a feature students actually rely on when choosing where to eat, and which restrictions matter most, so the team can decide which dietary information to prioritize for each restaurant. |
 
 
 ## 2. Analytics Pipeline
@@ -25,6 +28,7 @@ flowchart TD
 
     B --> C[BQ3 - Restaurant comparison]
     B --> D[BQ5 - Review flow]
+    B --> T[BQ9 / BQ6 - Explore filters]
 
     C --> E[TelemetryService]
     E --> F[restaurant_comparison_criterion]
@@ -55,6 +59,30 @@ flowchart TD
     G --> Q[Review funnel analysis]
     Q --> R[Compare QR vs manual completion]
     R --> S[BQ5 result]
+
+    T --> U[ExploreViewModel]
+    U --> E
+    E --> V[filter_applied]
+    E --> W[filter_session_completed]
+    V --> G
+    W --> G
+
+    G --> X[BQ9AnalyticsService]
+    X --> X0[Filter filter_applied events]
+    X0 --> X1[Count filter uses by type]
+    X1 --> X2[Dietary share vs other filters]
+    X1 --> X3[Most selected restriction]
+    X2 --> Y[BQ9 result]
+    X3 --> Y
+
+    G --> Z[BQ6AnalyticsService]
+    Z --> Z0[Filter filter_session_completed events]
+    Z0 --> Z1[Average and median time to decide]
+    Z0 --> Z2[Distribution by time range]
+    Z0 --> Z3[With vs without suggestion]
+    Z1 --> Z4[BQ6 result]
+    Z2 --> Z4
+    Z3 --> Z4
 ```
 
 
@@ -132,11 +160,145 @@ This transforms the collected telemetry into aggregated information that can be 
 The interaction frequency is used as an indicator of which information students consult the most during the restaurant comparison process. It does not by itself prove that a criterion was the final reason for choosing a restaurant.
 
 
+
+### BQ9 events
+
+BQ9 tracks which filters students apply on the Explore screen.
+
+**Collection flow:**
+
+`Apply Filters → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry_events)`
+
+Each tap on **Apply Filters** sends one `filter_applied` event per active filter. Events from the same search share an `applyId`. A search without filters is sent once with `filterType: none`.
+
+| Event | When | Params |
+|---|---|---|
+| filter_applied | User applies a dietary filter | filterType: dietary, value: vegan / gluten_free / lactose_free, applyId, filtersCount, userId |
+| filter_applied | User applies a walking time limit | filterType: walking_time, value: 5 / 10 / 15, applyId, filtersCount, userId |
+| filter_applied | User applies a budget range | filterType: price, value: min-max (e.g. 0-25000), applyId, filtersCount, userId |
+| filter_applied | User applies a payment method | filterType: payment, value: Cash / Cards / Nequi, applyId, filtersCount, userId |
+| filter_applied | User applies a category | filterType: category, value: Fast Food / Executive Lunch, applyId, filtersCount, userId |
+| filter_applied | User applies no filters | filterType: none, value: none, applyId, filtersCount: 0 |
+
+
+### BQ9 Analytics Processing
+
+`BQ9AnalyticsService` reads events where `eventName = filter_applied` and computes:
+
+- Number of uses of each filter type.
+- Share of all filter uses that are dietary filters.
+- Share of searches that used at least one dietary filter (grouping events by `applyId`).
+- Most used filter type.
+- Most selected dietary restriction.
+
+### BQ6 events
+
+BQ6 measures how long a student spends setting filters before choosing a restaurant.
+
+A session starts with the first interaction on the Explore screen (changing a filter, applying, or using the suggestion) and ends when the student opens a restaurant from the results.
+
+| Event | When | Params |
+|---|---|---|
+| filter_session_completed | User opens a restaurant from the Explore results | durationMs, filtersCount, filterChanges, searches, usedSuggestion, restaurantId, userId |
+
+
+### BQ6 Analytics Processing
+
+`BQ6AnalyticsService` reads events where `eventName = filter_session_completed` and computes:
+
+- Average and median time to decide.
+- Distribution of sessions: < 5 s, 5–10 s, 10–20 s, > 20 s.
+- Average time with and without the "Suggested for you" filters.
+- Average number of filter changes per session.
+
+
+
+
+
 ## 3. Architectural Design
 
 ### 3.1 Architecture
 
-⚠️ **Group architecture diagram and rationale pending.**
+
+```mermaid
+flowchart TB
+    subgraph VIEW["VIEW"]
+        direction LR
+        v1[Home / Map]
+        v2[Explore]
+        v3[Restaurant detail]
+        v4[QR scanner]
+        v5[Write review]
+        v6[Login / Register]
+        v7[Profile]
+        v7[Profile]
+    end
+
+    subgraph VIEWMODEL["VIEWMODEL"]
+        direction LR
+        vm1[HomeViewModel]
+        vm2[CampusMapViewModel]
+        vm3[ExploreViewModel]
+        vm4[ScanQrViewModel]
+        vm5[WriteReviewViewModel]
+        vm6[AuthViewModel]
+        vm7[ProfileViewModel]
+    end
+
+    subgraph MODEL["MODEL"]
+        direction TB
+        subgraph REPO["Repositories"]
+            direction LR
+            r1[RestaurantRepository]
+            r2[CampusRestaurantsRepository]
+            r3[ReviewRepository]
+            r4[AuthRepository]
+            r5[UserProfileRepository]
+        end
+        subgraph SERV["Services"]
+            direction LR
+            s1[UserLocationTracker]
+            s2[TelemetryService]
+            s3[Analytics services]
+            s4[Recommendation strategies]
+        end
+        subgraph ENT["Entities"]
+            direction LR
+            m1[Restaurant]
+            m2[Review]
+            m3[AppUser]
+            m4[RestaurantFilters]
+        end
+    end
+
+    subgraph EXT["BACKEND AND DEVICE"]
+        direction LR
+        e1[(Firebase Auth)]
+        e2[(Cloud Firestore)]
+        e3[OpenStreetMap]
+        e4[GPS · Camera · Light sensor]
+    end
+
+    VIEW -- "user actions" --> VIEWMODEL
+    VIEWMODEL -- "notifyListeners()" --> VIEW
+    VIEWMODEL --> MODEL
+    MODEL --> EXT
+```
+
+**Rationale**
+
+The Flutter app follows **MVVM** with a **Repository** layer, and uses **Firebase** as its backend.
+
+- **View:** the screens (Home/Map, Explore, Restaurant detail, QR scanner, Write review, Login/Register, Profile). They only draw the current state and send the user's actions to their ViewModel. They never access Firebase directly.
+- **ViewModel:** one per screen. It holds the screen state and its logic (selected restaurant, filters, location, loading and errors) and notifies the View when something changes through `ChangeNotifier`. Because it does not depend on widgets, it can be tested without the UI.
+- **Model:** the data and logic shared by the app.
+  - **Repositories** hide where the data comes from (Firestore, Firebase Auth) and return the app's own types, so moving from mock data to Firestore did not change any screen.
+  - **Services** hold logic used by several screens: location (`UserLocationTracker`), telemetry, analytics and recommendation strategies. This avoids duplicating it in each ViewModel.
+  - **Entities** (`Restaurant`, `Review`, `AppUser`, `RestaurantFilters`) are the data types every layer shares.
+- **Backend and device:** Firebase is shared with the Kotlin app (Auth for `@uniandes.edu.co` accounts; Firestore for restaurants, reviews, user profiles and analytics events). OpenStreetMap provides the campus map, and the phone sensors provide location, photos and light.
+
+**Why this structure:** each layer only talks to the next one. Members could work on different screens at the same time without conflicts, a screen can change without touching the data, and the data source can change without touching the screens.
+
 
 #### Catalina – MVVM Contribution
 
@@ -155,7 +317,64 @@ This keeps UI responsibilities separated from state management, recommendation l
 
 ### 3.2 Architecture Design
 
-⚠️ **Group architecture design diagram and rationale pending.**
+
+
+```mermaid
+sequenceDiagram
+    actor S as Student
+    participant V as View
+    participant VM as ViewModel
+    participant LT as UserLocationTracker
+    participant R as Repository
+    participant T as TelemetryService
+    participant F as Cloud Firestore
+
+    Note over V,F: Opening the app
+    VM->>R: watchRestaurants()
+    R->>F: restaurants.snapshots()
+    LT->>LT: GPS strategy (fallback: building)
+    F-->>R: restaurant documents
+    R-->>VM: List<Restaurant>
+    LT-->>VM: location changed
+    VM->>VM: measure distances from the student
+    VM-->>V: notifyListeners()
+    V->>V: redraw map and "Near you"
+
+    Note over S,F: Filtering on Explore
+    S->>V: Apply Filters
+    V->>VM: applyFilters()
+    VM->>VM: filter and sort results
+    VM-->>V: notifyListeners()
+    VM-)T: filter_applied (BQ9)
+    T-)F: telemetry_events
+    S->>V: open a restaurant
+    V->>VM: openRestaurant()
+    VM-)T: filter_session_completed (BQ6)
+    T-)F: telemetry_events
+
+    Note over S,F: Publishing a review
+    S->>V: Publish
+    V->>VM: publish()
+    VM->>R: addReview()
+    R->>F: reviews.add() + update restaurant rating
+    F-->>R: saved (or queued offline)
+    VM-)T: review_published (BQ5)
+    VM-->>V: notifyListeners()
+    F-->>R: new rating via snapshots()
+    R-->>VM: updated restaurants
+```
+
+**Rationale**
+
+Solid arrows are requests (one component asks another to do something); dotted arrows are notifications (one component tells another that something changed).
+
+- **View → ViewModel (method call):** each screen calls its ViewModel when the user acts, for example `selectRestaurant`, `applyFilters`, `publish` or `signIn`. Keeping the call in one direction means the screen has no business logic.
+- **ViewModel → View (`notifyListeners`):** ViewModels are `ChangeNotifier`s and the screens redraw through `ListenableBuilder` (**Observer** pattern). A ViewModel does not know which widgets use it, so several views can follow the same state; for example, the map and the restaurant preview both follow `HomeViewModel`.
+- **ViewModel → Repository (`Future` / `Stream`):** one-time operations return a `Future` (sign in, publish a review, save the preferred building). Data that changes over time arrives as a `Stream`: restaurants through Firestore `snapshots()` and the session through `authStateChanges()`. This makes the app reactive: a new rating or a sign-in reaches every open screen without reloading.
+- **Shared location:** `UserLocationTracker` reads the GPS position stream, or a campus building when the GPS is not available, and notifies both the map and Explore. Both screens measure distances from the same place without duplicating location logic.
+- **Telemetry (fire-and-forget):** ViewModels send BQ events to `TelemetryService` without waiting for a response, so analytics never slows down or blocks the user.
+- **Firebase access in one layer:** only the repositories and `TelemetryService` talk to Firestore and Firebase Auth. Firestore's local cache answers reads and queues writes when there is no connection, and syncs them when it returns, so the app keeps working offline.
+
 
 
 ### 3.3 Design Patterns
@@ -166,7 +385,7 @@ This keeps UI responsibilities separated from state management, recommendation l
 | Structural | Adapter | AuthRepository and ReviewRepository | Felipe | Firebase returns its own types and the repositories convert them into the app's types, so ViewModels can work with the data. |
 | Behavioral | Observer | ChangeNotifier + ListenableBuilder and authStateChanges() stream | Felipe | Views subscribe to ViewModels and redraw when notified and AuthViewModel observes the session to react to sign-in and sign-out. |
 | Behavioral | **Strategy** | RestaurantRecommendationStrategy + FasterRestaurantStrategy + SmartRestaurantStrategy | Catalina | The recommendation algorithm is encapsulated behind a common strategy interface. The repository can use different recommendation algorithms without changing the UI or repository flow. SmartRestaurantStrategy ranks alternatives using waiting time, distance, rating and average menu price. |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Behavioral | **Strategy** | LocationStrategy + GpsLocationStrategy + BuildingLocationStrategy, used by UserLocationTracker | Juan José | Knowing where the student is can be done in different ways. The GPS strategy reads the phone sensor; the building strategy places the student at a campus building. The tracker starts with the GPS and switches at runtime to a building when the GPS fails (no permission, location off, low accuracy or a position outside campus), or when the student picks one. The map, the Explore screen and the distance calculation only receive coordinates and never depend on how they were obtained. |
 
 
 ### 3.4 Architectural Tactics
@@ -183,7 +402,12 @@ This keeps UI responsibilities separated from state management, recommendation l
 | Performance | Asynchronous processing | BQ3 telemetry events are sent asynchronously to Firestore without placing the database operation directly in the UI | Catalina |
 | Maintainability | Strategy-based recommendation | Restaurant recommendation algorithms are separated from the repository through RestaurantRecommendationStrategy | Catalina |
 | Maintainability | Analytics separation | BQ3 aggregation is handled by BQ3AnalyticsService instead of mixing analytics processing with telemetry collection or UI logic | Catalina |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Availability | Graceful degradation | When the GPS is unavailable, the location falls back to the student's preferred building (or ML) instead of failing | Juan José |
+| Reliability | Input filtering | GPS readings with more than 50 m of error and positions outside campus are discarded so the location does not jump | Juan José |
+| Performance | Caching | Restaurants come from a real-time Firestore listener with local cache, so the map and Explore keep working offline | Juan José |
+| Usability | Scope limitation | The map camera is constrained to the campus bounds, keeping the app focused on nearby options | Juan José |
+| Maintainability | Shared location service | UserLocationTracker is shared by the map and Explore instead of duplicating location and distance logic | Juan José |
+| Maintainability | Analytics separation | BQ9 and BQ6 aggregation live in BQ9AnalyticsService and BQ6AnalyticsService, separate from collection and UI | Juan José |
 
 
 ## 4. Implemented Features
@@ -330,7 +554,6 @@ The processing flow is:
 
 `Cloud Firestore → BQ3AnalyticsService → Aggregation → BQ3 result`
 
-⚠️ Firestore persistence could not yet be verified from the Flutter Web environment because the shared Firebase project does not currently include the Firebase Web configuration in the repository.
 
 
 #### Catalina – Analytics Contribution
@@ -411,9 +634,96 @@ The view supports camera/gallery selection, photo preview, removal or replacemen
 This contribution preserves the existing review functionality while adding the sensor interaction required for Sprint 2.
 
 
-### 4.3 ⚠️
+### 4.3 Juan José
 
-⚠️
+| Item | Feature |
+|---|---|
+| a. Sensor | GPS shows the student's real position on the map and measures walking distance and time to each restaurant |
+| b. Type 2 BQ | BQ6: time students spend setting filters before choosing a restaurant, with and without the filter suggestion |
+| c. Context aware | "Near you": detects the campus building the student is in and highlights the restaurants reachable in 3 minutes |
+| d. Smart | Suggests the filters the student usually applies, learned from their own past searches |
+| e. Authentication | Preferred building saved in the student's account (`users/{uid}`) and a Profile that shows the signed-in student's real data |
+| f. External service | Real campus map with OpenStreetMap tiles and restaurants read in real time from Cloud Firestore |
+
+
+
+#### Juan José – BQ6 (Type 2)
+
+**BQ6:** How much time on average does a student spend setting up filters such as price, distance, and dietary preferences before finally selecting a restaurant profile?
+
+A filter session starts with the first interaction on the Explore screen and ends when the student opens a restaurant from the results. The app sends a `filter_session_completed` event with the duration, number of filters, filter changes, searches, and whether the suggestion was used.
+
+`BQ6AnalyticsService` calculates the average and median time to decide, the distribution by time range, and the comparison with and without the suggestion. This shows how much friction students face and whether the suggestion reduces it.
+
+
+#### Juan José – BQ9 (Type 3)
+
+**BQ9:** How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most?
+
+Every tap on **Apply Filters** in the Explore screen sends one `filter_applied` event per active filter to `telemetry_events`. Events from the same search share an `applyId`.
+
+`BQ9AnalyticsService` groups the events by filter type and by dietary restriction to obtain the share of dietary filters against the others, the share of searches that use a dietary filter, the most used filter type and the most selected restriction.
+
+
+#### Juan José – Sensor
+
+The app uses the phone's GPS through `geolocator`. Before reading the position it checks that location is enabled and asks for permission. Readings with more than 50 m of error and positions outside campus are ignored.
+
+The position updates the student's marker on the map and the walking distance and time to every restaurant (straight-line distance with the haversine formula, multiplied by 1.3 for detours and divided by 80 m/min).
+
+If the GPS cannot be used, the app falls back to the student's preferred building, and the student can also pick a building from the "Where are you?" sheet.
+
+
+#### Juan José – Context-Aware Feature
+
+The map adapts to the student's location without being asked. Using the current position (GPS or chosen building), the app finds the closest campus building within 120 m of its entrance and the restaurants reachable in 3 minutes on foot.
+
+A "Near you" banner shows, for example, "Near RGD · 5 restaurants under 3 min · closest: Burger Play - RGD". Restaurants farther away are dimmed. The banner updates as the student walks, and tapping it selects the closest restaurant.
+
+
+#### Juan José – Smart Feature
+
+The Explore screen suggests the filters the student usually applies.
+
+`FilterSuggestionService` reads the student's own `filter_applied` events, groups them by search, keeps the latest 10 searches, and suggests every filter that appears in at least half of them (and in at least two). With fewer than two searches there is no suggestion yet.
+
+The suggestion appears as "Suggested for you · Vegan · < 10 min · Based on your last 4 searches" and is applied with one tap. It is hidden when those filters are already selected.
+
+
+#### Juan José – Authentication
+
+The student's preferred building is stored in their account in `users/{uid}`, using the same `preferredBuilding` field and codes (`ML`, `SD`, `RGD`…) as the Kotlin app. It is changed from the Profile screen and written with merge, so no other field of the document is removed.
+
+After signing in, the preferred building becomes the location used when the GPS is not available. When the student signs out it goes back to ML.
+
+The Profile screen shows the signed-in student's name, initials, email, number of published reviews (from the `reviews` collection) and preferred building, instead of the previous mock data.
+
+
+#### Juan José – External Service
+
+The map uses OpenStreetMap tiles through `flutter_map`, with the camera limited to the campus.
+
+Restaurants are read from the Cloud Firestore `restaurants` collection in real time and mapped with `Restaurant.fromFirestore` (location, price, category, dietary options, payment methods and menu). Changes in Firestore, such as a new rating, reach the app without reloading.
+
+
+#### Juan José – Architectural Pattern Contribution
+
+Juan José built the campus map, the Explore screen and the Profile data flow as MVVM components: `CampusMapViewModel`, `ExploreViewModel` and `ProfileViewModel` hold the state, and `CampusRestaurantsRepository` and `UserProfileRepository` handle Firestore. Location logic lives in `UserLocationTracker`, shared by the map and Explore.
+
+
+#### Juan José – Design Pattern Contribution
+
+Juan José implemented the **Strategy behavioral design pattern** for the student's location.
+
+The common interface is `LocationStrategy`, with the implementations `GpsLocationStrategy` and `BuildingLocationStrategy`.
+
+`UserLocationTracker` is the context: it starts with the GPS strategy and switches to the building strategy when the GPS fails or the student picks a building. Consumers only receive coordinates, so a new way of locating the student can be added without changing the map or the distance calculation.
+
+
+#### Juan José – View Contribution
+
+Juan José implemented the **Explore** screen: filters by category, walking time, budget, dietary restriction and payment method, a list of matching restaurants ordered by distance with an empty state, and the "Suggested for you" card. He also built the real campus map (markers, "Where are you?" sheet, location controls and "Near you" banner) and the Profile screen with the signed-in student's data and the preferred building selector.
+
 
 # Kotlin app
 ## 1. Business Questions
