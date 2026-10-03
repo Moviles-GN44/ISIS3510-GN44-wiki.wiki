@@ -420,13 +420,17 @@ This contribution preserves the existing review functionality while adding the s
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
-| **BQ4** - What percentage of students check a restaurant's photo menu before deciding to go?| Type 2 | Karin | Kotlin | Shows whether dish photos influence the decision to visit a restaurant. A visit is confirmed by the QR review flow, so the answer compares visits made after looking at dish photos against visits made without looking at them. |
+| **BQ4** - How often do students open dish photos when they inspect a restaurant menu?| Type 2 | Karin | Kotlin | Shows whether dish photos get attention. The result is the share of menu inspection events where a student opened a photo  |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
 ## 2. Analytics Pipeline
-⚠️ Group architecture diagram and rationale pending.
+### BQ4
+<img width="482" height="562" alt="aaaaaa drawio" src="https://github.com/user-attachments/assets/6d7f3cc2-dd74-4190-9cdc-378162f4ecab" />
 
-# BQ4 events
+
+When a student opens a dish photo, the app saves an event. The event goes through RestaurantViewModel and AnalyticsRepository, which adds a session ID. The app saves it in the background in Cloud Firestore (telemetry_events). A Python service reads the events from Firestore and keeps only the menu inspection events. Then it counts the events where a photo was opened and calculates the percentage: photo events divided by all menu inspection events. This percentage is the BQ4 result. The QR review events are also saved, but BQ4 does not use them.
+
+### BQ4 events
 | Event | When | Params |
 |---|---|---|
 | `karin_bq_menu_inspection` | The student opens a dish photo in a restaurant menu | "restaurant_id", "dish_id", "dish_count", "checked_photos", `session_id` |
