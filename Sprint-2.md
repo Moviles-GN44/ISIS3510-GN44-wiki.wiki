@@ -438,8 +438,22 @@ When a student opens a dish photo, the app saves an event. The event goes throug
 
 ## 3. Architectural Design
 ### a. Architecture:
+#### Overall System Structure
+
+<img width="700" height="1000" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/5db1cb2a-0d77-44e6-be20-f7ec8ab2775c" />
+
+Justification
+The application is organized into User Interface (UI), ViewModel, and repository layers, primarily following the MVVM pattern. Jetpack Compose screens do not access Firestore directly; instead, they use ViewModels that delegate access to the repositories.
+Firebase serves as the primary backend: authentication handles user management and password recovery, while Cloud Firestore stores data regarding restaurants, users, reviews, and telemetry events.
+The Python pipeline is decoupled from the Android application; it consumes events from "telemetry_events" and calculates BQ4/BQ6 metrics. This separation ensures that analytical processing does not depend on mobile presentation logic.
 
 ### b. Architecture design:
+#### Communication Between Main Components
+<img width="1500" height="400" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/9145deb3-d275-4f3a-ad69-dffb671f9e25" />
+
+Justification:
+Communication in the app goes in one direction: the screen talks to the ViewModel, the ViewModel talks to the repository, and the repository talks to the external service (Firebase). This way the screens do not know anything about Firebase or how the data is saved. For example, ReviewScreen does not write to Firestore: it sends the action to ReviewViewModel, which uses RestaurantRepository and AnalyticsRepository. The state comes back the other way with StateFlow: the repository or ViewModel updates it and the Compose screen redraws by itself. Because of this, changes like a new restaurant rating or a login state show up in the UI without extra code.
+
 
 ### c. Design patterns and tactics:
 #### Desing patterns
@@ -470,7 +484,7 @@ When a student opens a dish photo, the app saves an event. The event goes throug
 
 
 ## 4. Implemented Features
-We chose a over b
+We chose a over c
 
 ### 4.1 Karin
 | Item | Feature |
