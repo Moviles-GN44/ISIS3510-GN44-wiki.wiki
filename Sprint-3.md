@@ -1,5 +1,47 @@
+# Flutter app
+
 # 1. Changes from Sprint 2 feedback
 
 # 2. Eventual connectivity scenarios
+
+### Juan José – EC1: Opening the Profile offline
+
+**Scenario:** The student opens the Profile with no internet connection (airplane mode, no signal inside a building).
+
+**Before:** The review count was read once with `get()`. Offline it either showed an outdated number without telling the student, or stayed empty.
+
+**Strategy – Cached data with offline label:** The review count is now a live Firestore stream (`snapshots(includeMetadataChanges: true)`). Firestore serves the copy cached on the phone, and the snapshot metadata (`isFromCache`) tells the app where the data came from.
+
+**App behavior:**
+1. Offline, the Profile shows the cached count with the label **"Reviews (offline)"**.
+2. When the connection is back, Firestore emits the server snapshot, and the number and label update by themselves without reloading the screen.
+
+**Why:** The review count is informative, not critical, so showing the last known value is better than an empty screen, as long as the student knows it may be outdated. The same `isFromCache` pattern is used in Explore, so the app behaves consistently offline.
+
+| Online | Offline | Back online |
+|---|---|---|
+| ![](images/sprint3/juanjose/ec1-online.png) | ![](images/sprint3/juanjose/ec1-offline.png) | ![](images/sprint3/juanjose/ec1-back-online.png) |
+
+### Juan José – EC2: Changing the preferred building offline
+
+**Scenario:** The student changes their preferred building on the Profile with no connection.
+
+**Strategy – Queued write with visible pending state:** The change is applied immediately on the phone, so the map already uses it as the fallback location when GPS is unavailable. Firestore keeps the write in its local queue and sends it when the connection is back. `PreferredBuildingSync` counts the saves the server has not confirmed yet (`isSyncing`), because the Firestore write only completes once the server acknowledges it.
+
+**App behavior:**
+1. The student picks a building, and it is shown and used right away.
+2. Below it the Profile shows **"Saved on this phone. It will sync when you are back online."**
+3. When the connection is back and the server confirms the write, the message disappears.
+
+**Why:** The preferred building belongs to a single student and the last write wins, so there are no conflicts to resolve, and Firestore's offline queue is enough without a custom one. Showing the pending state tells the student the change is not lost, and that it has not reached their account (or the Kotlin app) yet.
+
+| Change offline | Pending sync | Synced |
+|---|---|---|
+| ![](images/sprint3/juanjose/ec2-change.png) | ![](images/sprint3/juanjose/ec2-pending.png) | ![](images/sprint3/juanjose/ec2-synced.png) |
+
+
+
+
+
 
 # 3. 
