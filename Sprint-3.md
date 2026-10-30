@@ -41,7 +41,44 @@
 
 
 
-
-
-
 # 3. 
+
+### 3a. Features
+
+| Feature | Owner | Sprint | Sprint 3 strategies |
+|---|---|---|---|
+| Campus map with GPS / building location | Juan José Ortiz | 2 | Eventual connectivity (in progress) |
+| Explore filter suggestions (smart feature) | Juan José Ortiz | 2 | Multi-threading |
+| Profile + preferred building (authentication) | Juan José Ortiz | 2 | Eventual connectivity |
+
+### 3b. Business Questions
+
+| BQ | Type | Implemented by | Platform | Rationale |
+|---|---|---|---|---|
+| TODO | TODO | Juan José Ortiz | Flutter | TODO |
+
+### 3c. Eventual Connectivity Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Cached data with offline label + live update | Profile – review count | Juan José Ortiz | See EC1 |
+| Queued write with pending-sync state | Profile – preferred building | Juan José Ortiz | See EC2 |
+
+### 3d. Local Storage Strategies
+
+| Strategy | What is stored | Where | Owner | Why |
+|---|---|---|---|---|
+| | | | | |
+
+### 3e. Multi-threading Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Background isolate with `compute()` | `FilterSuggestionService.suggest`, `BQ6AnalyticsService.aggregate`, `BQ9AnalyticsService.aggregate` | Juan José Ortiz | Processing the telemetry history runs off the UI threadso the app never freezes |
+
+
+### 3f. Caching Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| | | | |
