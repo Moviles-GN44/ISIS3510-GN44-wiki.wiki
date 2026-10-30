@@ -20,7 +20,7 @@
 
 | Online | Offline | Back online |
 |---|---|---|
-| ![](images/sprint3/juanjose/ec1-online.png) | ![](images/sprint3/juanjose/ec1-offline.png) | ![](images/sprint3/juanjose/ec1-back-online.png) |
+| <img width="250" alt="Profile online" src="https://github.com/user-attachments/assets/145d8f36-1976-4eb0-b609-ddbc4333daa8" /> | <img width="250" alt="Profile offline" src="https://github.com/user-attachments/assets/fab07316-4747-4cea-bb2c-012ec6bacea4" /> | <img width="250" alt="Profile back online" src="https://github.com/user-attachments/assets/f55cc32c-2b61-42a8-9d4f-e1f356d140ad" /> |
 
 ### Juan José – EC2: Changing the preferred building offline
 
@@ -35,10 +35,9 @@
 
 **Why:** The preferred building belongs to a single student and the last write wins, so there are no conflicts to resolve, and Firestore's offline queue is enough without a custom one. Showing the pending state tells the student the change is not lost, and that it has not reached their account (or the Kotlin app) yet.
 
-| Change offline | Pending sync | Synced |
+| Online | Offline | Back online |
 |---|---|---|
-| ![](images/sprint3/juanjose/ec2-change.png) | ![](images/sprint3/juanjose/ec2-pending.png) | ![](images/sprint3/juanjose/ec2-synced.png) |
-
+| <img width="250" alt="Profile online" src="https://github.com/user-attachments/assets/145d8f36-1976-4eb0-b609-ddbc4333daa8" /> | <img width="250" alt="Profile offline" src="https://github.com/user-attachments/assets/fab07316-4747-4cea-bb2c-012ec6bacea4" /> | <img width="250" alt="Profile back online" src="https://github.com/user-attachments/assets/f55cc32c-2b61-42a8-9d4f-e1f356d140ad" /> |
 
 
 # 3. 
