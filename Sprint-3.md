@@ -122,9 +122,6 @@
 
 **Testing:** Three automated tests passed: an unknown code waits for the connection offline, the pending code is verified when the connection is back, and a code from outside the app is still rejected offline.
 
-| Online | Offline | Back online |
-|---|---|---|
-| <img width="250" alt="QR online" src="PEGA_URL_QR_ONLINE" /> | <img width="250" alt="QR offline" src="PEGA_URL_QR_OFFLINE" /> | <img width="250" alt="QR back online" src="PEGA_URL_QR_BACK_ONLINE" /> |
 
 ### Felipe – EC6: Publishing a review offline
 
@@ -172,9 +169,10 @@
 
 **Testing:** One automated test passed: the estimate built from saved reports is marked as coming from the cache.
 
-| Online | Offline |
-|---|---|
-| <img width="250" alt="Wait time online" src="PEGA_URL_WAIT_ONLINE" /> | <img width="250" alt="Wait time offline" src="PEGA_URL_WAIT_OFFLINE" /> |
+| Online | Offline | Back online |
+|---|---|---|
+| <img width="250" alt="Wait time online" src="https://github.com/user-attachments/assets/01961a03-1139-4ead-924c-5da03b62ff9a" /> | <img width="250" alt="Wait time offline" src="https://github.com/user-attachments/assets/e45ce636-94b1-4325-b4bc-ae32cae1da00" /> | <img width="250" alt="Wait time back online" src="https://github.com/user-attachments/assets/3fe4c391-f391-4c1e-a534-62cd99163481" /> |
+
 
 # 3. Sprint 3 Deliverable.
 
