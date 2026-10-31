@@ -125,11 +125,39 @@
 | Queued write with pending-sync state | Profile – preferred building | Juan José Ortiz | See EC2 |
 | Cached data with offline notice + recovery on reconnect (`connectivity_plus`) | Campus map – restaurants and tiles | Juan José Ortiz | See EC3 |
 
+| Firestore cache with a visible status message and automatic updates | Explore – restaurant results | Catalina Álvarez | Allows students to see saved restaurant information and know when it may be outdated. See EC4. |
+
+
 ### 3d. Local Storage Strategies
 
 | Strategy | What is stored | Where | Owner | Why |
 |---|---|---|---|---|
-| | | | | |
+
+| SharedPreferences (`SharedPreferencesAsync`) | Category, walking time, budget, dietary restrictions and payment methods | Explore filters (`FilterPreferencesService`) | Catalina Álvarez | Students do not need to select the same filters every time they open Explore. |
+
+
+#### Catalina – Saved Explore filters
+
+For Local Storage, I worked on saving the filters selected by the student in Explore.
+
+I used `SharedPreferencesAsync` to save the category, walking time, budget, dietary restrictions and payment methods. This information is stored locally as JSON.
+
+Whenever the student changes a filter, the app saves the new selection. It also saves the changes when the student clears the filters or uses a suggested set of filters.
+
+When Explore opens again, the saved preferences are loaded. If nothing has been saved, the app uses the default filters.
+
+**Why:** Students may have similar food preferences or budgets every day. Saving their filters helps them search faster without selecting everything again.
+
+**Files:**
+- `lib/services/filter_preferences_service.dart`
+- `lib/viewmodels/explore_view_model.dart`
+
+**Evidence:** [PR #35 – Local Storage](https://github.com/Moviles-GN44/Flutter-app/pull/35)
+
+**Validation:** After combining this feature with the changes from the team, all 38 automated tests passed.
+
+⚠️ **Pending:** Test that the filters remain saved after restarting the app on a real device.
+
 
 ### 3e. Multi-threading Strategies
 
@@ -143,3 +171,35 @@
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Disk cache with 30-day freshness and stale fallback offline | Campus map tiles (`CachedTileProvider`) | Juan José Ortiz | The campus map shows offline and tiles are not downloaded again |
+
+| In-memory cache with a 5-minute TTL | Restaurant details by ID (`RestaurantRepository`) | Catalina Álvarez | Avoids repeated Firestore requests when the same restaurant is requested several times within five minutes. |
+
+#### Catalina – Restaurant caching
+
+For Caching, I implemented an in-memory cache in `RestaurantRepository`.
+
+When the app requests a restaurant by ID, the repository first checks if it already has that restaurant saved.
+
+If the information is less than five minutes old, it uses the cached result instead of making another Firestore request. If the data is older than five minutes, the repository requests it again.
+
+I also added `clearCache()` to remove the saved information when needed.
+
+The cache only lasts while the repository instance is active.
+
+**Why:** A restaurant may be requested more than once while the student is using the app. Keeping recently fetched information helps avoid unnecessary requests.
+
+**Files:**
+- `lib/repositories/restaurant_repository.dart`
+- `lib/viewmodels/home_view_model.dart`
+- `lib/viewmodels/scan_qr_view_model.dart`
+
+**Evidence:** [PR #38 – Caching Strategy](https://github.com/Moviles-GN44/Flutter-app/pull/38)
+
+**Testing:** Four automated tests passed:
+1. The first request loads the restaurant.
+2. Repeated requests use the cached result.
+3. Clearing the cache causes another request.
+4. Expired data causes another request.
+
+⚠️ **Pending:** Test the caching behavior in the running application.
+
