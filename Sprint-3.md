@@ -61,10 +61,9 @@
 
 | Online | Offline | Back online |
 |---|---|---|
-| <img width="250" alt="Map online" src="LINK" /> | <img width="250" alt="Map offline" src="LINK" /> | <img width="250" alt="Map back online" src="LINK" /> |
+| <img width="250" alt="Online" src="https://github.com/user-attachments/assets/cc7928d5-9515-4bd2-b4e3-c4fdff63983b" /> | <img width="250" alt="Offline" src="https://github.com/user-attachments/assets/e8adacdd-3ece-44f5-b6a3-044dd2399c2e" /> | <img width="250" alt="Back online" src="https://github.com/user-attachments/assets/f7d6c8e1-1dd6-4ee6-9de5-88bb9b21593c" /> |
 
-
-# 3. 
+# 3. Sprint 3 Deliverable.
 
 ### 3a. Features
 
