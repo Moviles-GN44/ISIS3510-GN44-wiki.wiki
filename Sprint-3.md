@@ -92,7 +92,16 @@
 
 **Testing:** Three automated tests passed, covering loading, an empty cache and the transition from cached data to server-confirmed data.
 
-⚠️ **Pending:** Add screenshots of Explore online, offline and after reconnecting, and test the full scenario on a real device.
+| Online | Offline | Back online |
+|---|---|---|
+| 
+<img width="1080" height="2400" alt="EC4_explore_online" src="https://github.com/user-attachments/assets/fb3534f6-636c-4111-a9c5-3d98a39289ff" />
+|
+<img width="1080" height="2400" alt="EC4_explore_offline" src="https://github.com/user-attachments/assets/846ad5c9-38af-4ba0-adce-0d8e25e607fb" />
+| 
+<img width="1080" height="2400" alt="EC4_explore_back_online" src="https://github.com/user-attachments/assets/6d1128b5-e666-4e32-bcb0-f725539ce6dd" />
+ |
+
 
 ### Felipe – EC5: Scanning the QR code offline
 
