@@ -2,6 +2,8 @@
 
 # 1. Changes from Sprint 2 feedback
 
+No changes were requested for the Flutter features during the Sprint 2 oral exam.
+
 # 2. Eventual connectivity scenarios
 
 ### Juan José – EC1: Opening the Profile offline
@@ -38,6 +40,7 @@
 | Online | Offline | Back online |
 |---|---|---|
 | <img width="250" alt="Profile online" src="https://github.com/user-attachments/assets/145d8f36-1976-4eb0-b609-ddbc4333daa8" /> | <img width="250" alt="Profile offline" src="https://github.com/user-attachments/assets/fab07316-4747-4cea-bb2c-012ec6bacea4" /> | <img width="250" alt="Profile back online" src="https://github.com/user-attachments/assets/f55cc32c-2b61-42a8-9d4f-e1f356d140ad" /> |
+
 ### Juan José – EC3: Opening the campus map offline
 
 **Scenario:** The student opens the map with no connection, or loses it while using it, and later gets it back.
@@ -49,6 +52,7 @@
 - The map listens to the phone's network state (`connectivity_plus`). Firestore can take a while to reconnect after airplane mode, so the map does not wait for it: as soon as the network is back, it requests again the tiles that failed. When Firestore confirms the data with the server, it retries once more in case the network was not ready yet.
 
 **App behavior:**
+
 | Situation | What the student sees |
 |---|---|
 | Offline, restaurants saved | Pins and "Near you" work, with **"Offline · showing saved restaurants"** |
@@ -62,7 +66,6 @@
 | Online | Offline | Back online |
 |---|---|---|
 | <img width="250" alt="Online" src="https://github.com/user-attachments/assets/cc7928d5-9515-4bd2-b4e3-c4fdff63983b" /> | <img width="250" alt="Offline" src="https://github.com/user-attachments/assets/e8adacdd-3ece-44f5-b6a3-044dd2399c2e" /> | <img width="250" alt="Back online" src="https://github.com/user-attachments/assets/f7d6c8e1-1dd6-4ee6-9de5-88bb9b21593c" /> |
-
 
 ### Catalina – EC4: Using Explore without internet
 
@@ -91,6 +94,83 @@
 
 ⚠️ **Pending:** Add screenshots of Explore online, offline and after reconnecting, and test the full scenario on a real device.
 
+### Felipe – EC5: Scanning the QR code offline
+
+**Scenario:** The student finishes eating, has no signal inside the restaurant and scans the QR code to leave a review.
+
+**Before:** If the restaurant was not saved on the phone, the app showed **"This QR code is not from a campus restaurant"**, even when the code was valid. The real problem was the missing connection, not the code.
+
+**Strategy – Pending code + automatic retry on reconnect:** `ScanQrViewModel` listens to the phone's network state with `connectivity_plus`. If the restaurant cannot be found and there is no network, the code is kept as pending instead of being rejected. As soon as the network is back, the view model checks the code again by itself. If the restaurant is already in the Firestore offline cache, the visit is verified without a connection.
+
+**App behavior:**
+1. Offline, restaurant saved on the phone: the visit is verified normally.
+2. Offline, restaurant not saved: the scanner shows **"No connection. The code will be checked when you are back online."**
+3. When the connection is back, the code is verified and the review opens by itself, without scanning again.
+4. A code that is not a campus restaurant (for example, a web link) is still rejected, even offline.
+
+**Why:** The scanner uses `DetectionSpeed.noDuplicates`, so it does not report the same code twice. Asking the student to scan again would not work, so the app retries on its own. The old message also made the student think the QR was fake.
+
+**Implementation:**
+- `ScanQrViewModel` keeps the network state and the pending code, and retries it when the connection is back.
+- `ScanQrScreen` listens to the view model and opens the review when the visit is verified, whether it came from the scanner or from the retry.
+
+**Evidence:** [PR #45 – Eventual connectivity for QR scan, reviews and wait time](https://github.com/Moviles-GN44/Flutter-app/pull/45)
+
+**Testing:** Three automated tests passed: an unknown code waits for the connection offline, the pending code is verified when the connection is back, and a code from outside the app is still rejected offline.
+
+| Online | Offline | Back online |
+|---|---|---|
+| <img width="250" alt="QR online" src="PEGA_URL_QR_ONLINE" /> | <img width="250" alt="QR offline" src="PEGA_URL_QR_OFFLINE" /> | <img width="250" alt="QR back online" src="PEGA_URL_QR_BACK_ONLINE" /> |
+
+### Felipe – EC6: Publishing a review offline
+
+**Scenario:** The student publishes a review with no connection.
+
+**Before:** The review reached Firestore after reconnecting, but the restaurant rating and review count were never updated, because the update only ran if the server answered within 8 seconds.
+
+**Strategy – Offline queue + rating update on server confirmation:** Firestore keeps the review in its local queue and sends it when the connection is back. The write only completes when the server confirms it, so the rating update is chained to that confirmation. Firestore transactions cannot run offline, which is why the rating is not updated before the review reaches the server.
+
+**App behavior:**
+1. Offline, the app shows **"You are offline. Your review will be published when you reconnect."**
+2. When the connection is back, the review is uploaded and the restaurant rating and review count are updated.
+
+**Why:** Firestore already has a persistent queue for offline writes, so a custom queue would only duplicate it. What was missing was updating the rating once the review actually reaches the server, so the restaurant profile stays consistent with its reviews.
+
+**Limitation:** If the app is fully closed before the connection comes back, the review is still uploaded (the Firestore queue is stored on disk), but the rating is not recalculated, because the chained update only lives while the app is open.
+
+**Implementation:**
+- `ReviewRepository.addReview` updates the restaurant rating once the server confirms the review.
+
+**Evidence:** [PR #45 – Eventual connectivity for QR scan, reviews and wait time](https://github.com/Moviles-GN44/Flutter-app/pull/45)
+
+| Online | Offline | Back online |
+|---|---|---|
+| <img width="250" alt="Review online" src="PEGA_URL_REVIEW_ONLINE" /> | <img width="250" alt="Review offline" src="PEGA_URL_REVIEW_OFFLINE" /> | <img width="250" alt="Review back online" src="PEGA_URL_REVIEW_BACK_ONLINE" /> |
+
+### Felipe – EC7: Checking the wait time offline
+
+**Scenario:** The student taps a restaurant on the map with no connection to see the wait time reported by other students.
+
+**Strategy – Cached data with offline label:** `ReviewRepository.getReviews` now returns the reviews together with `isFromCache`. Offline, the wait time is estimated from the reports saved on the phone and marked as offline. This is the same `isFromCache` pattern used in the Profile and Explore.
+
+**App behavior:**
+1. Online, the restaurant shows **"Students report 5-15 min · 3 reports"**.
+2. Offline, it shows **"Saved reports 5-15 min · 3 reports (offline)"**.
+
+**Why:** The estimate is still useful offline, but the wait time changes quickly, so the student must know it may be outdated before walking to the restaurant.
+
+**Implementation:**
+- `ReviewRepository.getReviews` returns the reviews and whether they come from the cache.
+- `HomeViewModel` exposes `reportsFromCache`.
+- `RestaurantPreviewSheet` shows the offline label.
+
+**Evidence:** [PR #45 – Eventual connectivity for QR scan, reviews and wait time](https://github.com/Moviles-GN44/Flutter-app/pull/45)
+
+**Testing:** One automated test passed: the estimate built from saved reports is marked as coming from the cache.
+
+| Online | Offline |
+|---|---|
+| <img width="250" alt="Wait time online" src="PEGA_URL_WAIT_ONLINE" /> | <img width="250" alt="Wait time offline" src="PEGA_URL_WAIT_OFFLINE" /> |
 
 # 3. Sprint 3 Deliverable.
 
@@ -101,21 +181,57 @@
 | Campus map with GPS / building location | Juan José Ortiz | 2 | Eventual connectivity, Caching |
 | Explore filter suggestions (smart feature) | Juan José Ortiz | 2 | Multi-threading |
 | Profile + preferred building (authentication) | Juan José Ortiz | 2 | Eventual connectivity |
-
 | Explore – saved filter preferences | Catalina Álvarez | 3 | Local Storage |
 | Explore – restaurant data and cache status | Catalina Álvarez | 3 | Eventual Connectivity |
 | Restaurant details fetched by ID | Catalina Álvarez | 3 | Caching |
-
+| QR scanner with visit verification (sensor) | Felipe Boada | 2 | Eventual connectivity |
+| Publish reviews to Firestore (external service) | Felipe Boada | 2 | Eventual connectivity |
+| Wait time estimated from student reviews (smart feature) | Felipe Boada | 2 | Eventual connectivity |
+| Map load time and abandonment telemetry (BQ2) | Felipe Boada | 3 | – |
 
 ### 3b. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ9** – How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most? | Type 3 | Juan José Ortiz | Flutter | Shows whether dietary filters are a feature students actually rely on when choosing where to eat, and which restrictions matter most, so the team can decide which dietary information to prioritize for each restaurant. |
-
-
 | **BQ3** – Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences? | Type 2 | Catalina Álvarez | Flutter | Helps identify which restaurant information students pay attention to the most, so we can decide what should be easier to find in the app. |
+| **BQ2** – How long does the map take to load nearby dining options, and what percentage of students close the app before the results finish loading? | Type 1 | Felipe Boada | Flutter | Students with little time between classes leave the app if the map takes too long. Measuring the load time and the abandonment shows whether the app really helps them decide quickly, and comparing loads from the phone cache and from the server shows how much the caching and offline strategies help. |
 
+#### Felipe – BQ2
+
+The measurement starts when the map opens and ends when the first restaurants are shown on the map, or when the student leaves the app before that happens.
+
+| Event | When | Params |
+|---|---|---|
+| `map_load_completed` | The map shows the first restaurants | `durationMs`, `fromCache` |
+| `map_load_abandoned` | The app goes to the background before the restaurants load | `durationMs` |
+
+**Collection flow:**
+
+`CampusMap → CampusMapViewModel → TelemetryService → Cloud Firestore (telemetry_events)`
+
+**Rules:**
+- Each time the map opens, exactly one event is sent: completed or abandoned, never both.
+- An empty cache with no connection does not count as a load, because the student has not seen any restaurant yet. The measurement keeps waiting for the server.
+- A load is abandoned when the app goes to the background (`AppLifecycleState.hidden`) before the restaurants are shown. This is the last moment the app can detect before it is closed.
+
+**Processing:** The analytics dashboard reads both events from `telemetry_events` and computes the average and median load time, the abandonment rate (abandoned / (completed + abandoned)), the average wait before abandoning, the average load time from the cache and from the server, and the distribution of load times.
+
+**Implementation:**
+- `CampusMapViewModel` measures the time and sends a single event per load.
+- `CampusMap` tells the view model when the app goes to the background.
+- `TelemetryService.trackMapLoad` stores the event in Firestore.
+
+**Evidence:** [PR #47 – BQ2 map load time and abandonment telemetry](https://github.com/Moviles-GN44/Flutter-app/pull/47)
+
+**Testing:** Seven automated tests passed in `bq2_map_load_test.dart`:
+1. The first restaurants shown record the load time.
+2. Restaurants saved on the phone count as loaded from cache.
+3. Later updates do not record another load.
+4. An empty cache keeps the map loading until the server answers.
+5. Leaving the app while the map loads records an abandonment.
+6. Leaving the app after the map loaded is not an abandonment.
+7. An abandoned load is not recorded again when it finishes.
 
 ### 3c. Eventual Connectivity Strategies
 
@@ -124,17 +240,16 @@
 | Cached data with offline label + live update | Profile – review count | Juan José Ortiz | See EC1 |
 | Queued write with pending-sync state | Profile – preferred building | Juan José Ortiz | See EC2 |
 | Cached data with offline notice + recovery on reconnect (`connectivity_plus`) | Campus map – restaurants and tiles | Juan José Ortiz | See EC3 |
-
 | Firestore cache with a visible status message and automatic updates | Explore – restaurant results | Catalina Álvarez | Allows students to see saved restaurant information and know when it may be outdated. See EC4. |
-
+| Pending code + automatic retry on reconnect (`connectivity_plus`) | QR scanner | Felipe Boada | A valid code is not rejected because of a missing connection. See EC5 |
+| Offline queue + rating update on server confirmation | Publish review | Felipe Boada | The restaurant rating stays consistent with reviews published offline. See EC6 |
+| Cached data with offline label (`isFromCache`) | Wait time estimate | Felipe Boada | The student knows the wait time may be outdated. See EC7 |
 
 ### 3d. Local Storage Strategies
 
 | Strategy | What is stored | Where | Owner | Why |
 |---|---|---|---|---|
-
 | SharedPreferences (`SharedPreferencesAsync`) | Category, walking time, budget, dietary restrictions and payment methods | Explore filters (`FilterPreferencesService`) | Catalina Álvarez | Students do not need to select the same filters every time they open Explore. |
-
 
 #### Catalina – Saved Explore filters
 
@@ -158,20 +273,17 @@ When Explore opens again, the saved preferences are loaded. If nothing has been 
 
 ⚠️ **Pending:** Test that the filters remain saved after restarting the app on a real device.
 
-
 ### 3e. Multi-threading Strategies
 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
-| Background isolate with `compute()` | `FilterSuggestionService.suggest`, `BQ6AnalyticsService.aggregate`, `BQ9AnalyticsService.aggregate` | Juan José Ortiz | Processing the telemetry history runs off the UI threadso the app never freezes |
-
+| Background isolate with `compute()` | `FilterSuggestionService.suggest`, `BQ6AnalyticsService.aggregate`, `BQ9AnalyticsService.aggregate` | Juan José Ortiz | Processing the telemetry history runs off the UI thread so the app never freezes |
 
 ### 3f. Caching Strategies
 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Disk cache with 30-day freshness and stale fallback offline | Campus map tiles (`CachedTileProvider`) | Juan José Ortiz | The campus map shows offline and tiles are not downloaded again |
-
 | In-memory cache with a 5-minute TTL | Restaurant details by ID (`RestaurantRepository`) | Catalina Álvarez | Avoids repeated Firestore requests when the same restaurant is requested several times within five minutes. |
 
 #### Catalina – Restaurant caching
@@ -204,5 +316,3 @@ The cache only lasts while the repository instance is active.
 ⚠️ **Pending:** Test the caching behavior in the running application.
 
 [Ethics Video](https://youtu.be/RkCl8S8EXiY?si=1F49Nz0FNIBWz6wH)
-
-
