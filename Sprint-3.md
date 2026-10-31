@@ -2,7 +2,7 @@
 
 # 1. Changes from Sprint 2 feedback
 
-No changes were requested for the Flutter features during the Sprint 2 oral exam.
+
 
 # 2. Eventual connectivity scenarios
 
