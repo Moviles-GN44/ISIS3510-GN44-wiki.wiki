@@ -203,3 +203,6 @@ The cache only lasts while the repository instance is active.
 
 ⚠️ **Pending:** Test the caching behavior in the running application.
 
+[Ethics Video](https://youtu.be/RkCl8S8EXiY?si=1F49Nz0FNIBWz6wH)
+
+
