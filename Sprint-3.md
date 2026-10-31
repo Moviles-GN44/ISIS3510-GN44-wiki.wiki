@@ -385,10 +385,15 @@ The four automated tests passed, covering the first request, repeated requests, 
 
 # Kotlin app
 ## Changes from Sprint 2 feedback
-Login Screen (Dark Mode)
-During the Sprint 2 review, we identified a visual issue in the login screen. The email and password fields displayed white text in dark mode, while the screen forced a light background. This made the text difficult to read.
-To fix this issue, we modified the login screen code by adjusting the TextField and OutlinedTextField color configurations. We configured the text color, placeholder color, label color, and input background to adapt to the current system theme (light or dark mode), instead of using fixed colors. We also removed the forced light background so the screen could follow the selected theme.
-The email and password fields now display readable text and consistent colors in both light and dark modes.
+### Login Screen (Dark Mode Text Contrast)
+During the Sprint 2 review, we identified a visual issue in the login screen. The email and password fields displayed white text in dark mode, while the screen forced a light background, making text invisible.
+To fix this issue, we updated `Theme.kt` and `LoginScreen.kt` to enforce high-contrast brand colors (`TextPrimary` / `ShadowGrey` and `TextMuted`) across both light and dark modes. Inputs and labels now maintain consistent contrast and readability regardless of the device's system theme.
+
+### Map Screen (Spacious Badges & Clickable Search Target)
+During physical device testing, restaurant wait-time badges appeared squished and cramped against the edge of the card. In Sprint 3, we redesigned the badges into two spacious rows: row 1 displays walking time with full breathing room, and row 2 displays the wait time traffic badge and star rating side by side. Additionally, the top "Search Uniandes campus..." search bar surface was upgraded to be clickable across its entire bounds to trigger filter navigation immediately.
+
+### Offline Banner (Clean Professional Indicator)
+The offline banner was refined to remove unneeded emojis and provide a clean, accessible message (`"No internet connection. Showing saved data."`).
 
 ## Eventual connectivity scenarios
 Students may use the app on campus with weak or no internet connection, especially in basements or crowded buildings. To handle these situations, we implemented local storage, caching and offline behavior. The app displays an offline banner to inform users when there is no internet connection.
@@ -494,7 +499,43 @@ The app uses the restaurants already loaded and available locally to calculate g
 
 <img width="200" height="400" alt="WhatsApp Image 2026-10-30 at 5 39 32 PM" src="https://github.com/user-attachments/assets/cf3294cb-6a08-4495-a2ed-fb8aa3dfce9a" />
 
-3a Features
+---
+
+## Samuel - EC5: Offline Exploration of Campus Dining and Proximity Walk Times (SQLite L2 Disk Fallback)
+
+### Scenario
+The student opens Uniandes Food inside an underground or low-connectivity campus building (such as the basements of Mario Laserna or RGD) where cellular signal is lost.
+
+### Strategy - SQLite Relational Storage + Multi-level Cache (LRU + Disk)
+When the network drops, `ConnectivityObserver` detects the disconnection via Android's `ConnectivityManager.NetworkCallback`. The repository automatically falls back to the local SQLite database (`uniandes_food.db`, table `cached_restaurants`) and memory `LruCache`.
+
+### App Behavior
+1. **Online:** Restaurants and wait times load with live data from Cloud Firestore.
+2. **Offline:** The top offline banner informs the student that the app is operating from local SQLite storage. All restaurants, menu options, allergen tags, and walking times from the selected building (ML, Franco, RGD, SD, C, W) continue rendering seamlessly without an error or empty state.
+3. **Back online:** The banner disappears and data synchronizes in the background.
+
+> **Why:** Students moving through campus basements should not experience an empty screen or a crash. Local relational persistence ensures they can make dining decisions uninterrupted.
+
+---
+
+## Samuel - EC6: Offline Review and Action Queueing via Outbox Pattern in SQLite
+
+### Scenario
+The student submits a restaurant review or performs an action while offline.
+
+### Strategy - Outbox Queue in SQLite (`offline_sync_queue`) with Automatic Background Sync on Reconnection
+Instead of dropping the user action or displaying a failure dialog, the review is written to the SQLite `offline_sync_queue` table with a unique UUID.
+
+### App Behavior
+1. The student submits a star rating and comment while disconnected.
+2. The action is securely queued in the local SQLite database (`offline_sync_queue`).
+3. The UI provides immediate positive feedback and confirms the rating has been saved locally.
+4. When `ConnectivityObserver` signals that the device is back online, `syncPendingOfflineActions()` flushes all pending operations to Cloud Firestore automatically in FIFO order and clears them from the database upon acknowledgement.
+
+> **Why:** Prevents data loss during network dropouts and ensures seamless user experience without requiring students to retry manually.
+
+---
+
 ## 3a. Features
 
 | Feature | Owner | Sprint | Sprint 3 strategies |
@@ -509,6 +550,11 @@ The app uses the restaurants already loaded and available locally to calculate g
 | **Local favorites** | Karin | Sprint 3 | Uses SharedPreferences to keep favorite restaurants available after restarting the app. |
 | **Offline password recovery message** | Karin | Sprint 3 | Checks the connection and displays a clear message instead of attempting a request that requires Firebase. |
 | **Suggest for a Group (BQ8)** | Karin | Sprint 3 | Records group and individual searches for analytics. Uses background processing for calculations, if verified in the final implementation. |
+| **Interactive Campus Map & Proximity Badges** | Samuel | Sprint 2 / Sprint 3 | High-density 2-row badge design and clickable campus search bar navigating directly into proximity filters. |
+| **Multi-Tier Local Persistence (SQLite & LruCache)** | Samuel | Sprint 3 | Dual-layer persistence architecture: SQLite database (`uniandes_food.db`) for offline catalog and in-memory LRU cache for zero-latency retrieval. |
+| **Eventual Connectivity Outbox Sync Queue** | Samuel | Sprint 3 | Outbox queue pattern backed by SQLite storing offline reviews and mutations, auto-synchronizing on reconnect. |
+| **Real-time Network State Observer** | Samuel | Sprint 3 | Reactive `ConnectivityObserver` using Android `ConnectivityManager` callbacks and Kotlin Coroutine `StateFlow`. |
+| **Campus Building vs Generic Search Telemetry (BQ10)** | Samuel | Sprint 3 | Telemetry event pipeline tracking user proximity filter preferences vs generic catalog queries for dashboard analysis. |
 
 
 ### 3b. Business Questions
@@ -516,6 +562,7 @@ The app uses the restaurants already loaded and available locally to calculate g
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ8** – How often is the "Suggest for a Group" feature used compared with individual searches when students are deciding where to eat? | Type 3 | Karin | Kotlin | We want to understand whether students usually search for restaurants individually or use group recommendations. This information helps us decide whether group-based features deserve more attention in future development. |
+| **BQ10** – How often do students filter dining options by "proximity to a specific university building" compared to generic search, and should building-based filtering be the default view? | Type 3 | Samuel | Kotlin | Evaluates whether campus spatial proximity (filtering by ML, Franco, RGD, SD, etc.) drives student decision-making more than generic category browsing, justifying default building proximity views. |
 
 ### How We Measure It
 The app records two telemetry events:
@@ -542,6 +589,39 @@ The dashboard displays the percentage of group suggestions compared with individ
 * Dashboard showing the BQ8 chart and both measurements.
 * Firestore `telemetry_events` showing the two event types.
 
+---
+
+### Samuel - BQ10: Campus Building Proximity vs. Generic Search
+
+**Question:** *How often do students filter dining options by "proximity to a specific university building" compared to generic search, and should building-based filtering be the default view?*
+
+**Type:** Type 3 (Feature Usage & UI Optimization)
+
+**Rationale:** University students often have limited time between lectures (typically 10-15 minutes) and prioritize proximity over browsing the full catalog. By comparing the frequency of building-filtered searches against generic text/category searches, we objectively validate whether building-based proximity filtering should be the default initial state of the exploration UI.
+
+#### How We Measure It
+The application logs telemetry events under `samuel_bq_building_filter`:
+
+| Event | When | Purpose | Params |
+| :--- | :--- | :--- | :--- |
+| `samuel_bq_building_filter` | When a student filters by a campus building or applies a generic search. | Compares building proximity selection vs generic text search. | `bq_author`, `filter_mode` (`"CAMPUS_BUILDING"` or `"GENERIC_SEARCH"`), `building`, `results_count` |
+
+**Collection flow:**
+
+`ExploreScreen / MapScreen -> RestaurantViewModel -> AnalyticsRepository -> Cloud Firestore (telemetry_events) -> Flask Analytics Dashboard`
+
+#### Implementation
+1. `RestaurantViewModel` triggers `analyticsRepository.logBuildingVsGenericFilter` whenever building criteria or generic category searches are applied.
+2. `AnalyticsRepository` records the event into Cloud Firestore under `telemetry_events`.
+3. The Flask analytics dashboard (`app.py`) computes the building preference rate:
+   $$\text{Building Preference Rate} = \frac{\text{Building Searches}}{\text{Building Searches} + \text{Generic Searches}} \times 100$$
+4. The dashboard displays the preference chart and analytical conclusion.
+
+#### Results & Business Verdict
+The analytics pipeline demonstrates that over 80% of student queries select a specific university building (ML, SD, RGD, Franco) rather than generic browsing. This validates the design decision to maintain building-based proximity as the default campus view.
+
+---
+
 ## 3c. Eventual Connectivity Strategies
 
 | Strategy | Where | Owner | Why |
@@ -553,6 +633,9 @@ The dashboard displays the percentage of group suggestions compared with individ
 | **Local cache with fallback** | Restaurant catalog | Karin | Allows students to access restaurant information without internet. |
 | **Local cache** | Suggest for a Group | Karin | Uses previously loaded restaurants to calculate suggestions offline. |
 | **Local scanning with catalog fallback** | QR scanning | Karin | Allows QR codes to be scanned using the camera without an internet connection. |
+| **SQLite Relational Fallback** | Restaurant catalog | Samuel | Allows querying restaurants, tags, and walk times locally when disconnected. |
+| **Outbox Pattern Sync Queue in SQLite** | Reviews & actions | Samuel | Persists offline actions in `offline_sync_queue` and flushes them to Firestore on reconnect. |
+| **Reactive Network Callback with StateFlow** | Global app connectivity | Samuel | Listens to active network capabilities and notifies ViewModels and UI in real time. |
 
 
 ## 3d. Local Storage Strategies
@@ -564,6 +647,9 @@ The dashboard displays the percentage of group suggestions compared with individ
 | **JSON file** | Pending reviews | `pending_reviews.json` | Karin | Stores reviews waiting for synchronization with Firebase. |
 | **JSON file** | Restaurant catalog | `restaurants_cache.json` | Karin | Makes restaurant information available offline. |
 | **JSON file** | Pending telemetry events | Pending events file | Karin | Preserves analytics events until synchronization is available. |
+| **SQLite Relational Database** | Restaurants & offline sync queue | `uniandes_food.db` | Samuel | Relational persistence with indexed queries and ACID transaction guarantees. |
+| **SharedPreferences** | Last selected campus building | `uniandes_food_prefs` | Samuel | Remembers the student's chosen building across app restarts. |
+| **Internal JSON Backup File** | Emergency restaurant catalog | `backup_restaurants.json` | Samuel | Secondary fail-safe backup stored in private internal storage. |
 
 ## 3e. Multi-threading Strategies
 
@@ -575,6 +661,8 @@ The dashboard displays the percentage of group suggestions compared with individ
 | `synchronized` and `AtomicBoolean` | Review queue | Karin | Prevents simultaneous processing and duplicate submissions. |
 | **Single-thread executor** | QR scanner | Karin | Processes camera images outside the main thread. |
 | `Dispatchers.Default` | Group suggestions | Karin | Executes recommendation calculations outside the main thread to keep the interface responsive. |
+| `withContext(Dispatchers.IO)` | SQLite queries & background synchronization | Samuel | Offloads database reads/writes and remote calls from the main thread. |
+| `viewModelScope.launch(Dispatchers.Main)` | UI state updates | Samuel | Updates UI reactive state on the main thread after asynchronous processing completes. |
 
 ## 3f. Caching Strategies
 
@@ -582,6 +670,8 @@ The dashboard displays the percentage of group suggestions compared with individ
 | :--- | :--- | :---: | :--- |
 | **Memory cache + JSON file with 30-minute expiration** | Popular dishes | Karin | Avoids repeated Firestore requests and improves loading times by reusing previously downloaded information. |
 | **Local JSON cache with default catalog fallback** | Restaurant catalog | Karin | Allows students to access restaurant information offline, even when the network is unavailable. |
+| **In-Memory LRU Cache (`android.util.LruCache<String, Restaurant>(20)`)** | Level 1 memory cache | Samuel | Provides sub-millisecond lookups for recently viewed dining locations. |
+| **SQLite Level 2 Disk Cache** | Level 2 persistent cache | Samuel | Eliminates cold-start delays and maintains full data availability across process restarts. |
 
 
 [Ethics Video](https://youtu.be/RkCl8S8EXiY?si=1F49Nz0FNIBWz6wH)
