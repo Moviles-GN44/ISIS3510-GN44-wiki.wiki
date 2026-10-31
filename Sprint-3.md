@@ -520,79 +520,31 @@ When the network drops, `ConnectivityObserver` detects the disconnection via And
 
 ### Network State Flows
 
-<!-- Placeholder for EC5 Screenshots -->
+<!-- Screenshot EC5: Offline Map and Dining list with Offline Banner -->
 
 ---
 
-## Samuel - EC6: Offline Review and Action Queueing via Outbox Pattern in SQLite
+## Samuel - EC6: Offline Proximity Filtering by University Building (Local SQLite / SharedPreferences)
 
 ### Scenario
-The student submits a restaurant review or performs an action while offline.
+The student wants to filter dining options by proximity to their current classroom building (e.g., Mario Laserna, Franco, RGD) while disconnected in a basement lecture hall, and have the app remember their building preference.
 
-### Strategy - Outbox Queue in SQLite (`offline_sync_queue`) with Automatic Background Sync on Reconnection
-Instead of dropping the user action or displaying a failure dialog, the review is written to the SQLite `offline_sync_queue` table with a unique UUID.
+### Strategy - Local In-Memory & SQLite Filtering + SharedPreferences Persistence
+Filter operations do not query remote endpoints. The repository applies criteria against the locally cached dataset (`_restaurantsFlow` backed by SQLite), computing walk times instantly. The selected building preference is saved locally in `SharedPreferences` (`uniandes_food_prefs`) so it persists even if the app process restarts offline.
 
 ### App Behavior
-1. The student submits a star rating and comment while disconnected.
-2. The action is securely queued in the local SQLite database (`offline_sync_queue`).
-3. The UI provides immediate positive feedback and confirms the rating has been saved locally.
-4. When `ConnectivityObserver` signals that the device is back online, `syncPendingOfflineActions()` flushes all pending operations to Cloud Firestore automatically in FIFO order and clears them from the database upon acknowledgement.
+1. The student opens filters and selects a campus building (e.g., "ML") while in airplane mode.
+2. The UI does not hang or display a network error; the filter applies immediately from local SQLite storage.
+3. Only dining options matching the building criteria are shown, ordered by proximity.
+4. The student closes and reopens the app; the building preference is restored from `SharedPreferences` without network.
 
-> **Why:** Prevents data loss during network dropouts and ensures seamless user experience without requiring students to retry manually.
+> **Why:** Students need fast access to nearby dining options between classes without being blocked by network drops in lecture halls.
 
 ---
 
 ### Network State Flows
 
-<!-- Placeholder for EC6 Screenshots -->
-
----
-
-## Samuel - EC7: Dynamic Proximity & Category Filtering in Offline Basements (Local SQLite Query Engine)
-
-### Scenario
-The student wants to filter dining options by university building proximity (e.g., Mario Laserna, Franco, RGD) or food categories (e.g., Fast Food, Coffee, Desserts) while in a campus basement without cellular connectivity.
-
-### Strategy - Local Relational Indexing & SQL Queries
-Rather than relying on Firestore indexes or remote endpoints, all filter operations are routed through `LocalDatabaseManager.searchCachedRestaurants(query, building)` executing indexed queries on the device's SQLite database (`uniandes_food.db`).
-
-### App Behavior
-1. The student taps on a campus building filter chip or selects a category while in airplane mode.
-2. The UI does not spin indefinitely or throw connection errors; the repository executes the query against SQLite on `Dispatchers.IO`.
-3. Nearby dining spots matching the criteria are returned in sub-millisecond time and sorted by walking distance.
-4. The top offline banner informs the user that cached local results are being displayed.
-
-> **Why:** Finding food close to a classroom is the primary use case of the app; students in lecture basements must be able to filter by building without waiting for cellular signal recovery.
-
----
-
-### Network State Flows
-
-<!-- Placeholder for EC7 Screenshots -->
-
----
-
-## Samuel - EC8: Offline Favorite Restaurant Toggling & State Sync
-
-### Scenario
-The student taps the heart icon to save or remove a dining location from their favorite list while offline.
-
-### Strategy - Optimistic UI Update + Local Persistence (SharedPreferences & SQLite)
-User preference mutations are applied immediately in memory and written asynchronously to persistent local storage (`SharedPreferences` and SQLite) without blocking the UI thread or failing due to lack of network.
-
-### App Behavior
-1. When the student clicks the favorite icon on a restaurant card while disconnected, the icon toggles instantly between outlined and filled red.
-2. The state is committed locally to private storage.
-3. If the student closes and restarts the application in offline mode, their favorited items remain persistent.
-4. When the device reconnects, the favorites list reconciles with the remote cloud profile.
-
-> **Why:** Immediate optimistic UI feedback gives students confidence that their preference was registered, avoiding frustration from network latency or transient disconnects.
-
----
-
-### Network State Flows
-
-<!-- Placeholder for EC8 Screenshots -->
+<!-- Screenshot EC6: Offline Building Proximity Filter with Offline Banner -->
 
 ---
 
@@ -615,8 +567,6 @@ User preference mutations are applied immediately in memory and written asynchro
 | **Eventual Connectivity Outbox Sync Queue** | Samuel | Sprint 3 | Outbox queue pattern backed by SQLite storing offline reviews and mutations, auto-synchronizing on reconnect. |
 | **Real-time Network State Observer** | Samuel | Sprint 3 | Reactive `ConnectivityObserver` using Android `ConnectivityManager` callbacks and Kotlin Coroutine `StateFlow`. |
 | **Campus Building vs Generic Search Telemetry (BQ10)** | Samuel | Sprint 3 | Telemetry event pipeline tracking user proximity filter preferences vs generic catalog queries for dashboard analysis. |
-| **Offline Building & Category Filtering (EC7)** | Samuel | Sprint 3 | Local SQLite query engine providing sub-millisecond search and distance sorting without connectivity. |
-| **Offline Favorites Toggling & State Sync (EC8)** | Samuel | Sprint 3 | Optimistic UI updates with instant local persistence for user favorites during network dropouts. |
 
 
 ### 3b. Business Questions
