@@ -520,9 +520,9 @@ When the network drops, `ConnectivityObserver` detects the disconnection via And
 
 ### Network State Flows
 
-| Offline Campus Map & Proximity Badges | Offline Dining Details & Cached Menu |
-| :---: | :---: |
-| <img width="250" alt="Offline Campus Map" src="https://github.com/user-attachments/assets/a949e4c8-a4e3-4331-acb0-3845a2a580b7" /> | <img width="250" alt="Offline Restaurant Detail and Cached Menu" src="https://github.com/user-attachments/assets/7df1ff1c-73de-46c1-a6be-4d108d52ec99" /> |
+| Offline Campus Map & Proximity Badges |
+| :---: |
+| <img width="250" alt="Offline Campus Map" src="https://github.com/user-attachments/assets/a949e4c8-a4e3-4331-acb0-3845a2a580b7" /> |
 
 
 ---
@@ -547,9 +547,9 @@ Filter operations do not query remote endpoints. The repository applies criteria
 
 ### Network State Flows
 
-| Offline Building Proximity Filter (ML Selected) |
-| :---: |
-| <img width="250" alt="Offline Building Proximity Filter" src="https://github.com/user-attachments/assets/747f44bf-1787-4b15-b21b-3c36912df228" /> |
+| 1. Select Building Proximity Filter (ML) | 2. Filtered Offline Result (One Burrito - ML) |
+| :---: | :---: |
+| <img width="250" alt="Offline Building Proximity Filter" src="https://github.com/user-attachments/assets/747f44bf-1787-4b15-b21b-3c36912df228" /> | <img width="250" alt="Filtered Offline Restaurant Result" src="https://github.com/user-attachments/assets/7df1ff1c-73de-46c1-a6be-4d108d52ec99" /> |
 
 
 ---
