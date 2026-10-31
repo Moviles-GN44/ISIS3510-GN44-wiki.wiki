@@ -520,7 +520,8 @@ When the network drops, `ConnectivityObserver` detects the disconnection via And
 
 ### Network State Flows
 
-<!-- Screenshot EC5: Offline Map and Dining list with Offline Banner -->
+<img width="1080" height="2400" alt="Screenshot_1793426726" src="https://github.com/user-attachments/assets/a949e4c8-a4e3-4331-acb0-3845a2a580b7" />
+
 
 ---
 
@@ -544,7 +545,9 @@ Filter operations do not query remote endpoints. The repository applies criteria
 
 ### Network State Flows
 
-<!-- Screenshot EC6: Offline Building Proximity Filter with Offline Banner -->
+<img width="1080" height="2400" alt="Screenshot_1793427356" src="https://github.com/user-attachments/assets/747f44bf-1787-4b15-b21b-3c36912df228" />
+<img width="1080" height="2400" alt="Screenshot_1793427363" src="https://github.com/user-attachments/assets/7df1ff1c-73de-46c1-a6be-4d108d52ec99" />
+
 
 ---
 
