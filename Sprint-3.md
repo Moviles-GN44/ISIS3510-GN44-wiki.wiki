@@ -38,6 +38,30 @@
 | Online | Offline | Back online |
 |---|---|---|
 | <img width="250" alt="Profile online" src="https://github.com/user-attachments/assets/145d8f36-1976-4eb0-b609-ddbc4333daa8" /> | <img width="250" alt="Profile offline" src="https://github.com/user-attachments/assets/fab07316-4747-4cea-bb2c-012ec6bacea4" /> | <img width="250" alt="Profile back online" src="https://github.com/user-attachments/assets/f55cc32c-2b61-42a8-9d4f-e1f356d140ad" /> |
+### Juan José – EC3: Opening the campus map offline
+
+**Scenario:** The student opens the map with no connection, or loses it while using it, and later gets it back.
+
+**What needs the network:** The GPS does not use internet, so the student's position, walking times and "Near you" keep working. Only the restaurants (Firestore) and the map background (OpenStreetMap tiles) need the connection.
+
+**Strategy – Cached data with offline notice + automatic recovery:**
+- The restaurants come from the Firestore offline cache. `snapshots(includeMetadataChanges: true)` tells the map when they come from the cache (`isFromCache`), the same pattern as Explore.
+- The map listens to the phone's network state (`connectivity_plus`). Firestore can take a while to reconnect after airplane mode, so the map does not wait for it: as soon as the network is back, it requests again the tiles that failed. When Firestore confirms the data with the server, it retries once more in case the network was not ready yet.
+
+**App behavior:**
+| Situation | What the student sees |
+|---|---|
+| Offline, restaurants saved | Pins and "Near you" work, with **"Offline · showing saved restaurants"** |
+| Offline, some tiles missing | **"Offline · saved restaurants, no map background"** |
+| Offline, restaurants never downloaded | **"Offline · connect once to load the restaurants"** instead of an empty map |
+| Back online, Firestore still syncing | **"Updating restaurants…"** |
+| Synced | The notice disappears and the missing tiles load |
+
+**Why:** A map with pins and a correct position is still useful offline, but the student must know the data may be outdated. Recovering by itself avoids asking the student to restart the app.
+
+| Online | Offline | Back online |
+|---|---|---|
+| <img width="250" alt="Map online" src="LINK" /> | <img width="250" alt="Map offline" src="LINK" /> | <img width="250" alt="Map back online" src="LINK" /> |
 
 
 # 3. 
@@ -46,7 +70,7 @@
 
 | Feature | Owner | Sprint | Sprint 3 strategies |
 |---|---|---|---|
-| Campus map with GPS / building location | Juan José Ortiz | 2 | Eventual connectivity (in progress) |
+| Campus map with GPS / building location | Juan José Ortiz | 2 | Eventual connectivity, Caching |
 | Explore filter suggestions (smart feature) | Juan José Ortiz | 2 | Multi-threading |
 | Profile + preferred building (authentication) | Juan José Ortiz | 2 | Eventual connectivity |
 
@@ -54,7 +78,7 @@
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
-| TODO | TODO | Juan José Ortiz | Flutter | TODO |
+| **BQ9** – How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most? | Type 3 | Juan José Ortiz | Flutter | Shows whether dietary filters are a feature students actually rely on when choosing where to eat, and which restrictions matter most, so the team can decide which dietary information to prioritize for each restaurant. |
 
 ### 3c. Eventual Connectivity Strategies
 
@@ -62,6 +86,7 @@
 |---|---|---|---|
 | Cached data with offline label + live update | Profile – review count | Juan José Ortiz | See EC1 |
 | Queued write with pending-sync state | Profile – preferred building | Juan José Ortiz | See EC2 |
+| Cached data with offline notice + recovery on reconnect (`connectivity_plus`) | Campus map – restaurants and tiles | Juan José Ortiz | See EC3 |
 
 ### 3d. Local Storage Strategies
 
@@ -80,4 +105,4 @@
 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
-| | | | |
+| Disk cache with 30-day freshness and stale fallback offline | Campus map tiles (`CachedTileProvider`) | Juan José Ortiz | The campus map shows offline and tiles are not downloaded again |
