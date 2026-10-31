@@ -146,10 +146,10 @@
 - `ReviewRepository.addReview` updates the restaurant rating once the server confirms the review.
 
 **Evidence:** [PR #45 – Eventual connectivity for QR scan, reviews and wait time](https://github.com/Moviles-GN44/Flutter-app/pull/45)
-
 | Online | Offline | Back online |
 |---|---|---|
-| <img width="250" alt="Review online" src="PEGA_URL_REVIEW_ONLINE" /> | <img width="250" alt="Review offline" src="PEGA_URL_REVIEW_OFFLINE" /> | <img width="250" alt="Review back online" src="PEGA_URL_REVIEW_BACK_ONLINE" /> |
+| <img width="250" alt="Review online" src="https://github.com/user-attachments/assets/61637a46-16ae-459c-936d-7f0db92f0a78" /> | <img width="250" alt="Review offline" src="https://github.com/user-attachments/assets/f0a0c3f3-216a-4751-910c-a5559eab8dd7" /> | <img width="250" alt="Review back online" src="https://github.com/user-attachments/assets/1020b73e-36cc-4f89-9974-cdb629e868b6" /> |
+
 
 ### Felipe – EC7: Checking the wait time offline
 
