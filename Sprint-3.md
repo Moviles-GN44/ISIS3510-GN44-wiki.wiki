@@ -63,6 +63,35 @@
 |---|---|---|
 | <img width="250" alt="Online" src="https://github.com/user-attachments/assets/cc7928d5-9515-4bd2-b4e3-c4fdff63983b" /> | <img width="250" alt="Offline" src="https://github.com/user-attachments/assets/e8adacdd-3ece-44f5-b6a3-044dd2399c2e" /> | <img width="250" alt="Back online" src="https://github.com/user-attachments/assets/f7d6c8e1-1dd6-4ee6-9de5-88bb9b21593c" /> |
 
+
+### Catalina – EC4: Using Explore without internet
+
+**Scenario:** The student opens Explore without internet or loses connection while looking for restaurants.
+
+**Before:** Explore received restaurant data from Firestore, but it did not show whether the information was coming from the server or from the local cache.
+
+**Strategy – Firestore cache with a visible message:** Explore now uses `snapshots(includeMetadataChanges: true)` to receive restaurant data along with its cache status. The app checks `isFromCache` to identify when Firestore is using saved data.
+
+**App behavior:**
+1. When Firestore provides updated data from the server, Explore shows the restaurants normally.
+2. When Firestore uses cached data, Explore displays **"Showing saved restaurant data. Updates may be pending."**
+3. If there are no restaurants saved in the cache, the results screen shows **"No saved restaurant data available."**
+4. When Firestore receives updated information from the server, Explore updates automatically and removes the cache message.
+
+**Why:** Students may lose internet while moving around campus. Showing saved restaurant information is useful, but they should also know that some details may not be updated.
+
+**Implementation:**
+- `CampusRestaurantsRepository` gets the restaurants and their cache status.
+- `ExploreViewModel` keeps track of whether the information comes from the cache.
+- `explore_screen.dart` displays the corresponding messages.
+
+**Evidence:** [PR #36 – Eventual Connectivity](https://github.com/Moviles-GN44/Flutter-app/pull/36)
+
+**Testing:** Three automated tests passed, covering loading, an empty cache and the transition from cached data to server-confirmed data.
+
+⚠️ **Pending:** Add screenshots of Explore online, offline and after reconnecting, and test the full scenario on a real device.
+
+
 # 3. Sprint 3 Deliverable.
 
 ### 3a. Features
@@ -73,11 +102,20 @@
 | Explore filter suggestions (smart feature) | Juan José Ortiz | 2 | Multi-threading |
 | Profile + preferred building (authentication) | Juan José Ortiz | 2 | Eventual connectivity |
 
+| Explore – saved filter preferences | Catalina Álvarez | 3 | Local Storage |
+| Explore – restaurant data and cache status | Catalina Álvarez | 3 | Eventual Connectivity |
+| Restaurant details fetched by ID | Catalina Álvarez | 3 | Caching |
+
+
 ### 3b. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ9** – How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most? | Type 3 | Juan José Ortiz | Flutter | Shows whether dietary filters are a feature students actually rely on when choosing where to eat, and which restrictions matter most, so the team can decide which dietary information to prioritize for each restaurant. |
+
+
+| **BQ3** – Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences? | Type 2 | Catalina Álvarez | Flutter | Helps identify which restaurant information students pay attention to the most, so we can decide what should be easier to find in the app. |
+
 
 ### 3c. Eventual Connectivity Strategies
 
