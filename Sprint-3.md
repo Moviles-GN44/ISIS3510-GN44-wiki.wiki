@@ -408,16 +408,14 @@ The app saves pending reviews in a local JSON file called `pending_reviews.json`
 4. The offline banner indicates that there is no internet connection.
 5. When the connection returns, the pending review is sent to Firebase.
 
-> **Why:** Students should not lose their reviews because of a temporary connection problem. Local storage keeps the information until synchronization is possible.
+**Why:** Students should not lose their reviews because of a temporary connection problem. Local storage keeps the information until synchronization is possible.
 
 ---
 
 ### Network State Flows
 
-| Online | Offline | Back online |
-| :---: | :---: | :---: |
-| ![Online State](ruta-a-tu-imagen-online.png) | ![Offline State](ruta-a-tu-imagen-offline.png) | ![Back Online State](ruta-a-tu-imagen-back-online.png) |
-| The review is submitted normally. | The review is saved in `pending_reviews.json` and remains pending. | The app attempts to synchronize the pending review with Firebase. |
+<img width="200" height="400" alt="WhatsApp Image 2026-10-30 at 5 39 31 PM" src="https://github.com/user-attachments/assets/6123b510-2701-4834-9072-83fcd1ea5760" />
+
 
 ## Karin – EC2: Recovering the password without internet
 
@@ -441,10 +439,8 @@ Password recovery requires communication with Firebase Authentication. The app d
 
 ### Network State Flows
 
-| Online | Offline | Back online |
-| :---: | :---: | :---: |
-| ![Online State](ruta-a-tu-imagen-ec3-online.png) | ![Offline State](ruta-a-tu-imagen-ec3-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec3-back-online.png) |
-| Firebase receives and processes the password recovery request. | The app displays an error message. No request is successfully processed. | The student can submit the request again. |
+<img width="200" height="400" alt="WhatsApp Image 2026-10-31 at 12 04 07 AM (1)" src="https://github.com/user-attachments/assets/587e6049-7d14-4e33-af03-acf797990906" />
+
 
 ---
 
@@ -469,10 +465,8 @@ The app saves the review draft locally using SharedPreferences. This allows the 
 
 ### Network State Flows
 
-| Online | Offline | Back online |
-| :---: | :---: | :---: |
-| ![Online State](ruta-a-tu-imagen-ec6-online.png) | ![Offline State](ruta-a-tu-imagen-ec6-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec6-back-online.png) |
-| The student writes and saves a review draft. | The draft remains stored locally, even if the app is closed. | The student can continue editing and submit the review when ready. |
+<img width="200" height="400" alt="WhatsApp Image 2026-10-31 at 12 04 07 AM" src="https://github.com/user-attachments/assets/c2d032ad-03a5-4244-bebd-fbf89778732d" />
+
 
 ---
 
@@ -498,10 +492,7 @@ The app uses the restaurants already loaded and available locally to calculate g
 
 ### Network State Flows
 
-| Online | Offline | Back online |
-| :---: | :---: | :---: |
-| ![Online State](ruta-a-tu-imagen-ec8-online.png) | ![Offline State](ruta-a-tu-imagen-ec8-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec8-back-online.png) |
-| The app can retrieve restaurant information and calculate group suggestions. | The app calculates suggestions using the restaurants already loaded locally. | The app can access updated restaurant information for future recommendations. |
+<img width="200" height="400" alt="WhatsApp Image 2026-10-30 at 5 39 32 PM" src="https://github.com/user-attachments/assets/cf3294cb-6a08-4495-a2ed-fb8aa3dfce9a" />
 
 3a Features
 ## 3a. Features
