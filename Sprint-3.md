@@ -384,6 +384,213 @@ The cache only lasts while the repository instance is active.
 The four automated tests passed, covering the first request, repeated requests, clearing the cache and cache expiration.
 
 # Kotlin app
+## Changes from Sprint 2 feedback
+Login Screen (Dark Mode)
+During the Sprint 2 review, we identified a visual issue in the login screen. The email and password fields displayed white text in dark mode, while the screen forced a light background. This made the text difficult to read.
+To fix this issue, we modified the login screen code by adjusting the TextField and OutlinedTextField color configurations. We configured the text color, placeholder color, label color, and input background to adapt to the current system theme (light or dark mode), instead of using fixed colors. We also removed the forced light background so the screen could follow the selected theme.
+The email and password fields now display readable text and consistent colors in both light and dark modes.
+
+## Eventual connectivity scenarios
+Students may use the app on campus with weak or no internet connection, especially in basements or crowded buildings. To handle these situations, we implemented local storage, caching and offline behavior. The app displays an offline banner to inform users when there is no internet connection.
+
+## Karin – EC1: Submitting a QR review without internet
+
+### Scenario
+The student submits a restaurant review after scanning a QR code when there is no internet connection.
+
+### Strategy – Local write queue with automatic retry
+The app saves pending reviews in a local JSON file called `pending_reviews.json`. Each review has a unique ID to help identify it and avoid duplicate submissions. When the connection returns, the app can synchronize the pending reviews with Firebase.
+
+### App Behavior
+1. The student scans a restaurant QR code and submits a review.
+2. If there is no internet, the review is saved locally.
+3. The app displays a message informing the student that the review is pending.
+4. The offline banner indicates that there is no internet connection.
+5. When the connection returns, the pending review is sent to Firebase.
+
+> **Why:** Students should not lose their reviews because of a temporary connection problem. Local storage keeps the information until synchronization is possible.
+
+---
+
+### Network State Flows
+
+| Online | Offline | Back online |
+| :---: | :---: | :---: |
+| ![Online State](ruta-a-tu-imagen-online.png) | ![Offline State](ruta-a-tu-imagen-offline.png) | ![Back Online State](ruta-a-tu-imagen-back-online.png) |
+| The review is submitted normally. | The review is saved in `pending_reviews.json` and remains pending. | The app attempts to synchronize the pending review with Firebase. |
+
+## Karin – EC2: Recovering the password without internet
+
+### Scenario
+The student tries to recover their password when there is no internet connection.
+
+### Strategy – Network Only
+Password recovery requires communication with Firebase Authentication. The app does not store or queue password recovery requests locally because Firebase must process the request.
+
+### App Behavior
+1. The student opens the password recovery screen.
+2. The student enters their email address.
+3. If there is no internet connection, the request cannot reach Firebase.
+4. The app displays an error message explaining that the operation requires internet access.
+5. The offline banner informs the student about the connection status.
+6. When the connection returns, the student can try again.
+
+> **Why:** Password recovery is a remote authentication operation. The app must not show a successful message if Firebase has not processed the request.
+
+---
+
+### Network State Flows
+
+| Online | Offline | Back online |
+| :---: | :---: | :---: |
+| ![Online State](ruta-a-tu-imagen-ec3-online.png) | ![Offline State](ruta-a-tu-imagen-ec3-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec3-back-online.png) |
+| Firebase receives and processes the password recovery request. | The app displays an error message. No request is successfully processed. | The student can submit the request again. |
+
+---
+
+## Karin – EC3: Restoring an incomplete review
+
+### Scenario
+The student closes the app while writing a restaurant review before submitting it.
+
+### Strategy – Local Persistence with SharedPreferences
+The app saves the review draft locally using SharedPreferences. This allows the information to remain available even if the app is closed or interrupted.
+
+### App Behavior
+1. The student starts writing a review.
+2. The app saves the incomplete information locally.
+3. The student closes the app before submitting the review.
+4. When the app is opened again, the saved draft can be restored.
+5. The offline banner indicates the connection status if the device is still offline.
+
+> **Why:** Students should not lose their progress because they accidentally close the app or experience an interruption. Local persistence keeps incomplete information available.
+
+---
+
+### Network State Flows
+
+| Online | Offline | Back online |
+| :---: | :---: | :---: |
+| ![Online State](ruta-a-tu-imagen-ec6-online.png) | ![Offline State](ruta-a-tu-imagen-ec6-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec6-back-online.png) |
+| The student writes and saves a review draft. | The draft remains stored locally, even if the app is closed. | The student can continue editing and submit the review when ready. |
+
+---
+
+## Karin – EC4: Suggest for a Group without internet
+
+### Scenario
+The student uses the Suggest for a Group feature when there is no internet connection.
+
+### Strategy – Local Cache with Network Fallback
+The app uses the restaurants already loaded and available locally to calculate group suggestions. The recommendation process runs using the available restaurant information without requiring a new network request.
+
+### App Behavior
+1. The student opens the Suggest for a Group feature.
+2. The student requests restaurant recommendations.
+3. If there is no internet connection, the app uses the restaurants already loaded.
+4. The app processes the available information and displays the suggestions.
+5. The offline banner informs the student about the connection status.
+6. When the connection returns, updated restaurant information can become available.
+
+> **Why:** The recommendation process can work with information that is already available on the device. This allows students to continue using the feature without depending on an active internet connection.
+
+---
+
+### Network State Flows
+
+| Online | Offline | Back online |
+| :---: | :---: | :---: |
+| ![Online State](ruta-a-tu-imagen-ec8-online.png) | ![Offline State](ruta-a-tu-imagen-ec8-offline.png) | ![Back Online State](ruta-a-tu-imagen-ec8-back-online.png) |
+| The app can retrieve restaurant information and calculate group suggestions. | The app calculates suggestions using the restaurants already loaded locally. | The app can access updated restaurant information for future recommendations. |
+
+3a Features
+## 3a. Features
+
+| Feature | Owner | Sprint | Sprint 3 strategies |
+| :--- | :---: | :---: | :--- |
+| **QR scanner using the device camera and runtime permissions** | Karin | Sprint 2 | Reuses the local restaurant catalog to validate QR codes when offline. |
+| **BQ4 telemetry for dish photo inspection and QR visits** | Karin | Sprint 2 | Records user activity and supports offline event storage and synchronization when connectivity is available. |
+| **“Popular with students” label** | Karin | Sprint 2 | Uses Cache First to display saved popularity data when offline. |
+| **Password recovery using Firebase email** | Karin | Sprint 2 | Uses Network Only because Firebase must be available to send the recovery email. Displays an error message when offline. |
+| **QR reviews saved in Firestore** | Karin | Sprint 2 | Stores reviews locally when offline and sends them to Firestore when the connection returns. |
+| **Offline connection banner** | Karin | Sprint 3 | Detects connectivity changes and informs users when the device is offline. |
+| **Restore incomplete reviews** | Karin | Sprint 3 | Uses SharedPreferences to save and restore review drafts after closing the app. |
+| **Local favorites** | Karin | Sprint 3 | Uses SharedPreferences to keep favorite restaurants available after restarting the app. |
+| **Offline password recovery message** | Karin | Sprint 3 | Checks the connection and displays a clear message instead of attempting a request that requires Firebase. |
+| **Suggest for a Group (BQ8)** | Karin | Sprint 3 | Records group and individual searches for analytics. Uses background processing for calculations, if verified in the final implementation. |
+
+
+### 3b. Business Questions
+
+| BQ | Type | Implemented by | Platform | Rationale |
+|---|---|---|---|---|
+| **BQ8** – How often is the "Suggest for a Group" feature used compared with individual searches when students are deciding where to eat? | Type 3 | Karin | Kotlin | We want to understand whether students usually search for restaurants individually or use group recommendations. This information helps us decide whether group-based features deserve more attention in future development. |
+
+### How We Measure It
+The app records two telemetry events:
+
+| Event | When | Purpose |
+| :--- | :--- | :--- |
+| `karin_bq_group_suggestion` | When the student presses **Suggest for a Group**. | Counts group recommendation requests. |
+| `bq_individual_search` | When the student presses **Apply Filters**. | Counts individual searches. |
+
+> **Note:** Each button press represents one use. Selecting individual filter chips does not create additional uses.
+
+### Implementation
+1. The Android app records the events through `AnalyticsRepository.kt`.
+2. The events are stored in Firestore under `telemetry_events`.
+3. The Flask dashboard processes the collected events.
+4. The dashboard calculates the percentage of group suggestions and the average group size.
+
+### Results
+The dashboard displays the percentage of group suggestions compared with individual searches and the average number of people in a group.
+
+> **Why:** These measurements help us understand how students use the recommendation features and whether group suggestions are useful.
+
+### Evidence
+* Dashboard showing the BQ8 chart and both measurements.
+* Firestore `telemetry_events` showing the two event types.
+
+## 3c. Eventual Connectivity Strategies
+
+| Strategy | Where | Owner | Why |
+| :--- | :--- | :---: | :--- |
+| **Local write queue with retry** | QR reviews | Karin | Prevents losing reviews when there is no internet connection. |
+| **Local write queue with retry** | Telemetry | Karin | Prevents losing analytics events when offline. |
+| **Network Only** | Password recovery | Karin | Firebase processes the request, so the app displays an error if there is no connection. |
+| **Cache First, Network if Expired** | Popular dishes | Karin | Allows previously downloaded information to be displayed offline. |
+| **Local cache with fallback** | Restaurant catalog | Karin | Allows students to access restaurant information without internet. |
+| **Local cache** | Suggest for a Group | Karin | Uses previously loaded restaurants to calculate suggestions offline. |
+| **Local scanning with catalog fallback** | QR scanning | Karin | Allows QR codes to be scanned using the camera without an internet connection. |
+
+
+## 3d. Local Storage Strategies
+
+| Strategy | What is stored | Where | Owner | Why |
+| :--- | :--- | :--- | :---: | :--- |
+| **SharedPreferences** | Favorite restaurants | `uniandes_food_prefs.xml` | Karin | Keeps favorite restaurants saved after closing the app. |
+| **SharedPreferences** | Incomplete review draft | `uniandes_food_prefs.xml` | Karin | Allows students to continue an unfinished review. |
+| **JSON file** | Pending reviews | `pending_reviews.json` | Karin | Stores reviews waiting for synchronization with Firebase. |
+| **JSON file** | Restaurant catalog | `restaurants_cache.json` | Karin | Makes restaurant information available offline. |
+| **JSON file** | Pending telemetry events | Pending events file | Karin | Preserves analytics events until synchronization is available. |
+
+## 3e. Multi-threading Strategies
+
+| Strategy | Where | Owner | Why |
+| :--- | :--- | :---: | :--- |
+| `withContext(Dispatchers.IO)` | File operations and review queue | Karin | Executes file operations outside the main thread to avoid blocking the interface. |
+| `viewModelScope.launch` | ViewModels | Karin | Executes asynchronous operations and cancels them when the ViewModel is cleared. |
+| `SupervisorJob` | Repositories | Karin | Allows independent tasks to continue if another task fails. |
+| `synchronized` and `AtomicBoolean` | Review queue | Karin | Prevents simultaneous processing and duplicate submissions. |
+| **Single-thread executor** | QR scanner | Karin | Processes camera images outside the main thread. |
+| `Dispatchers.Default` | Group suggestions | Karin | Executes recommendation calculations outside the main thread to keep the interface responsive. |
+
+## 3f. Caching Strategies
+
+| Strategy | Where | Owner | Why |
+| :--- | :--- | :---: | :--- |
+| **Memory cache + JSON file with 30-minute expiration** | Popular dishes | Karin | Avoids repeated Firestore requests and improves loading times by reusing previously downloaded information. |
+| **Local JSON cache with default catalog fallback** | Restaurant catalog | Karin | Allows students to access restaurant information offline, even when the network is unavailable. |
 
 
 [Ethics Video](https://youtu.be/RkCl8S8EXiY?si=1F49Nz0FNIBWz6wH)
