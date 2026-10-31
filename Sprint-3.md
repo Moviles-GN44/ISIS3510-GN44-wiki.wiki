@@ -237,6 +237,29 @@ The measurement starts when the map opens and ends when the first restaurants ar
 6. Leaving the app after the map loaded is not an abandonment.
 7. An abandoned load is not recorded again when it finishes.
 
+
+#### Catalina – BQ7: Feature usage
+
+For Sprint 3, I worked on tracking which features students use the least in our app.
+
+I added a `feature_opened` event to track when students select Home, Explore, Favorites, Profile or open the QR scanner.
+
+Then I created `BQ7AnalyticsService` to count how many times each feature is selected, calculate the percentages and identify the least-used features.
+
+**Why:** This can help us understand which parts of the app students use less and decide if we should make them easier to find or improve them.
+
+**Implementation:**
+- `telemetry_service.dart`: saves the events in Firestore.
+- `main_shell.dart`: tracks the feature selections.
+- `bq7_analytics_service.dart`: calculates the results.
+
+**Evidence:** [PR #50 – BQ7 Feature Usage Analytics](https://github.com/Moviles-GN44/Flutter-app/pull/50)
+
+**Testing:** All 5 BQ7 tests passed. The full project also passed 59 tests.
+
+⚠️ **Pending:** Check the events in Firestore and collect real usage data to answer the question.
+
+
 ### 3c. Eventual Connectivity Strategies
 
 | Strategy | Where | Owner | Why |
