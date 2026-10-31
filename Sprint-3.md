@@ -190,13 +190,15 @@
 | Publish reviews to Firestore (external service) | Felipe Boada | 2 | Eventual connectivity |
 | Wait time estimated from student reviews (smart feature) | Felipe Boada | 2 | Eventual connectivity |
 | Map load time and abandonment telemetry (BQ2) | Felipe Boada | 3 | – |
+| Feature usage telemetry (BQ7) | Catalina Álvarez | 3 | Business Question / Analytics |
+
 
 ### 3b. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ9** – How often do students use the allergen and dietary restriction filters compared to the other filters in the app, and which restrictions are selected the most? | Type 3 | Juan José Ortiz | Flutter | Shows whether dietary filters are a feature students actually rely on when choosing where to eat, and which restrictions matter most, so the team can decide which dietary information to prioritize for each restaurant. |
-| **BQ3** – Which information do students use the most when comparing dining options: price, distance, estimated waiting time, menu availability, or dietary preferences? | Type 2 | Catalina Álvarez | Flutter | Helps identify which restaurant information students pay attention to the most, so we can decide what should be easier to find in the app. |
+| **BQ7** – Which functionalities of the app are used least frequently when students are deciding where to eat? | Type 3 | Catalina Álvarez | Flutter | Helps us identify which features students use less, so we can decide which ones could be improved or made easier to find. |
 | **BQ2** – How long does the map take to load nearby dining options, and what percentage of students close the app before the results finish loading? | Type 1 | Felipe Boada | Flutter | Students with little time between classes leave the app if the map takes too long. Measuring the load time and the abandonment shows whether the app really helps them decide quickly, and comparing loads from the phone cache and from the server shows how much the caching and offline strategies help. |
 
 #### Felipe – BQ2
@@ -238,24 +240,58 @@ The measurement starts when the map opens and ends when the first restaurants ar
 
 #### Catalina – BQ7: Feature usage
 
-For Sprint 3, I worked on tracking which features students use the least in our app.
 
-I added a `feature_opened` event to track when students select Home, Explore, Favorites, Profile or open the QR scanner.
+#### Catalina – BQ7: Feature usage
 
-Then I created `BQ7AnalyticsService` to count how many times each feature is selected, calculate the percentages and identify the least-used features.
+**Business Question:** Which functionalities of the app are used least frequently when students are deciding where to eat?
 
-**Why:** This can help us understand which parts of the app students use less and decide if we should make them easier to find or improve them.
+For Sprint 3, I worked on tracking how often students use the main features of our app.
+
+The app sends a `feature_opened` event when someone selects Home, Explore, Favorites or Profile. It also sends an event when the QR scanner is opened after the authentication check.
+
+| Event | When | Params |
+|---|---|---|
+| `feature_opened` | A student selects Home, Explore, Favorites or Profile | `feature`, `userId` |
+| `feature_opened` | A student opens the QR scanner after the authentication check | `feature`, `userId` |
+
+Each event also includes a timestamp and the platform.
+
+**Collection flow:**
+
+`MainShell → TelemetryService → Cloud Firestore (telemetry_events) → Analytics dashboard`
+
+**Processing:**
+
+I created `BQ7AnalyticsService` to count how many times each feature is selected, calculate its percentage of total interactions and identify the least-used features.
+
+If two features have the same lowest count, both appear in the results. If there are no interactions, the service does not select a least-used feature.
+
+**Why:** This helps us understand which parts of the app students interact with less. We can use this information to decide if a feature needs to be improved or made easier to find.
+
+**Results:**
+
+The dashboard shows 4 recorded interactions from 1 user. Explore was selected twice, while Home and the QR scanner were selected once each.
+
+Favorites and Profile had no recorded interactions, so they appear as the least-used features in this sample (0%).
+
+Since these results come from only one user, we need more data before making decisions about changing the app.
+
+**Dashboard evidence:**
+
+<img width="1600" height="498" alt="image" src="https://github.com/user-attachments/assets/39a78638-282f-4989-bd05-590bf173b026" />
+
 
 **Implementation:**
-- `telemetry_service.dart`: saves the events in Firestore.
-- `main_shell.dart`: tracks the feature selections.
-- `bq7_analytics_service.dart`: calculates the results.
+- `MainShell` tracks when the student selects a feature.
+- `TelemetryService.trackFeatureOpened` saves the event in Firestore.
+- `BQ7AnalyticsService` calculates the usage results.
+- The team's analytics dashboard displays the results.
 
 **Evidence:** [PR #50 – BQ7 Feature Usage Analytics](https://github.com/Moviles-GN44/Flutter-app/pull/50)
 
-**Testing:** All 5 BQ7 tests passed. The full project also passed 59 tests.
+**Testing:** Five automated tests passed, covering feature counts, percentages, least-used features, invalid events and empty data. The full project also passed 59 tests.
 
-⚠️ **Pending:** Check the events in Firestore and collect real usage data to answer the question.
+The events were also checked in Firestore and are being received by the dashboard.
 
 
 ### 3c. Eventual Connectivity Strategies
@@ -294,9 +330,13 @@ When Explore opens again, the saved preferences are loaded. If nothing has been 
 
 **Evidence:** [PR #35 – Local Storage](https://github.com/Moviles-GN44/Flutter-app/pull/35)
 
-**Validation:** After combining this feature with the changes from the team, all 38 automated tests passed.
 
-⚠️ **Pending:** Test that the filters remain saved after restarting the app on a real device.
+**Testing:** After integrating Local Storage with the rest of the app, the automated tests passed. We also tested the filters by selecting preferences, closing the app and opening it again. The selected filters were still saved.
+
+**Screenshots:**
+- `LS_catalina_filters_before_restart.png`
+- `LS_catalina_filters_after_restart.png`
+
 
 ### 3e. Multi-threading Strategies
 
@@ -338,6 +378,10 @@ The cache only lasts while the repository instance is active.
 3. Clearing the cache causes another request.
 4. Expired data causes another request.
 
-⚠️ **Pending:** Test the caching behavior in the running application.
+
+**Real app testing:** The caching strategy was also exercised through the QR scanner, which uses `RestaurantRepository` to verify the restaurant associated with a QR code.
+
+The four automated tests passed, covering the first request, repeated requests, clearing the cache and cache expiration.
+
 
 [Ethics Video](https://youtu.be/RkCl8S8EXiY?si=1F49Nz0FNIBWz6wH)
