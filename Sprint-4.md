@@ -1,0 +1,172 @@
+# Flutter app
+
+# 1. Value proposition
+
+⚠️
+
+# 2. Micro-optimization
+
+### Felipe – Review parsing in ReviewRepository.getReviews
+
+**Problem:** The loop called doc.data() three times per review, and each call builds a new map of the whole document. It also rebuilt WaitTime.values.asNameMap() on every iteration. Now each document is read once and the name map is created only once.
+
+**Before:**
+
+```dart
+for (final doc in snapshot.docs)
+  if (WaitTime.values.asNameMap().containsKey(doc.data()['waitTime']))
+    Review.fromMap(
+      doc.data(),
+      createdAt: (doc.data()['createdAt'] as Timestamp?)?.toDate(),
+    ),
+```
+
+**After:**
+
+```dart
+for (final doc in snapshot.docs)
+  if (doc.data() case final data
+      when WaitTime.names.containsKey(data['waitTime']))
+    Review.fromMap(
+      data,
+      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
+    ),
+```
+
+**Profiling:** Flutter DevTools → Performance → Timeline Events, event ReviewRepository.parseReviews.
+
+| Tap | Before | After |
+|---|---|---|
+| 1 | 130 µs | 67 µs |
+| 2 | 257 µs | 115 µs |
+| 3 | 46 µs | 82 µs |
+| **Average** | **144 µs** | **88 µs** |
+
+**Before**
+
+<img width="1000" alt="Before" src="https://github.com/user-attachments/assets/fe881936-e916-4ee5-807d-c8f3a91c6ca9" />
+
+**After**
+
+<img width="1000" alt="After" src="https://github.com/user-attachments/assets/b2a9dfd5-7f04-4e16-8f58-16282983feb9" />
+
+
+### ⚠️ Catalina – Micro-optimization
+
+### ⚠️ Juan José – Micro-optimization
+
+# 3. New views
+
+### Felipe – Best time to go
+
+Opened from the Best time to go button in the restaurant detail. It shows the wait time reported in the reviews for each hour and recommends the quietest hour from now on.
+
+| Best time to go | Reports | No reports |
+|---|---|---|
+| <img width="230" alt="image" src="https://github.com/user-attachments/assets/da13e097-a22c-4c31-a835-6184d11779a4" />| <img width="230" alt="image" src="https://github.com/user-attachments/assets/642dc97c-87ac-4907-bff0-4083cec27e50" /> | <img width="230" alt="image" src="https://github.com/user-attachments/assets/b7bd7ffe-6c81-486f-a2c6-fb8bc042311a" />|
+
+
+### ⚠️ Catalina – New view
+
+### ⚠️ Juan José – New view
+
+# 4. Eventual connectivity scenarios
+
+### Felipe – EC8: Opening Best time to go offline
+
+**Scenario:** The student opens Best time to go with no connection, or loses it while the view is open.
+
+**Strategy – Saved profile + offline label + automatic reload:** The view shows the profile saved on the phone and marks it as offline. It listens to the network state with connectivity_plus and reloads by itself when the connection is back.
+
+**App behavior:**
+1. Offline, the view shows the saved chart with **"Offline · the wait times may be outdated"**.
+2. If the restaurant was never loaded with internet, it shows **"Offline · connect once to load the wait time reports"**.
+3. When the connection is back, the data reloads and the notices disappear.
+
+**Why:** Saved data is better than an empty screen, but wait times change quickly, so the student must know they may be outdated.
+
+
+
+### ⚠️ Catalina – EC
+
+### ⚠️ Juan José – EC
+
+# 5. Sprint 4 Deliverable
+
+### 5a. Features
+
+| Feature | Owner | Sprint 4 strategies |
+|---|---|---|
+| Best time to go: wait time per hour | Felipe Boada | Multi-threading, Caching, Local Storage, Eventual connectivity |
+| ⚠️ | Catalina Álvarez | ⚠️ |
+| ⚠️ | Juan José Ortiz | ⚠️ |
+
+### 5b. Business Questions
+
+| BQ | Type | Implemented by | Platform | Rationale |
+|---|---|---|---|---|
+| **BQ11** – At which times of the day should the app suggest alternative restaurants to students so that demand is distributed and fewer students arrive at places with long lines or unavailable items? | Type 4 | Felipe Boada | Flutter | Shows at which hours restaurants get congested, so the app knows when to suggest alternatives and spread the demand. |
+| ⚠️ | ⚠️ | Catalina Álvarez | Flutter | ⚠️ |
+| ⚠️ | ⚠️ | Juan José Ortiz | Flutter | ⚠️ |
+
+#### Felipe – BQ11
+
+| Event / Source | When | Params |
+|---|---|---|
+| best_time_viewed | A student opens Best time to go | restaurantId, hour, userId |
+| reviews | A student publishes a review | waitTime, createdAt |
+
+**Collection flow:**
+
+BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (telemetry_events) → Analytics dashboard
+
+**Processing:** The dashboard groups the wait reports by hour and computes the share of reports over 15 min. An hour is marked for suggesting alternatives when it has at least 3 reports and 50% or more are over 15 min.
+
+**Results:** From 19 reports, alternatives should be suggested at 13:00 and 19:00. More data is needed before making decisions.
+
+<img width="872" height="263" alt="image" src="https://github.com/user-attachments/assets/645cbcb2-b76f-4d9e-907a-68dc39af08f2" />
+
+
+#### ⚠️ Catalina – BQ
+
+#### ⚠️ Juan José – BQ
+
+### 5c. Eventual Connectivity Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Saved profile + offline label + automatic reload | Best time to go | Felipe Boada | See EC8 |
+| ⚠️ | ⚠️ | Catalina Álvarez | ⚠️ |
+| ⚠️ | ⚠️ | Juan José Ortiz | ⚠️ |
+
+### 5d. Local Storage Strategies
+
+| Strategy | What is stored | Where | Owner | Why |
+|---|---|---|---|---|
+| JSON file | Hourly wait profile of each restaurant | Best time to go | Felipe Boada | The view works offline even after restarting the app |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+
+### 5e. Multi-threading Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Background isolate with Isolate.run | PeakHoursRepository.fetch | Felipe Boada | Grouping the reviews by hour runs off the UI thread |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+
+### 5f. Caching Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| In-memory cache with a 10-minute TTL | Hourly wait profile | Felipe Boada | Opening the view again skips the Firestore request and the isolate |
+| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
+
+# Kotlin app
+
+⚠️
+
+# Ethics Video
+
+⚠️
