@@ -30,7 +30,7 @@
 
 - Sprint 3 BQ7: 4 feature interactions from 1 user.
 - Sprint 4 BQ11: 19 waiting-time reports, identifying 13:00 and 19:00 as potential hours for suggesting alternatives.
-- ⚠️ Sprint 4 BQ12 results.
+- Sprint 4 BQ12: 21 recorded searches and 7 registered restaurants. Vegan options showed the largest positive demand gap (+4.8 percentage points).
 
 ### Original Proposal vs. Final Implementation
 
@@ -53,8 +53,6 @@
 - Supports decisions about which dining options should be added to the app.
 - Supports the proposed revenue model through aggregated analytics for restaurant partners.
 
-⚠️ Results based on collected data.
-⚠️ Comparison between the original value proposition and the final implementation.
 
 # 2. Micro-optimization
 
@@ -318,7 +316,7 @@ BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (
 
 #### Catalina – BQ12
 
-⚠️ Implementation in progress.
+
 
 | Event / Source | When | Params |
 |---|---|---|
@@ -363,10 +361,9 @@ A positive gap indicates that the option represents a greater share of recorded 
 - Restaurant coverage is limited to the registered catalog.
 - Multiple dietary preferences may be selected in the same search.
 - A larger sample is needed before making business decisions.
+**Results:** From 21 recorded searches and 7 registered restaurants, vegan options had the largest positive gap between demand and coverage (+4.8 percentage points). No events were excluded due to missing applyId. More data is needed before making business decisions.
 
-**Results:** ⚠️
-
-**Dashboard evidence:** ⚠️
+**Dashboard evidence:** <img width="1152" height="422" alt="image" src="https://github.com/user-attachments/assets/7739467e-4917-440a-8f4d-2abfdde029c8" />
 
 **Evidence:** [Issue #69 – BQ12](https://github.com/Moviles-GN44/Flutter-app/issues/69)
 
