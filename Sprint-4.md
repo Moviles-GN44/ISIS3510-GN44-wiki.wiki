@@ -2,7 +2,44 @@
 
 # 1. Value proposition
 
-⚠️
+### Original Value Proposition
+
+- Help university students make faster and better-informed dining decisions.
+- Centralize restaurant information that was previously fragmented.
+- Consider students' available time, budget, location and dietary preferences.
+
+### Final Implementation
+
+| User need | Implemented functionality |
+|---|---|
+| Finding nearby restaurants | Campus map and walking distances |
+| Finding affordable options | Price and budget filters |
+| Avoiding long lines | Waiting time estimates and restaurant alternatives |
+| Finding suitable food | Category and dietary filters |
+| Comparing dining options | Compare Restaurants |
+| Finding the best time to eat | Best time to go |
+| Accessing information with limited connectivity | Local storage, caching and eventual connectivity |
+
+### Revenue Model
+
+- Aggregated analytics for restaurant partners.
+- Identification of student preferences and dining patterns.
+- Identification of gaps between demand and restaurant coverage through BQ12.
+
+### Collected Data
+
+- Sprint 3 BQ7: 4 feature interactions from 1 user.
+- Sprint 4 BQ11: 19 waiting-time reports, identifying 13:00 and 19:00 as potential hours for suggesting alternatives.
+- ⚠️ Sprint 4 BQ12 results.
+
+### Original Proposal vs. Final Implementation
+
+- Centralized restaurant information: implemented.
+- Context-aware dining recommendations: implemented.
+- Restaurant comparison: implemented.
+- Offline access to previously loaded information: implemented.
+- Business analytics: partially implemented.
+- Commercial validation of the revenue model: not established.
 ### Catalina – Compare Restaurants
 
 - Helps students compare dining options without opening each restaurant profile separately.
@@ -67,15 +104,27 @@ for (final doc in snapshot.docs)
 
 ### Catalina – Restaurant results processing in ExploreViewModel
 
-**Problem:** ⚠️ Repeated distance calculations, filtering and sorting when accessing restaurant results.
+**Problem:** The `results` getter measures the distance of every restaurant, filters the resulting list and sorts it by distance every time it is accessed. This repeats the same operations even when the restaurants, filters and user location have not changed.
 
 **Before:**
 
-⚠️ Original code.
+```dart
+List<Restaurant> get results {
+  final measured = [
+    for (final r in _restaurants) _location.measure(r)
+  ];
+
+  return measured.where(_filters.matches).toList()
+    ..sort((a, b) =>
+      a.distanceMeters.compareTo(b.distanceMeters));
+}
+```
+
+**Proposed optimization:** Reuse the processed restaurant results while the restaurant data, filters and user location remain unchanged. Recalculate the results when any of these dependencies changes.
 
 **After:**
 
-⚠️ Optimized code.
+⚠️ Optimized implementation.
 
 **Profiling:** Flutter DevTools → Performance → Timeline Events.
 
@@ -94,9 +143,16 @@ for (final doc in snapshot.docs)
 
 ⚠️ Profiling screenshot.
 
-**Justification:** ⚠️
+**Justification:**
 
-**Evidence:** ⚠️ Pull request.
+- Avoid unnecessary distance calculations.
+- Avoid repeated filtering and sorting.
+- Reduce processing when the same results are accessed multiple times.
+- Preserve updated results when restaurant information, filters or location change.
+
+**Expected impact:** Reduced execution time for repeated accesses to restaurant results.
+
+**Evidence:** ⚠️ Pull request and measured performance improvement.
 
 ### ⚠️ Juan José – Micro-optimization
 
@@ -130,6 +186,26 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | ⚠️ | ⚠️ | ⚠️ |
 
 **Evidence:** [PR #66 – Compare Restaurants](https://github.com/Moviles-GN44/Flutter-app/pull/66)
+**Design justification:**
+
+- Side-by-side layout for direct comparison.
+- Consistent typography and colors with the existing app.
+- Restaurant selectors prevent comparing the same restaurant twice.
+- Clear comparison button allows students to start another comparison.
+- Missing restaurant information is handled explicitly.
+
+**Architecture:**
+
+| Component | Responsibility |
+|---|---|
+| RestaurantComparison | Represents the selected pair of restaurants |
+| ComparisonViewModel | Manages the selected restaurants and comparison state |
+| CompareRestaurantsScreen | Displays the comparison and handles user interactions |
+| ExploreScreen | Provides access to the comparison view |
+
+**Testing:** Static analysis passed.
+
+⚠️ Physical device validation.
 
 ### ⚠️ Juan José – New view
 
@@ -176,7 +252,23 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 - ExploreViewModel
 - ComparisonViewModel
 - CompareRestaurantsScreen
+**Data flow:**
 
+CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → CompareRestaurantsScreen
+
+**Implementation details:**
+
+- The comparison view listens to changes from ExploreViewModel.
+- Restaurant selections are preserved by ID when the restaurants remain available.
+- Cache metadata is propagated to ComparisonViewModel.
+- The listener is removed when the comparison view is closed.
+- No additional Firestore subscription is created by the comparison screen.
+
+**Limitations:**
+
+- Offline comparison depends on previously available restaurant data.
+- Cached waiting times, prices and ratings may be outdated.
+- A selection may be cleared if the corresponding restaurant is no longer available in the results.
 **Evidence:** [PR #68 – Eventual Connectivity](https://github.com/Moviles-GN44/Flutter-app/pull/68)
 
 **Testing:** Static analysis passed for the three modified Dart files.
@@ -246,6 +338,31 @@ Explore → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry
 - Identify the options with the largest positive gaps.
 
 **Why:** Identify dining preferences that are not sufficiently covered by the current restaurant catalog and support aggregated analytics for restaurant partners.
+**Type 4 justification:**
+
+- BQ12 goes beyond measuring how often filters are used.
+- It combines student interaction data with the restaurant catalog.
+- It supports business decisions about which dining options should be added or promoted.
+- It can provide useful aggregated information to restaurant partners.
+
+**Metrics:**
+
+| Metric | Calculation |
+|---|---|
+| Demand | Searches requesting the option / Total recorded searches × 100 |
+| Supply | Restaurants offering the option / Total registered restaurants × 100 |
+| Demand gap | Demand percentage - Supply percentage |
+
+**Interpretation:**
+
+A positive gap indicates that the option represents a greater share of recorded searches than of registered restaurant offerings.
+
+**Limitations:**
+
+- Filter applications represent observed preferences, not confirmed purchases.
+- Restaurant coverage is limited to the registered catalog.
+- Multiple dietary preferences may be selected in the same search.
+- A larger sample is needed before making business decisions.
 
 **Results:** ⚠️
 
