@@ -3,6 +3,21 @@
 # 1. Value proposition
 
 ⚠️
+### Catalina – Compare Restaurants
+
+- Helps students compare dining options without opening each restaurant profile separately.
+- Centralizes price, walking time, waiting time, ratings and dietary options in one view.
+- Supports dining decisions when students have limited time between classes.
+- Reuses saved restaurant information when connectivity is limited.
+
+### Catalina – BQ12
+
+- Identifies gaps between student preferences and the current restaurant catalog.
+- Supports decisions about which dining options should be added to the app.
+- Supports the proposed revenue model through aggregated analytics for restaurant partners.
+
+⚠️ Results based on collected data.
+⚠️ Comparison between the original value proposition and the final implementation.
 
 # 2. Micro-optimization
 
@@ -50,8 +65,38 @@ for (final doc in snapshot.docs)
 
 <img width="1000" alt="After" src="https://github.com/user-attachments/assets/b2a9dfd5-7f04-4e16-8f58-16282983feb9" />
 
+### Catalina – Restaurant results processing in ExploreViewModel
 
-### ⚠️ Catalina – Micro-optimization
+**Problem:** ⚠️ Repeated distance calculations, filtering and sorting when accessing restaurant results.
+
+**Before:**
+
+⚠️ Original code.
+
+**After:**
+
+⚠️ Optimized code.
+
+**Profiling:** Flutter DevTools → Performance → Timeline Events.
+
+| Execution | Before | After |
+|---|---|---|
+| 1 | ⚠️ | ⚠️ |
+| 2 | ⚠️ | ⚠️ |
+| 3 | ⚠️ | ⚠️ |
+| **Average** | ⚠️ | ⚠️ |
+
+**Before**
+
+⚠️ Profiling screenshot.
+
+**After**
+
+⚠️ Profiling screenshot.
+
+**Justification:** ⚠️
+
+**Evidence:** ⚠️ Pull request.
 
 ### ⚠️ Juan José – Micro-optimization
 
@@ -66,7 +111,25 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | <img width="230" alt="image" src="https://github.com/user-attachments/assets/da13e097-a22c-4c31-a835-6184d11779a4" />| <img width="230" alt="image" src="https://github.com/user-attachments/assets/642dc97c-87ac-4907-bff0-4083cec27e50" /> | <img width="230" alt="image" src="https://github.com/user-attachments/assets/b7bd7ffe-6c81-486f-a2c6-fb8bc042311a" />|
 
 
-### ⚠️ Catalina – New view
+### Catalina – Compare Restaurants
+
+- Opened from the Compare Restaurants button in Explore.
+- Allows students to select two different restaurants.
+- Displays average price, walking time, waiting time, rating and dietary options side by side.
+- Allows students to clear the comparison and select different restaurants.
+
+**Implementation:**
+
+- RestaurantComparison
+- ComparisonViewModel
+- CompareRestaurantsScreen
+- ExploreScreen
+
+| Explore | Restaurant selection | Comparison |
+|---|---|---|
+| ⚠️ | ⚠️ | ⚠️ |
+
+**Evidence:** [PR #66 – Compare Restaurants](https://github.com/Moviles-GN44/Flutter-app/pull/66)
 
 ### ⚠️ Juan José – New view
 
@@ -87,8 +150,42 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 
 
-### ⚠️ Catalina – EC
+### Catalina – EC9: Comparing restaurants offline
 
+**Scenario:** The student wants to compare two restaurants but loses internet connection while using the app.
+
+**Strategy – Cached data + visible status + automatic updates:**
+
+- Reuse restaurant data already available in Explore.
+- Use Firestore snapshot metadata (`isFromCache`).
+- Display a message when using saved information.
+- Listen for restaurant updates without making additional independent Firestore requests.
+
+**App behavior:**
+
+1. Online, the student selects two restaurants and compares their information.
+2. When cached data is available, the student can continue comparing restaurants.
+3. The view displays **"Showing saved restaurant data. Updates may be pending."**
+4. If there is insufficient restaurant information, the view informs the student.
+5. When Firestore receives updated information, the comparison updates automatically.
+
+**Why:** Students should be able to compare available dining options even when connectivity is limited, while knowing that restaurant information may be outdated.
+
+**Implementation:**
+
+- ExploreViewModel
+- ComparisonViewModel
+- CompareRestaurantsScreen
+
+**Evidence:** [PR #68 – Eventual Connectivity](https://github.com/Moviles-GN44/Flutter-app/pull/68)
+
+**Testing:** Static analysis passed for the three modified Dart files.
+
+⚠️ Physical device testing.
+
+| Online | Offline | Back online |
+|---|---|---|
+| ⚠️ | ⚠️ | ⚠️ |
 ### ⚠️ Juan José – EC
 
 # 5. Sprint 4 Deliverable
@@ -98,7 +195,7 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | Feature | Owner | Sprint 4 strategies |
 |---|---|---|
 | Best time to go: wait time per hour | Felipe Boada | Multi-threading, Caching, Local Storage, Eventual connectivity |
-| ⚠️ | Catalina Álvarez | ⚠️ |
+| Compare Restaurants: side-by-side restaurant comparison | Catalina Álvarez | Eventual Connectivity, Firestore cache reuse |
 | ⚠️ | Juan José Ortiz | ⚠️ |
 
 ### 5b. Business Questions
@@ -106,7 +203,7 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ11** – At which times of the day should the app suggest alternative restaurants to students so that demand is distributed and fewer students arrive at places with long lines or unavailable items? | Type 4 | Felipe Boada | Flutter | Shows at which hours restaurants get congested, so the app knows when to suggest alternatives and spread the demand. |
-| ⚠️ | ⚠️ | Catalina Álvarez | Flutter | ⚠️ |
+| **BQ12** – Which food categories and dietary preferences are most demanded by students but least covered by the restaurants currently registered in the app? | Type 4 | Catalina Álvarez | Flutter | Identifies gaps between student preferences and restaurant offerings to support business decisions. ⚠️ |
 | ⚠️ | ⚠️ | Juan José Ortiz | Flutter | ⚠️ |
 
 #### Felipe – BQ11
@@ -127,7 +224,37 @@ BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (
 <img width="872" height="263" alt="image" src="https://github.com/user-attachments/assets/645cbcb2-b76f-4d9e-907a-68dc39af08f2" />
 
 
-#### ⚠️ Catalina – BQ
+#### Catalina – BQ12
+
+⚠️ Implementation in progress.
+
+| Event / Source | When | Params |
+|---|---|---|
+| filter_applied | A student applies filters in Explore | filterType, value, applyId, filtersCount |
+| restaurants | Restaurant information is registered in Firestore | category, isVeganFriendly, isGlutenFreeFriendly, isLactoseFreeFriendly |
+
+**Collection flow:**
+
+Explore → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry_events) → Analytics dashboard
+
+**Processing:**
+
+- Identify unique filter applications using applyId.
+- Calculate the percentage of searches requesting each food category or dietary preference.
+- Calculate the percentage of restaurants offering each option.
+- Calculate the difference between demand and restaurant coverage.
+- Identify the options with the largest positive gaps.
+
+**Why:** Identify dining preferences that are not sufficiently covered by the current restaurant catalog and support aggregated analytics for restaurant partners.
+
+**Results:** ⚠️
+
+**Dashboard evidence:** ⚠️
+
+**Evidence:** [Issue #69 – BQ12](https://github.com/Moviles-GN44/Flutter-app/issues/69)
+
+⚠️ Pull request.
+⚠️ Validation with real data.
 
 #### ⚠️ Juan José – BQ
 
@@ -136,7 +263,7 @@ BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Saved profile + offline label + automatic reload | Best time to go | Felipe Boada | See EC8 |
-| ⚠️ | ⚠️ | Catalina Álvarez | ⚠️ |
+| Cached data + visible status + automatic updates | Compare Restaurants | Catalina Álvarez | Students can compare previously loaded restaurant information without an active connection. See EC9 |
 | ⚠️ | ⚠️ | Juan José Ortiz | ⚠️ |
 
 ### 5d. Local Storage Strategies
@@ -145,6 +272,7 @@ BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (
 |---|---|---|---|---|
 | JSON file | Hourly wait profile of each restaurant | Best time to go | Felipe Boada | The view works offline even after restarting the app |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| SharedPreferencesAsync (Sprint 3 – retained) | Category, walking time, budget, dietary restrictions and payment methods | Explore filters | Catalina Álvarez | Students do not need to select the same filters every time they open Explore |
 
 
 ### 5e. Multi-threading Strategies
@@ -161,6 +289,9 @@ BestTimeScreen → PeakHoursViewModel → TelemetryService → Cloud Firestore (
 |---|---|---|---|
 | In-memory cache with a 10-minute TTL | Hourly wait profile | Felipe Boada | Opening the view again skips the Firestore request and the isolate |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Firestore cache reuse (Sprint 4) | Compare Restaurants | Catalina Álvarez | Reuses available restaurant information without issuing independent Firestore requests |
+| In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
+
 
 
 # Kotlin app
