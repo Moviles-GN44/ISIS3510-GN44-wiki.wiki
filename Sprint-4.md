@@ -213,9 +213,12 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 - CompareRestaurantsScreen
 - ExploreScreen
 
+
 | Explore | Restaurant selection | Comparison |
 |---|---|---|
-| ⚠️ Compare Restaurants button | ⚠️ Restaurant selectors | ⚠️ Completed comparison |
+| <img width="230" src="https://github.com/user-attachments/assets/2861d6eb-37fa-4a96-a70d-1c69069e13aa" /> | <img width="230" src="https://github.com/user-attachments/assets/ba545260-6257-40f3-8c35-ee9a6c04f1e2" /> | <img width="230" src="https://github.com/user-attachments/assets/db42308d-01e3-423f-89c6-33c80ee22fa7" /> |
+| Compare Restaurants button | Restaurant selectors | Completed comparison |
+
 
 **Evidence:** [PR #66 – Compare Restaurants](https://github.com/Moviles-GN44/Flutter-app/pull/66)
 **Design justification:**
@@ -262,7 +265,7 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 | Online | Offline | Back online |
 |---|---|---|
-| <img width="250" alt="image" src="https://github.com/user-attachments/assets/835d2fa3-b37c-4c60-8bd4-481f5bd3f1e9" /> | <img width="250" alt="image" src="https://github.com/user-attachments/assets/3cd5003e-8dd5-4807-8263-72a8fbe27fbe" /> | <img width="221" height="288" alt="image" src="https://github.com/user-attachments/assets/400038a1-86fc-429e-a1b2-2dbd83857a2b" /> |
+| ⚠️ Screenshot | ⚠️ Screenshot | ⚠️ Screenshot |
 | Best Time to Go displaying available restaurant data. | Previously saved waiting time information with an offline notification. | Information automatically refreshed after restoring connectivity. |
 
 
@@ -318,9 +321,12 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 
 ⚠️ Physical device testing.
 
+
 | Online | Offline | Back online |
 |---|---|---|
-| ⚠️ Normal comparison | ⚠️ Comparison with cached data warning | ⚠️ Updated comparison after reconnection |
+| <img width="230" src="https://github.com/user-attachments/assets/3f6f7d66-cad1-438f-ac78-3e9ab6e12d45" /> | <img width="230" src="https://github.com/user-attachments/assets/45561b10-7a33-40c0-acf8-5999b1db9cba" /> | <img width="230" src="https://github.com/user-attachments/assets/e1471742-878c-473f-affc-ac2c0aa11c55" /> |
+| Normal comparison | Cached data warning | View after reconnection |
+
 ### ⚠️ Juan José – EC
 
 # 5. Sprint 4 Deliverable
