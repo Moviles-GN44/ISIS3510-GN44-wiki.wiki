@@ -632,6 +632,12 @@ A positive gap indicates that the option represents a greater share of recorded 
 | filter_applied (filterType = payment) | A student applies filters in Explore with a payment method | filterType, value (Cash, Cards, Nequi), applyId, filtersCount, userId |
 | restaurants | Restaurant information registered in Firestore | paymentMethods |
 
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0612e22e-d393-4f70-87ef-09f3bf0eb64e" />
+
+
+**Evidence:** [Issue #80 – BQ13 payment methods demand vs supply](https://github.com/Moviles-GN44/Flutter-app/issues/80)
+
+
 **Collection flow:**
 
 Explore → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry_events) → Analytics dashboard
