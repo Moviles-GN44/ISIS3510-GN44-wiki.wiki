@@ -1087,4 +1087,4 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 
 # Ethics Video
 
-⚠️
+[Watch Sprint 4 Ethics Video on YouTube](https://youtu.be/WSWa9i_Nlrs)
