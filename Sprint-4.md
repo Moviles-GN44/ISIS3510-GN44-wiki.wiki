@@ -482,6 +482,20 @@ All tests passed after integrating the Sprint 4 implementations into main.
 
 # 1. Sprint 2 and Sprint 3 features
 
+All core features from Sprint 2 (authentication, interactive campus map, proximity/budget/dietary filters, restaurant detail menus, QR scanner and reviews, BQ4, BQ6) and Sprint 3 (SQLite local database, SharedPreferences, internal JSON backup, LRU memory cache, Suggest for a Group, BQ8, BQ10, offline banner and sync queues) are preserved and operational in Sprint 4.
+
+### Changes from Sprint 3 APK Feedback (Samuel Carrillo – PR #66)
+
+Based on the 5 bugs identified in the Sprint 3 APK review, we implemented and verified the following fixes:
+
+| Sprint 3 APK Bug | Root Cause | Sprint 4 Fix |
+|---|---|---|
+| Map shakes when clicking a pin or recenter button | Duplicate click handlers (`onclick` + Leaflet `marker.on('click')`), redundant `highlightRestaurant` call, popup `autoPan` fighting parabolic `map.flyTo` | Removed duplicate handlers, disabled popup `autoPan`, and replaced `map.flyTo` with smooth `map.stop(); map.setView(..., { animate: true, duration: 0.35 })` in `campus_map.html` and `MapScreen.kt`. |
+| Name input accepts emojis | `AuthViewModel.onDisplayNameChange` only truncated length without validating characters | Added character sanitization rejecting surrogates/emojis, digits and symbols while preserving accented letters, spaces, hyphens and apostrophes + unit test in `AuthViewModelTest`. |
+| Flashlight button sits under Android nav buttons | `ScanQrScreen` lacked edge-to-edge system bar insets | Added `.statusBarsPadding().navigationBarsPadding()` to `ScanQrScreen` and replaced emojis with Material `FlashOn`/`FlashOff` icons. |
+| "Scan In-Store QR & Review" button sits under Android nav buttons | `RestaurantDetailScreen` `bottomBar` lacked navigation bar padding under `enableEdgeToEdge()` | Added `.navigationBarsPadding()` to the bottom CTA button in `RestaurantDetailScreen.kt`. |
+| White box visible behind restaurant card in Map tab | Leaflet's default `bottomright` zoom control and attribution strip peeked behind the floating card | Removed `L.control.zoom` (pinch-to-zoom remains native) and disabled `attributionControl` in `campus_map.html`. |
+
 
 # 2. Value proposition
 
@@ -503,6 +517,7 @@ All tests passed after integrating the Sprint 4 implementations into main.
 | Checking the food before going | Menu with dishes and popular dishes |
 | Rating restaurants in person | QR code reviews |
 | Following my own reviews | My Reviews |
+| Finding the best time to eat | Best time to go (hourly wait-time profile & recommendation) |
 | Accessing information with limited connectivity | Local storage, caching and eventual connectivity |
 
 ### Revenue Model
@@ -512,7 +527,9 @@ All tests passed after integrating the Sprint 4 implementations into main.
 
 ### Collected Data
 
-- Sprint 4 
+- Sprint 2 BQ6 (Samuel): Average filter configuration time of 6.0 s across reference campus buildings (ML, RGD, Franco, SD, C, W).
+- Sprint 3 BQ10 (Samuel): 75.0% of recorded student searches filtered by proximity to a specific university building rather than generic search.
+- Sprint 4 BQ1 (Samuel): 20 screen-load measurements across 5 screens. `Map` had the highest average loading time (`12,684.5 ms` due to WebView map tiles), followed by `Restaurant Detail` (`2,698.6 ms`), `Best Time to Go` (`1,647.6 ms`), `Explore` (`1,642.5 ms`), and `Best Time to Go (UI)` (`607.5 ms`).
 
 ### Original Proposal vs. Final Implementation
 
@@ -529,6 +546,14 @@ Before this sprint, a student could send a review with the QR code, but after th
 ### Karin – BQ14
 
 BQ14 checks if "Suggest for a Group" really helps students decide, and which wait time and rating the chosen restaurants have. This supports the value proposition (faster decisions) and the revenue model, because it shows what students prefer when they go in groups, which is useful aggregated information for restaurant partners. 
+
+### Samuel – Best time to go
+
+Mirroring the Flutter view, **Best time to go** directly delivers on the core value proposition of helping students avoid long lines during short 15-minute breaks between lectures. By aggregating real student wait-time reports by hour of day and highlighting the quietest upcoming slot—even offline from cached JSON profiles—students can plan when to eat instead of walking to congested places.
+
+### Samuel – BQ1
+
+BQ1 measures real screen loading latency across every view in the app (`samuel_bq1_screen_load`). Identifying that `Map` (`12,684.5 ms`) and `Restaurant Detail` (`2,698.6 ms`) have the highest load times directly guides engineering effort toward caching and micro-optimizations where students experience the most friction, keeping the app fast enough to uphold the value proposition.
 
 # 3. Micro-optimization
 
@@ -572,7 +597,77 @@ init {
 
 **Testing:** Favorites were added and removed, the app was closed and opened again, and the favorites stayed the same. Unit tests passed.
 
+---
 
+### Samuel – Single-pass primitive array aggregation in `PeakHoursRepository` and memoized filtering in `RestaurantRepository`
+
+**Problem:**
+1. In `PeakHoursRepository.aggregateReports`, the initial implementation scanned the full list of wait-time reports **24 separate times** (`(0..23).mapNotNull { hour -> reports.filter { it.hour == hour } }`), allocating 24 temporary `ArrayList<WaitTimeReport>` objects, up to 24 boxed `ArrayList<Double>` lists (`java.lang.Double` autoboxing), and an additional `upcoming` filtered list + comparator object.
+2. In `RestaurantRepository.filterRestaurants`, every invocation re-filtered and re-sorted `_restaurantsFlow.value` even when the criteria and source list were unchanged, and performed repeated `HashMap` lookups on `walkDistancesFromBuilding[selectedBuilding]` inside the `O(N log N)` comparator.
+
+**Before (`PeakHoursRepository.aggregateReports`):**
+
+```kotlin
+val slots = (0..23).mapNotNull { hour ->
+    val hourReports = reports.filter { it.hour == hour }
+    if (hourReports.isEmpty()) null else {
+        val avgWait = hourReports.map { it.waitMinutes }.average()
+        val over15 = hourReports.count { it.waitMinutes > 15.0 }
+        HourlyWaitSlot(hour, avgWait, hourReports.size, over15)
+    }
+}
+val upcoming = slots.filter { it.hour >= currentHour }
+val candidates = if (upcoming.isNotEmpty()) upcoming else slots
+val best = candidates.minWithOrNull(compareBy<HourlyWaitSlot> { it.averageWaitMinutes }.thenBy { it.hour })
+```
+
+**After (`PeakHoursRepository.aggregateReports`):**
+
+```kotlin
+val sumByHour = DoubleArray(24)
+val countByHour = IntArray(24)
+val over15ByHour = IntArray(24)
+
+for (i in 0 until reports.size) {
+    val report = reports[i]
+    val hour = report.hour
+    if (hour in 0..23) {
+        val wait = report.waitMinutes
+        sumByHour[hour] += wait
+        countByHour[hour]++
+        if (wait > 15.0) over15ByHour[hour]++
+    }
+}
+// Single loop 0..23 builds slots and tracks bestUpcomingHour / bestAnyHour with zero intermediate lists
+```
+
+And in `RestaurantRepository.filterRestaurants`, we memoized `(lastFilterCriteria, lastFilterSource, lastFilteredResult)` for `O(1)` repeated lookups and cached each restaurant's walk distance once in a pre-sized `ArrayList<Pair<Restaurant, Int>>` before sorting.
+
+**Strategy:** Replace `O(24 * N)` multi-pass functional collection chains and boxed `Double` allocations with a single `O(N)` pass over three fixed-size primitive arrays (`DoubleArray(24)`, `IntArray(24)`, `IntArray(24)` — 384 bytes total, zero GC pressure), wrapped in `android.os.Trace.beginSection("PeakHours.aggregateOptimized")` for Android Studio Profiler visibility.
+
+**Profiling:**
+1. **3-run benchmark (`MicroOptimizationBenchmarkTest`, 5,000 wait-time reports, 100 iterations per run):**
+
+| Run | Before (24-pass collections) | After (single-pass primitive arrays) | Improvement |
+|---|---|---|---|
+| 1 | 1,927 µs | 424 µs | -78.0% |
+| 2 | 1,132 µs | 175 µs | -84.5% |
+| 3 | 492 µs | 37 µs | -92.5% |
+| **Average** | **1,183.7 µs** | **212.0 µs** | **-82.1% (5.6× faster)** |
+
+```text
+MICRO_OPT_BENCHMARK | Before (us): 1927, 1132, 492 (avg=1183.7 us)
+MICRO_OPT_BENCHMARK | After  (us): 424, 175, 37 (avg=212.0 us)
+```
+
+2. **Android Studio Profiler (`Capture System Activities – System Trace → Top Down`):**
+   * Confirms `PeakHours.aggregateOptimized` executes off the main thread on `DefaultDispatcher` (`Dispatchers.Default`) taking only **895 µs (0.02% CPU)** with zero main-thread jank after load.
+
+<!-- PEGAR FOTO 4 AQUI: 4_profiler_top_down.jpg -->
+
+**Justification:** Eliminating intermediate list allocations and `Double` autoboxing reduces both CPU time (-82.1%) and garbage-collection pauses on budget Android devices, while memoizing `filterRestaurants` prevents redundant work during Compose recompositions.
+
+**Evidence:** [PR #58 – Micro-optimization and Profiling](https://github.com/Moviles-GN44/Kotlin-app/pull/58) (`MicroOptimizationBenchmarkTest` passed and verified exact output equivalence).
 
 # 4. New views
 
@@ -604,6 +699,45 @@ init {
 | ReviewViewModel | Saves every new review and marks it as sent when the offline queue sends it |
 | ProfileScreen | Provides access to the view |
 
+---
+
+### Samuel – Best time to go (Mirror of Flutter view)
+
+- Opened from the **Best time to go** button inside `RestaurantDetailScreen`.
+- Recommends the quietest upcoming hour from the current time onward with a highlighted hero card (`Live` / `Cached` badge).
+- Displays a color-coded hourly wait-time breakdown (`< 5–7 min` green, `8–15 min` amber, `> 15 min` red) with report counts, `NOW` indicator, and `BEST` highlight.
+- Handles restaurants without wait-time reports cleanly with an informative empty state.
+- Parses real wait-time reviews from the shared Cloud Firestore `reviews` collection across both Flutter (`under5`, `fiveTo15`, `over15`, `createdAt`) and Kotlin (`timestamp`).
+
+<!-- PEGAR FOTO 1 AQUI: 1_best_time_online.png -->
+<!-- PEGAR FOTO 2 AQUI: 2_best_time_offline.png -->
+<!-- PEGAR FOTO 3 AQUI: 3_best_time_empty.png -->
+
+**Design justification:**
+
+- Mirror parity with the Flutter app (`Best time to go` accessible from restaurant detail).
+- High-contrast Uniandes Food Material 3 cards readable in both light and dark modes.
+- Stable `LazyColumn` item keys (`key = { it.hour }`) to prevent unnecessary recompositions.
+- Clear traffic-light bars and badges (`NOW`, `BEST`, `Live` / `Cached`) for rapid scanning between classes.
+
+**Architecture:**
+
+| Component | Responsibility |
+|---|---|
+| `HourlyWaitProfile` / `HourlyWaitSlot` | Models hourly wait statistics, color bands, and recommended hour |
+| `PeakHoursRepository` | Fetches Firestore `reviews` on `Dispatchers.IO`, aggregates on `Dispatchers.Default`, manages 10-min `LruCache` (L1) and `FileStore` JSON cache (L2) |
+| `PeakHoursViewModel` | Exposes `StateFlow<PeakHoursUiState>`, logs `best_time_viewed` & BQ1 load time, and auto-reloads when `ConnectivityHelper.isOnlineFlow` reconnects |
+| `BestTimeToGoScreen` | Renders offline notice, hero recommendation card, hourly bars, and empty state |
+| `RestaurantDetailScreen` | Provides the **Best time to go** navigation entry point |
+
+**Eventual Connectivity Scenario (Samuel – EC: Opening Best time to go offline):**
+- **Online:** Fetches live reports from Firestore, updates L1 `LruCache` (10-min TTL) and persists L2 JSON file (`best_time_profile_<id>.json`).
+- **Offline (previously loaded):** Serves saved profile from memory/disk with the notice `"Offline · the wait times may be outdated"` and `Cached` badge.
+- **Offline (never loaded):** Displays `"Offline · connect once to load the wait time reports"` instead of crashing or hanging.
+- **Back online:** `PeakHoursViewModel` observes `ConnectivityHelper.isOnlineFlow` and automatically reloads live data, removing the offline notice.
+
+**Evidence & Testing:** [PR #56 – Best time to go](https://github.com/Moviles-GN44/Kotlin-app/pull/56). 5 unit tests in `PeakHoursRepositoryTest` passed (hourly grouping, quietest upcoming hour, offline JSON fallback, offline never-loaded state, and 10-minute `LruCache` TTL expiration).
+
 
 # 5. Sprint 4 Deliverable
 
@@ -614,12 +748,18 @@ init {
 | QR review flow: QR scanner with real camera and runtime permission, review saved to Cloud Firestore, dish-photo and QR telemetry (BQ4), and "Popular with students" label | Karin Guerrero | Sprint 2 | Asynchronous processing, Caching |
 | Suggest for a Group: recommends the top 3 restaurants for a group based on size, budget, dietary restrictions and wait time (BQ8 | Karin Guerrero | Sprint 3 | Multi-threading (Dispatchers.Default), Main + I/O Dispatchers |
 | My Reviews: history of the reviews written by the student, with offline status | Karin Guerrero | Sprint 4 | Multi-threading, Local Storage, Caching, Eventual connectivity |
+| Interactive Campus Map, proximity/budget/dietary filters, and filter-duration telemetry (BQ6) | Samuel Carrillo | Sprint 2 | MVVM, Reactive StateFlow, Firestore telemetry |
+| Offline-resilient catalog, SQLite DB (`uniandes_food.db`), `LruCache(20)`, `ConnectivityObserver`, and building-vs-generic telemetry (BQ10) | Samuel Carrillo | Sprint 3 | Local Storage (SQLite, SharedPreferences, JSON backup), Caching (L1/L2), Multi-threading (`Dispatchers.IO`), Eventual Connectivity |
+| **Best time to go**: hourly wait profile & quietest-hour recommendation (mirror of Flutter) | Samuel Carrillo | Sprint 4 | Multi-threading (`Dispatchers.IO` + `Dispatchers.Default`), Local Storage (JSON file), Caching (`LruCache` 10-min TTL), Eventual Connectivity (auto-reload) |
+| **Screen loading time telemetry (BQ1)** & unified dashboard chart | Samuel Carrillo | Sprint 4 | Asynchronous Firestore telemetry (`samuel_bq1_screen_load`) + unified dashboard integration |
+| **Micro-optimizations** (`PeakHoursRepository` primitive arrays + `RestaurantRepository` memoization) & 5 Sprint 3 APK bug fixes | Samuel Carrillo | Sprint 4 | CPU & memory micro-optimization (`-82.1%` aggregation time), profiling traces, edge-to-edge UI fixes |
 
 ### 5b. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ14** – After using "Suggest for a Group", what percentage of students open one of the suggested restaurants, and which wait time and rating do the chosen restaurants have? | Type 5 (2 + 3) | Karin Guerrero | Kotlin | Shows if the group suggestions are really used and what students prefer when they choose, so we can improve the order of the suggestions. |
+| **BQ1** – Which screens or features of Uniandes Food have the highest average loading time during use? | Type 1 | Samuel Carrillo | Kotlin | Identifies performance bottlenecks across views (such as WebView map loading vs. cached screens) to prioritize caching and micro-optimizations for students with limited time. |
 
 #### Why we changed BQ14
 
@@ -639,18 +779,42 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 | karin_bq_group_suggestion (Sprint 3) | A student asks for group suggestions | group_size, results_count, building, session_id |
 | karin_bq14_group_suggestion_chosen | A student opens one of the suggested restaurants | restaurant_id, position, wait_time, rating, group_size, session_id |
 
+#### Samuel – BQ1: Highest Average Screen Loading Time (Type 1)
+
+| Event / Source | When | Params |
+|---|---|---|
+| `samuel_bq1_screen_load` | Every time a student navigates to a screen (measured until first rendered frame via `withFrameNanos`) or when `Best time to go` finishes loading data | `bq_author`, `screen_name`, `load_time_ms`, `from_cache`, `session_id` |
+
+**Collection flow:**
+
+`MainActivity / PeakHoursViewModel -> RestaurantViewModel -> AnalyticsRepository -> Cloud Firestore (telemetry_events) -> Unified Analytics Dashboard`
+
+**Processing:** The unified analytics dashboard (`analytics/dashboard.py` & `analytics_pipeline/app.py`) reads `samuel_bq1_screen_load` events from Firestore, groups `load_time_ms` by `screen_name`, computes the average per screen sorted slowest-first, and compares cached vs. live load averages.
+
+**Results:** From **20 live measurements**, `Map` had the highest average loading time (**12,684.5 ms**) due to WebView tile rendering, followed by `Restaurant Detail` (**2,698.6 ms**), `Best Time to Go` (**1,647.6 ms**), `Explore` (**1,642.5 ms**), and `Best Time to Go (UI)` (**607.5 ms**). This validates prioritizing caching and lightweight rendering on map and detail views.
+
+**Dashboard evidence:**
+
+<!-- PEGAR FOTO 5 AQUI: 5_dashboard_bq1.png -->
+
+**Evidence:** [PR #57 – BQ1 Telemetry & Dashboard](https://github.com/Moviles-GN44/Kotlin-app/pull/57) and unified dashboard branch `feature/bq1-dashboard` in `Flutter-app`.
+
 ### 5c. Eventual Connectivity Strategies
 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Saved review + status label + automatic update | My Reviews | Karin Guerrero | Internet on campus is not always stable. Every review is saved on the phone; without internet it shows "Waiting for internet" and changes to "Sent" by itself when the connection comes back, so the student never loses a review and knows what happened with it |
 | Offline analytics queue (Sprint 3 – retained) | BQ14 events | Karin Guerrero | Events created without internet are saved and sent later, so the BQ data is not lost |
+| Saved hourly JSON profile + offline notice + automatic reload on reconnect | Best time to go (`PeakHoursRepository` & `PeakHoursViewModel`) | Samuel Carrillo | Students can check wait-time charts in campus basements with clear freshness notices, and live data refreshes automatically when connectivity returns |
+| Offline analytics queue (Sprint 3 – retained) | BQ1 events (`samuel_bq1_screen_load`) | Samuel Carrillo | Screen-load metrics recorded offline are queued locally and flushed to Firestore on reconnect |
 
 ### 5d. Local Storage Strategies
 
 | Strategy | What is stored | Where | Owner | Why |
 |---|---|---|---|---|
 | SQLite database (my_reviews.db) | Reviews written by the student: restaurant, rating, comment, date and status | My Reviews | Karin Guerrero | The history works offline and stays after closing the app. SQLite fits because the data is a list of records that we sort by date and update by id |
+| Atomic internal JSON file (`best_time_profile_<id>.json` via `FileStore`) | Aggregated hourly wait-time slots and recommended hour per restaurant | Best time to go (`PeakHoursRepository`) | Samuel Carrillo | Keeps wait-time charts available offline even after process restarts, using atomic temp-file rename to prevent corruption |
+| SQLite (`uniandes_food.db`) + SharedPreferences (Sprint 3 – retained) | Restaurant catalog, offline sync queue, and last selected building | `LocalDatabaseManager` | Samuel Carrillo | Relational persistence for campus dining catalog and user preferences |
 
 ### 5e. Multi-threading Strategies
 
@@ -658,12 +822,17 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 |---|---|---|---|
 | Coroutines with Dispatchers.IO | MyReviewsViewModel.load and ReviewViewModel.saveInMyReviews | Karin Guerrero | Reading and writing SQLite does not block the UI thread |
 | Coroutines with Dispatchers.IO (micro-optimization) | RestaurantViewModel favorites | Karin Guerrero | Reading SharedPreferences at app start does not block the first screen |
+| Coroutines with `Dispatchers.IO` | `PeakHoursRepository` (Firestore queries & `FileStore` JSON read/write) | Samuel Carrillo | Keeps network and disk I/O strictly off the main thread (zero StrictMode violations) |
+| Coroutines with `Dispatchers.Default` | `PeakHoursRepository.aggregateReports` | Samuel Carrillo | Runs CPU-bound hourly aggregation and quietest-hour selection on worker threads (`DefaultDispatcher`, verified in Profiler) |
+| `viewModelScope.launch` (Main) | `PeakHoursViewModel` | Samuel Carrillo | Collects `ConnectivityHelper.isOnlineFlow` and updates Compose `StateFlow` safely within lifecycle bounds |
 
 ### 5f. Caching Strategies
 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | In-memory cache of the review list | MyReviewsStore | Karin Guerrero | Opening My Reviews again does not read SQLite again. The cache is cleared when a review is saved or sent, so the list is never old |
+| `androidx.collection.LruCache<String, CachedPeakProfile>(16)` with 10-minute TTL | `PeakHoursRepository` (Best time to go) | Samuel Carrillo | Reopening Best time to go within 10 minutes skips both Firestore network calls and hourly aggregation (`O(1)` RAM hit) |
+| Memoized filter cache + `LruCache(20)` (Sprint 3/4) | `RestaurantRepository` | Samuel Carrillo | Avoids redundant filtering/sorting during Compose recompositions and serves recent restaurant lookups in `O(1)` |
 
 
 # Ethics Video
