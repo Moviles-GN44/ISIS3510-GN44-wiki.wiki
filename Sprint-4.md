@@ -529,19 +529,19 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 
 <table>
 <tr>
-<th align="center">Profile</th>
-<th align="center">My Reviews</th>
 <th align="center">Offline</th>
+<th align="center">Pending</th>
+<th align="center">Back online</th>
 </tr>
 <tr>
-<td align="center"><img width="230" alt="Profile" src="https://github.com/user-attachments/assets/90f9ff37-e5d4-4d36-9a42-0f690abb357f" /></td>
-<td align="center"><img width="230" alt="My Reviews" src="https://github.com/user-attachments/assets/3c7e2d42-4f1b-4ef9-82c8-2fe10d71c446" /></td>
-<td align="center"><img width="230" alt="Offline" src="https://github.com/user-attachments/assets/2898da55-a460-4e08-a9e9-49e853bbaf78" /></td>
+<td align="center"><img width="230" alt="Writing a review offline" src="https://github.com/user-attachments/assets/258be34a-4dea-4078-b03a-7afeb9c577c6" /></td>
+<td align="center"><img width="230" alt="Pending review" src="https://github.com/user-attachments/assets/3c7e2d42-4f1b-4ef9-82c8-2fe10d71c446" /></td>
+<td align="center"><img width="230" alt="Review synced" src="https://github.com/user-attachments/assets/2898da55-a460-4e08-a9e9-49e853bbaf78" /></td>
 </tr>
 <tr>
-<td align="center">My reviews entry in the profile</td>
-<td align="center">List with Sent tags and stats</td>
-<td align="center">Offline · reviews saved on the phone</td>
+<td align="center">The student writes a review without a connection</td>
+<td align="center">My Reviews shows it as Pending</td>
+<td align="center">Back online, it changes to Sent automatically</td>
 </tr>
 </table>
 
@@ -721,7 +721,7 @@ Explore → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | In-memory cache with a 10-minute TTL | Hourly wait profile | Felipe Boada | Opening the view again skips the Firestore request and the isolate |
-
+| In-memory cache with a 30-minute TTL + SQLite fallback | Restaurant names in My Reviews (`MyReviewsRepository.restaurantNames`) | Juan José Ortiz | Reopening My Reviews skips the Firestore requests for names already resolved |
 | Firestore cache reuse (Sprint 4) | Compare Restaurants | Catalina Álvarez | Reuses available restaurant information without issuing independent Firestore requests |
 | In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
 
