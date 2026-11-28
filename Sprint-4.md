@@ -486,7 +486,7 @@ All tests passed after integrating the Sprint 4 implementations into main.
 
 ### Collected Data
 
-- Sprint 4 BQ14: ⚠️ sessions with group suggestions, ⚠️% opened a suggested restaurant.
+- Sprint 4 
 
 ### Original Proposal vs. Final Implementation
 
@@ -502,7 +502,7 @@ Before this sprint, a student could send a review with the QR code, but after th
 
 ### Karin – BQ14
 
-BQ14 checks if "Suggest for a Group" really helps students decide, and which wait time and rating the chosen restaurants have. This supports the value proposition (faster decisions) and the revenue model, because it shows what students prefer when they go in groups, which is useful aggregated information for restaurant partners. From ⚠️ sessions, ⚠️% opened a suggested restaurant. More data is needed before making business decisions.
+BQ14 checks if "Suggest for a Group" really helps students decide, and which wait time and rating the chosen restaurants have. This supports the value proposition (faster decisions) and the revenue model, because it shows what students prefer when they go in groups, which is useful aggregated information for restaurant partners. 
 
 # 3. Micro-optimization
 
@@ -537,38 +537,16 @@ init {
 
 **Profiling:** Android Studio Profiler → Find CPU Hotspots (Java/Kotlin Method Recording), started from process start, method `LocalStore.getFavorites`. StrictMode logs in Logcat.
 
-| Run | Before (main thread) | After (main thread) |
-|---|---|---|
-| 1 | ⚠️ ms | ⚠️ ms |
-| 2 | ⚠️ ms | ⚠️ ms |
-| 3 | ⚠️ ms | ⚠️ ms |
-| **Average** | **⚠️ ms** | **⚠️ ms** |
-
 | Metric | Before | After |
 |---|---|---|
 | Thread where `getFavorites` runs | main | DefaultDispatcher-worker |
 | StrictMode `DiskReadViolation` from `getFavorites` | Yes | No |
 
-**Before**
-
-⚠️ Logcat StrictMode before
-
-⚠️ Profiler before
-
-**After**
-
-⚠️ Logcat StrictMode after
-
-⚠️ Profiler after
-
 **Justification:** Reading the disk on the main thread is a common cause of a slow app start. Now the first screen is drawn without waiting for SharedPreferences. The read still takes time, but it happens on a background thread, so the main thread is free.
 
 **Testing:** Favorites were added and removed, the app was closed and opened again, and the favorites stayed the same. Unit tests passed.
 
-**Evidence:**
 
-- [Issue #⚠️](⚠️)
-- [PR #⚠️](⚠️)
 
 # 4. New views
 
@@ -600,7 +578,6 @@ init {
 | ReviewViewModel | Saves every new review and marks it as sent when the offline queue sends it |
 | ProfileScreen | Provides access to the view |
 
-**Evidence:** [PR #⚠️](⚠️)
 
 # 5. Sprint 4 Deliverable
 
@@ -649,11 +626,8 @@ GroupSuggestScreen → RestaurantViewModel → AnalyticsRepository → PendingQu
 | Wait time | Number of chosen restaurants with FAST, MODERATE and LONG wait |
 | Rating | Average rating of the chosen restaurants |
 
-**Results:** From ⚠️ sessions, ⚠️% opened a suggested restaurant. Position 1: ⚠️, position 2: ⚠️, position 3: ⚠️. FAST: ⚠️, MODERATE: ⚠️, LONG: ⚠️. Average rating: ⚠️. More data is needed before making business decisions.
 
 **Dashboard evidence:** ⚠️
-
-**Evidence:** [Issue #⚠️](⚠️)
 
 ### 5c. Eventual Connectivity Strategies
 
