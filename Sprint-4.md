@@ -423,7 +423,7 @@ A positive gap indicates that the option represents a greater share of recorded 
 
 | Before closing the app | After reopening the app offline |
 |---|---|
-| ⚠️ Screenshot | ⚠️ Screenshot |
+| <img width="219" height="253" alt="image" src="https://github.com/user-attachments/assets/ae4fb65b-8149-4ac8-a4ee-155d5d1d09cc" /> | <img width="219" height="253" alt="image" src="https://github.com/user-attachments/assets/e7669009-33de-4aa9-9e96-077999f7b305" /> |
 | Waiting time information retrieved and saved locally. | Previously saved information retrieved from the local JSON file. |
 
 | Strategy | Where | Owner | Why |
@@ -465,12 +465,6 @@ A positive gap indicates that the option represents a greater share of recorded 
 | Firestore cache reuse (Sprint 4) | Compare Restaurants | Catalina Álvarez | Reuses available restaurant information without issuing independent Firestore requests |
 | In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
 
-#### Felipe – Best Time to Go caching
-
-| Initial request | Repeated request within TTL |
-|---|---|
-| ⚠️ Evidence | ⚠️ Evidence |
-| Waiting time information retrieved from the data source. | Previously retrieved information reused within the 10-minute cache TTL. |
 
 
 
