@@ -207,7 +207,7 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 | Explore | Restaurant selection | Comparison |
 |---|---|---|
-| ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ Compare Restaurants button | ⚠️ Restaurant selectors | ⚠️ Completed comparison |
 
 **Evidence:** [PR #66 – Compare Restaurants](https://github.com/Moviles-GN44/Flutter-app/pull/66)
 **Design justification:**
@@ -227,7 +227,9 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | CompareRestaurantsScreen | Displays the comparison and handles user interactions |
 | ExploreScreen | Provides access to the comparison view |
 
-**Testing:** Static analysis passed.
+**Testing:** All 10 ComparisonViewModel tests passed, including restaurant selection, duplicate prevention, comparison of attributes and data updates. Flutter static analysis reported no issues.
+
+**Additional evidence:** [Issue #73 – Comparison tests](https://github.com/Moviles-GN44/Flutter-app/issues/73)
 
 ⚠️ Physical device validation.
 
@@ -295,13 +297,15 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 - A selection may be cleared if the corresponding restaurant is no longer available in the results.
 **Evidence:** [PR #68 – Eventual Connectivity](https://github.com/Moviles-GN44/Flutter-app/pull/68)
 
-**Testing:** Static analysis passed for the three modified Dart files.
+**Testing:** All 10 ComparisonViewModel tests passed, including cached restaurant availability, selection preservation, updated prices and walking times, and removal of unavailable restaurants.
+
+**Additional evidence:** [Issue #73 – Automated tests](https://github.com/Moviles-GN44/Flutter-app/issues/73)
 
 ⚠️ Physical device testing.
 
 | Online | Offline | Back online |
 |---|---|---|
-| ⚠️ | ⚠️ | ⚠️ |
+| ⚠️ Normal comparison | ⚠️ Comparison with cached data warning | ⚠️ Updated comparison after reconnection |
 ### ⚠️ Juan José – EC
 
 # 5. Sprint 4 Deliverable
