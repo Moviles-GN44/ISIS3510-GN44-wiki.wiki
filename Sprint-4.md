@@ -557,9 +557,9 @@ init {
 - Shows each review with restaurant, rating, comment, date and status.
 - If the student has no reviews, it explains how to write one with the QR code.
 
-| Profile | No reviews | Reviews | Offline |
-|---|---|---|---|
-| ⚠️ My Reviews button | ⚠️ Empty message | ⚠️ Sent reviews | ⚠️ Pending review |
+| Profile | Reviews | Offline |
+|---|---|---|
+| <img width="287" height="595" alt="image" src="https://github.com/user-attachments/assets/1f689d3e-44c0-4bbe-be84-4dd9a810367d" /> | <img width="265" height="553" alt="image" src="https://github.com/user-attachments/assets/a5a7f73d-8785-4624-98bf-12c378ce0932" /> | <img width="268" height="572" alt="image" src="https://github.com/user-attachments/assets/831b9ed7-ed27-4a1c-bbbc-8213422bc97f" /> |
 
 **Design justification:**
 
