@@ -597,7 +597,7 @@ init {
 
 #### Why we changed BQ14
 
-The original BQ14 from Sprint 1 was: *"How does dish photo loading latency (Type 1) affect the percentage of students who inspect photo menus before deciding (Type 2), and how does this correlate with overall profile view engagement across different food categories (Type 3)?"*
+The original BQ14 from Sprint 1 was: *How does dish photo loading latency (Type 1) affect the percentage of students who inspect photo menus before deciding (Type 2), and how does this correlate with overall profile view engagement across different food categories (Type 3)?*
 
 It was not a good idea to do it in Kotlin. The Kotlin app does not load real dish photos from the internet (it shows a placeholder icon and there is no image loading library), so there is no photo loading time to measure. Any number would be fake.
 
@@ -613,10 +613,6 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 | karin_bq_group_suggestion (Sprint 3) | A student asks for group suggestions | group_size, results_count, building, session_id |
 | karin_bq14_group_suggestion_chosen | A student opens one of the suggested restaurants | restaurant_id, position, wait_time, rating, group_size, session_id |
 
-**Collection flow:**
-
-GroupSuggestScreen → RestaurantViewModel → AnalyticsRepository → PendingQueue (if offline) → Cloud Firestore (telemetry_events) → Analytics dashboard
-
 **Metrics:**
 
 | Metric | Calculation |
@@ -626,8 +622,6 @@ GroupSuggestScreen → RestaurantViewModel → AnalyticsRepository → PendingQu
 | Wait time | Number of chosen restaurants with FAST, MODERATE and LONG wait |
 | Rating | Average rating of the chosen restaurants |
 
-
-**Dashboard evidence:** ⚠️
 
 ### 5c. Eventual Connectivity Strategies
 
