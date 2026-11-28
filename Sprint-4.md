@@ -613,16 +613,6 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 | karin_bq_group_suggestion (Sprint 3) | A student asks for group suggestions | group_size, results_count, building, session_id |
 | karin_bq14_group_suggestion_chosen | A student opens one of the suggested restaurants | restaurant_id, position, wait_time, rating, group_size, session_id |
 
-**Metrics:**
-
-| Metric | Calculation |
-|---|---|
-| Follow-up | Sessions that opened a suggested restaurant / Sessions that asked for suggestions × 100 |
-| Position | Number of chosen restaurants in position 1, 2 and 3 |
-| Wait time | Number of chosen restaurants with FAST, MODERATE and LONG wait |
-| Rating | Average rating of the chosen restaurants |
-
-
 ### 5c. Eventual Connectivity Strategies
 
 | Strategy | Where | Owner | Why |
