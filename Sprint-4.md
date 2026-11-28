@@ -437,8 +437,6 @@ A positive gap indicates that the option represents a greater share of recorded 
 | In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
 
 
-
-# Kotlin app
 ### Final implementation validation – Catalina
 
 All tests passed after integrating the Sprint 4 implementations into main.
@@ -454,8 +452,236 @@ All tests passed after integrating the Sprint 4 implementations into main.
 **Testing evidence:**
 <img width="1355" height="612" alt="image" src="https://github.com/user-attachments/assets/51daf1e8-14d8-4201-a3cb-869063047405" />
 
+# Kotlin app
 
-⚠️
+# 1. Sprint 2 and Sprint 3 features
+
+All the features from Sprint 2 and Sprint 3 are implemented. We did not receive feedback with changes in the Sprint 3 oral exam, so no feature had to be changed.
+
+# 2. Value proposition
+
+### Original Value Proposition
+
+- Help university students make faster and better-informed dining decisions.
+- Centralize restaurant information that was previously fragmented.
+- Consider students' available time, budget, location and dietary preferences.
+
+### Final Implementation
+
+| User need | Implemented functionality |
+|---|---|
+| Finding nearby restaurants | Campus map and walking distances from each building |
+| Finding affordable options | Price and budget filters |
+| Avoiding long lines | Waiting time labels |
+| Finding suitable food | Category and dietary filters |
+| Deciding with friends | Suggest for a Group |
+| Checking the food before going | Menu with dishes and popular dishes |
+| Rating restaurants in person | QR code reviews |
+| Following my own reviews | My Reviews |
+| Accessing information with limited connectivity | Local storage, caching and eventual connectivity |
+
+### Revenue Model
+
+- Aggregated analytics for restaurant partners.
+- Identification of what students choose when they eat in groups (BQ14).
+
+### Collected Data
+
+- Sprint 4 BQ14: ⚠️ sessions with group suggestions, ⚠️% opened a suggested restaurant.
+
+### Original Proposal vs. Final Implementation
+
+- Help students decide faster: implemented with filters, group suggestions and wait time labels.
+- Centralized restaurant information: implemented.
+- Offline access to saved information: implemented.
+- Business analytics: partially implemented. We have the data, but we need more users.
+- Commercial validation of the revenue model: not established.
+
+### Karin – My Reviews
+
+Before this sprint, a student could send a review with the QR code, but after that the review was gone. There was no place to see it again, and without internet the student did not know if it was really sent. My Reviews shows all the reviews of the student with their status ("Sent" or "Waiting for internet"). This supports the value proposition because the reviews are the base of the ratings that other students use to decide where to eat. If students trust that their reviews arrive, even with bad internet on campus, they keep writing them.
+
+### Karin – BQ14
+
+BQ14 checks if "Suggest for a Group" really helps students decide, and which wait time and rating the chosen restaurants have. This supports the value proposition (faster decisions) and the revenue model, because it shows what students prefer when they go in groups, which is useful aggregated information for restaurant partners. From ⚠️ sessions, ⚠️% opened a suggested restaurant. More data is needed before making business decisions.
+
+# 3. Micro-optimization
+
+### Karin – Reading favorites outside the main thread in RestaurantViewModel
+
+**Problem:** When the app starts, `RestaurantViewModel` reads the favorites from SharedPreferences in its constructor, on the main thread. The app reads the disk while it draws the first screen, and on slow phones this can freeze the app for a moment. StrictMode (enabled in debug in `UniandesFoodApp`) showed it as a `DiskReadViolation`.
+
+**Before:**
+
+```kotlin
+private val _favorites = MutableStateFlow<Set<String>>(
+    LocalStore.getFavorites() ?: setOf("el_toro_rgd", "one_burrito_ml")
+)
+```
+
+**After:**
+
+```kotlin
+private val _favorites = MutableStateFlow<Set<String>>(emptySet())
+
+init {
+    viewModelScope.launch {
+        val saved = withContext(Dispatchers.IO) {
+            LocalStore.getFavorites()
+        }
+        _favorites.value = saved ?: setOf("el_toro_rgd", "one_burrito_ml")
+    }
+}
+```
+
+**Strategy:** The favorites start empty and are read in a coroutine with `Dispatchers.IO`. When the read finishes, the screen shows them. The main thread does not touch the disk anymore.
+
+**Profiling:** Android Studio Profiler → Find CPU Hotspots (Java/Kotlin Method Recording), started from process start, method `LocalStore.getFavorites`. StrictMode logs in Logcat.
+
+| Run | Before (main thread) | After (main thread) |
+|---|---|---|
+| 1 | ⚠️ ms | ⚠️ ms |
+| 2 | ⚠️ ms | ⚠️ ms |
+| 3 | ⚠️ ms | ⚠️ ms |
+| **Average** | **⚠️ ms** | **⚠️ ms** |
+
+| Metric | Before | After |
+|---|---|---|
+| Thread where `getFavorites` runs | main | DefaultDispatcher-worker |
+| StrictMode `DiskReadViolation` from `getFavorites` | Yes | No |
+
+**Before**
+
+⚠️ Logcat StrictMode before
+
+⚠️ Profiler before
+
+**After**
+
+⚠️ Logcat StrictMode after
+
+⚠️ Profiler after
+
+**Justification:** Reading the disk on the main thread is a common cause of a slow app start. Now the first screen is drawn without waiting for SharedPreferences. The read still takes time, but it happens on a background thread, so the main thread is free.
+
+**Testing:** Favorites were added and removed, the app was closed and opened again, and the favorites stayed the same. Unit tests passed.
+
+**Evidence:**
+
+- [Issue #⚠️](⚠️)
+- [PR #⚠️](⚠️)
+
+# 4. New views
+
+### Karin – My Reviews
+
+- Opened from the My Reviews button in Profile.
+- Shows the total of reviews, the average rating and the pending reviews.
+- Shows each review with restaurant, rating, comment, date and status.
+- If the student has no reviews, it explains how to write one with the QR code.
+
+| Profile | No reviews | Reviews | Offline |
+|---|---|---|---|
+| ⚠️ My Reviews button | ⚠️ Empty message | ⚠️ Sent reviews | ⚠️ Pending review |
+
+**Design justification:**
+
+- Summary cards at the top, so the student sees the important numbers first.
+- Colored status label, so pending reviews are easy to see.
+- Same colors, cards and typography as the rest of the app.
+- Empty state with a clear message, so the screen is never blank.
+
+**Architecture:**
+
+| Component | Responsibility |
+|---|---|
+| MyReviewsStore | Saves and reads the reviews in SQLite and keeps the memory cache |
+| MyReviewsViewModel | Loads the reviews in the background and reloads them when the internet comes back |
+| MyReviewsScreen | Shows the summary and the list of reviews |
+| ReviewViewModel | Saves every new review and marks it as sent when the offline queue sends it |
+| ProfileScreen | Provides access to the view |
+
+**Evidence:** [PR #⚠️](⚠️)
+
+# 5. Sprint 4 Deliverable
+
+### 5a. Features
+
+| Feature | Owner | Sprint | Strategies |
+|---|---|---|---|
+| ⚠️ | Karin Guerrero | Sprint 2 | ⚠️ |
+| ⚠️ | Karin Guerrero | Sprint 3 | ⚠️ |
+| My Reviews: history of the reviews written by the student, with offline status | Karin Guerrero | Sprint 4 | Multi-threading, Local Storage, Caching, Eventual connectivity |
+
+### 5b. Business Questions
+
+| BQ | Type | Implemented by | Platform | Rationale |
+|---|---|---|---|---|
+| **BQ14** – After using "Suggest for a Group", what percentage of students open one of the suggested restaurants, and which wait time and rating do the chosen restaurants have? | Type 5 (2 + 3) | Karin Guerrero | Kotlin | Shows if the group suggestions are really used and what students prefer when they choose, so we can improve the order of the suggestions. |
+
+#### Why we changed BQ14
+
+The original BQ14 from Sprint 1 was: *"How does dish photo loading latency (Type 1) affect the percentage of students who inspect photo menus before deciding (Type 2), and how does this correlate with overall profile view engagement across different food categories (Type 3)?"*
+
+It was not a good idea to do it in Kotlin. The Kotlin app does not load real dish photos from the internet (it shows a placeholder icon and there is no image loading library), so there is no photo loading time to measure. Any number would be fake.
+
+We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 questions, like the Sprint 1 rules ask. Type 5 means a combination of two or more types:
+
+- **Type 3:** checks if a feature ("Suggest for a Group") is really used.
+- **Type 2:** shows which wait time and rating students prefer, to improve their experience.
+
+#### Karin – BQ14
+
+| Event / Source | When | Params |
+|---|---|---|
+| karin_bq_group_suggestion (Sprint 3) | A student asks for group suggestions | group_size, results_count, building, session_id |
+| karin_bq14_group_suggestion_chosen | A student opens one of the suggested restaurants | restaurant_id, position, wait_time, rating, group_size, session_id |
+
+**Collection flow:**
+
+GroupSuggestScreen → RestaurantViewModel → AnalyticsRepository → PendingQueue (if offline) → Cloud Firestore (telemetry_events) → Analytics dashboard
+
+**Metrics:**
+
+| Metric | Calculation |
+|---|---|
+| Follow-up | Sessions that opened a suggested restaurant / Sessions that asked for suggestions × 100 |
+| Position | Number of chosen restaurants in position 1, 2 and 3 |
+| Wait time | Number of chosen restaurants with FAST, MODERATE and LONG wait |
+| Rating | Average rating of the chosen restaurants |
+
+**Results:** From ⚠️ sessions, ⚠️% opened a suggested restaurant. Position 1: ⚠️, position 2: ⚠️, position 3: ⚠️. FAST: ⚠️, MODERATE: ⚠️, LONG: ⚠️. Average rating: ⚠️. More data is needed before making business decisions.
+
+**Dashboard evidence:** ⚠️
+
+**Evidence:** [Issue #⚠️](⚠️)
+
+### 5c. Eventual Connectivity Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Saved review + status label + automatic update | My Reviews | Karin Guerrero | Internet on campus is not always stable. Every review is saved on the phone; without internet it shows "Waiting for internet" and changes to "Sent" by itself when the connection comes back, so the student never loses a review and knows what happened with it |
+| Offline analytics queue (Sprint 3 – retained) | BQ14 events | Karin Guerrero | Events created without internet are saved and sent later, so the BQ data is not lost |
+
+### 5d. Local Storage Strategies
+
+| Strategy | What is stored | Where | Owner | Why |
+|---|---|---|---|---|
+| SQLite database (my_reviews.db) | Reviews written by the student: restaurant, rating, comment, date and status | My Reviews | Karin Guerrero | The history works offline and stays after closing the app. SQLite fits because the data is a list of records that we sort by date and update by id |
+
+### 5e. Multi-threading Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| Coroutines with Dispatchers.IO | MyReviewsViewModel.load and ReviewViewModel.saveInMyReviews | Karin Guerrero | Reading and writing SQLite does not block the UI thread |
+| Coroutines with Dispatchers.IO (micro-optimization) | RestaurantViewModel favorites | Karin Guerrero | Reading SharedPreferences at app start does not block the first screen |
+
+### 5f. Caching Strategies
+
+| Strategy | Where | Owner | Why |
+|---|---|---|---|
+| In-memory cache of the review list | MyReviewsStore | Karin Guerrero | Opening My Reviews again does not read SQLite again. The cache is cleared when a review is saved or sent, so the list is never old |
+
 
 # Ethics Video
 
