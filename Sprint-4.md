@@ -1,5 +1,17 @@
 # Flutter app
 
+# Sprint 2 and Sprint 3 features
+
+All core features from Sprint 2 (authentication, campus map with GPS and walking distances, Explore filters, restaurant detail, QR scanner and reviews, profile) and Sprint 3 (local storage of Explore filters, restaurant caching, offline map tiles, filter suggestions, preferred building with offline sync, eventual connectivity for the map, profile, QR scan and reviews) are preserved and operational in Sprint 4.
+
+### Changes from Sprint 3 APK Feedback
+
+| Sprint 3 bug | Root cause | Sprint 4 fix | Owner |
+|---|---|---|---|
+| A new review did not appear in the restaurant detail | The detail showed the copy of the restaurant it was opened with | The detail listens to the restaurant's reviews and its rating/count in Firestore, and marks reviews written offline as Pending ([#86](https://github.com/Moviles-GN44/Flutter-app/issues/86)) | Juan José Ortiz |
+| The offline message was not shown in every view | Only some screens listened to the connection state | One shared connectivity listener and an offline banner in Favorites, Profile, restaurant detail, QR scan, write review, login and register | Juan José Ortiz |
+| The filter button on the map did nothing | Its `onPressed` was empty | It opens Explore on the filter menu | Juan José Ortiz |
+
 # 1. Value proposition
 
 ### Original Value Proposition
@@ -296,8 +308,7 @@ void _updateDerived() {
 **Justification:**
 
 - Rebuilds without new data are about 5× faster (277 µs → 52 µs), and they are the most frequent case.
-- Location changes cost about the same (186 µs → 172 µs), so nothing gets slower.
-- A first version copied the list with `List.unmodifiable`, which made the recalculation slower (218–1752 µs). Removing the copy brought it down to 136 µs.
+- Location changes cost about the same (186 µs → 172 µs), so nothing gets slower.## 
 - These are microseconds inside a 16 ms frame: the optimization removes repeated work, it does not fix a visible lag.
 
 # 3. New views
