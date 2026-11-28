@@ -19,18 +19,21 @@
 | Comparing dining options | Compare Restaurants |
 | Finding the best time to eat | Best time to go |
 | Accessing information with limited connectivity | Local storage, caching and eventual connectivity |
+| Keeping track of my own reviews and whether they were sent | My Reviews |
 
 ### Revenue Model
 
 - Aggregated analytics for restaurant partners.
 - Identification of student preferences and dining patterns.
 - Identification of gaps between demand and restaurant coverage through BQ12.
+- Payment method preferences of students compared with what restaurants accept, through BQ13.
 
 ### Collected Data
 
 - Sprint 3 BQ7: 75 feature interactions from 2 users. The QR scanner was the least-used functionality (5.3%).
 - Sprint 4 BQ11: 19 waiting-time reports, identifying 13:00 and 19:00 as potential hours for suggesting alternatives.
 - Sprint 4 BQ12: 21 recorded searches and 7 registered restaurants. Vegan options showed the largest positive demand gap (+4.8 percentage points).
+- Sprint 4 BQ13: 7 searches with a payment filter and 7 registered restaurants. Cards was the most requested method (5 of 7 searches), and all 7 restaurants accept Cash, Cards and Nequi, so 100% of the searches could be served.
 
 ### Original Proposal vs. Final Implementation
 
@@ -40,6 +43,7 @@
 - Offline access to previously loaded information: implemented.
 - Business analytics: partially implemented.
 - Commercial validation of the revenue model: not established.
+
 ### Catalina – Compare Restaurants
 
 Compare Restaurants allows students to compare two dining options without opening each restaurant profile separately. It brings together average price, walking time, waiting time, ratings and dietary options in one view.
@@ -53,6 +57,20 @@ BQ12 supports our proposed revenue model by identifying gaps between student pre
 From 21 recorded searches and 7 registered restaurants, vegan options showed the largest positive demand gap (+4.8 percentage points).
 
 This information could help restaurant partners identify opportunities to expand their offerings. More data is needed before making business decisions.
+
+### Juan José – My Reviews
+
+My Reviews lets students see every review they wrote, with its rating, comment and date, and whether it already reached the server (Sent) or is still saved on the phone (Pending).
+
+This supports our value proposition because reviews are the source of the wait times, ratings and recommendations that other students use. Students can confirm that their contribution was published, even when they wrote it without a connection.
+
+### Juan José – BQ13
+
+BQ13 supports our proposed revenue model by comparing the payment methods students look for with the ones restaurants accept.
+
+From 7 searches with a payment filter and 7 registered restaurants, Cards was the most requested method (5 of 7 searches). All 7 restaurants accept Cash, Cards and Nequi, so there is no coverage gap today: every search could be served.
+
+This information could help restaurant partners decide which payment methods to keep or enable. Any restaurant added to the catalog should accept cards. More data is needed before making business decisions.
 
 # 2. Micro-optimization
 
@@ -175,10 +193,112 @@ Distance calculations decreased from 200,000 to 0 during the measured iterations
 - [Before commit](https://github.com/Moviles-GN44/Flutter-app/commit/40937a1)
 - [After commit](https://github.com/Moviles-GN44/Flutter-app/commit/05ae1bb)
 
-⚠️ Flutter DevTools profiling evidence.
 
 
-### ⚠️ Juan José – Micro-optimization
+### Juan José – Nearby restaurants in CampusMapViewModel
+
+**Problem:** The map reads three values from `CampusMapViewModel` on every rebuild: the nearby restaurants, the closest restaurant and the building where the student is. They were getters, so every read filtered the restaurants, sorted them by distance and measured the distance to every campus building again. The map rebuilds many times without new data (tapping a pin, switching tabs, connectivity changes, tile errors), so the same calculation was repeated with the same data.
+
+**Optimization:** The three values are computed once in `_updateDerived()`, only when the restaurants arrive from Firestore or the student's location changes. The getters just return the stored values. The new loop also goes through the restaurants once to find both the nearby ones and the closest one (before it was two passes).
+
+**Before:**
+
+```dart
+String? get currentBuilding {
+  if (!isUsingGps) return locationLabel;
+  String? closest;
+  var closestMeters = double.infinity;
+  for (final entry in campusBuildings.entries) {
+    final meters = _distance(userLocation, entry.value);
+    if (meters < closestMeters) {
+      closest = entry.key;
+      closestMeters = meters;
+    }
+  }
+  return closestMeters <= _buildingRadiusMeters ? closest : null;
+}
+
+List<Restaurant> get nearbyRestaurants {
+  return [
+    for (final r in _restaurants)
+      if (r.walkingMinutes <= nearbyMinutes) r,
+  ]..sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
+}
+
+Restaurant? get closestRestaurant {
+  if (_restaurants.isEmpty) return null;
+  return _restaurants.reduce(
+    (a, b) => a.distanceMeters <= b.distanceMeters ? a : b,
+  );
+}
+```
+
+**After:**
+
+```dart
+String? get currentBuilding => _currentBuilding;
+List<Restaurant> get nearbyRestaurants => _nearby;
+Restaurant? get closestRestaurant => _closest;
+
+// Called only from _onRestaurants (new Firestore data)
+// and _onLocationChanged (new location).
+void _updateDerived() {
+  Timeline.timeSync('CampusMapViewModel.updateDerived', () {
+    Restaurant? closest;
+    final nearby = <Restaurant>[];
+    for (final r in _restaurants) {
+      if (closest == null || r.distanceMeters < closest.distanceMeters) {
+        closest = r;
+      }
+      if (r.walkingMinutes <= nearbyMinutes) nearby.add(r);
+    }
+    nearby.sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
+    _nearby = nearby;
+    _closest = closest;
+    _currentBuilding = _findCurrentBuilding();
+  });
+}
+```
+
+**Profiling:** Flutter DevTools → Performance → Timeline Events, event `CampusMap.readNearby` (what the map reads from the view model on each build). Android emulator in debug mode, same test before and after: 30 map rebuilds switching between the Map tab and other tabs.
+
+| Event | Before | After |
+|---|---|---|
+| 1 | 63 µs | 51 µs |
+| 2 | 59 µs | 13 µs |
+| 3 | 50 µs | 11 µs |
+
+| All 30 events (DevTools Slices table) | Avg wall duration | Total |
+|---|---|---|
+| Before | **0.277 ms** | 8.309 ms |
+| After | **0.052 ms** | 1.566 ms |
+
+**Before**
+
+<img width="1000"  alt="antes_1_63us" src="https://github.com/user-attachments/assets/de3b7734-4f25-4737-ad67-fe60bdd1be0e" />
+<img width="1000"  alt="antes_resumen_30_eventos" src="https://github.com/user-attachments/assets/0f9d112d-3126-4adf-880d-3a946e97c8cb" />
+
+**After**
+
+<img width="1000"  alt="despues_2_13us" src="https://github.com/user-attachments/assets/adcfcb5e-9a3a-48ea-a02c-4717b96d4bf6" />
+<img width="1000"  alt="despues_resumen_30_eventos" src="https://github.com/user-attachments/assets/a3781e10-b161-45fe-8100-383f92be860f" />
+
+**When the location changes:** the calculation does not disappear, it runs once in `updateDerived`. Same GPS route before and after (12 positions):
+
+| | What runs on each location change | Average |
+|---|---|---|
+| Before | `CampusMap.readNearby` (computes inside the read) | 186 µs |
+| After | `updateDerived` + `CampusMap.readNearby` | 136 µs + 36 µs = 172 µs |
+
+<img width="1000"  alt="ubicacion_antes_resumen" src="https://github.com/user-attachments/assets/1dec2142-7a5d-44ad-ac99-c49adef4e5d8" />
+<img width="1000"  alt="ubicacion_despues_resumen" src="https://github.com/user-attachments/assets/224a9140-e118-47a5-9afd-3fd0b1ff0e5a" />
+
+**Justification:**
+
+- Rebuilds without new data are about 5× faster (277 µs → 52 µs), and they are the most frequent case.
+- Location changes cost about the same (186 µs → 172 µs), so nothing gets slower.
+- A first version copied the list with `List.unmodifiable`, which made the recalculation slower (218–1752 µs). Removing the copy brought it down to 136 µs.
+- These are microseconds inside a 16 ms frame: the optimization removes repeated work, it does not fix a visible lag.
 
 # 3. New views
 
@@ -236,9 +356,59 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 **Additional evidence:** [Issue #73 – Comparison tests](https://github.com/Moviles-GN44/Flutter-app/issues/73)
 
-⚠️ Physical device validation.
 
-### ⚠️ Juan José – New view
+### Juan José – My Reviews
+- Opened from the My reviews item in Profile, which also shows how many reviews the student has.
+- Shows Total, Average and Pending at the top.
+- Lists every review of the student: restaurant, stars, comment, date and "Verified visit" when it was written with the QR code.
+- Each review has a Sent or Pending tag. Pending reviews were written offline and are sent automatically when the connection is back.
+- Mirror of the My Reviews view of the Kotlin app.
+
+**Implementation:**
+
+- MyReview, MyReviewsSummary
+- MyReviewsRepository, MyReviewsStore
+- MyReviewsViewModel
+- MyReviewsScreen
+- ProfileScreen
+
+<table>
+<tr>
+<th align="center">Profile</th>
+<th align="center">My Reviews</th>
+<th align="center">Offline</th>
+</tr>
+<tr>
+<td align="center"><img width="230" alt="Profile" src="https://github.com/user-attachments/assets/7e8153fa-4d84-4472-9072-9544ba094f1f" /></td>
+<td align="center"><img width="230" alt="My Reviews" src="https://github.com/user-attachments/assets/6e09e526-70fe-4b20-87ed-ea671c2c1985" /></td>
+<td align="center"><img width="230" alt="Offline" src="https://github.com/user-attachments/assets/ed0c9302-b7df-4b64-b870-46642a20e1b6" /></td>
+</tr>
+<tr>
+<td align="center">My reviews entry in the profile</td>
+<td align="center">List with Sent tags and stats</td>
+<td align="center">Offline · reviews saved on the phone</td>
+</tr>
+</table>
+
+**Design justification:**
+
+- Same stats layout as the Kotlin view (Total, Average, Pending), so both apps look alike.
+- Sent and Pending use the same green and amber colors as the wait time tags.
+- Pending reviews go first because they have no server date yet.
+- Restaurant names are resolved from the restaurant ID, so the list is readable even for reviews written in the Kotlin app.
+- Empty state invites the student to scan a QR code to write the first review.
+
+**Architecture:**
+
+| Component | Responsibility |
+|---|---|
+| MyReview / MyReviewsSummary | One review and the totals shown at the top |
+| MyReviewsRepository | Listens to the student's reviews in Firestore, resolves restaurant names and builds the summary |
+| MyReviewsStore | SQLite database with the last synced list |
+| MyReviewsViewModel | View state: list, offline notice, last sync |
+| MyReviewsScreen | Displays the stats and the list |
+| ProfileScreen | Opens My Reviews |
+
 
 # 4. Eventual connectivity scenarios
 
@@ -313,7 +483,6 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 
 **Additional evidence:** [Issue #73 – Automated tests](https://github.com/Moviles-GN44/Flutter-app/issues/73)
 
-⚠️ Physical device testing.
 
 
 | Online | Offline | Back online |
@@ -321,7 +490,49 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 | <img width="230" src="https://github.com/user-attachments/assets/3f6f7d66-cad1-438f-ac78-3e9ab6e12d45" /> | <img width="230" src="https://github.com/user-attachments/assets/45561b10-7a33-40c0-acf8-5999b1db9cba" /> | <img width="230" src="https://github.com/user-attachments/assets/e1471742-878c-473f-affc-ac2c0aa11c55" /> |
 | Normal comparison | Cached data warning | View after reconnection |
 
-### ⚠️ Juan José – EC
+### Juan José – EC10: Opening My Reviews offline
+
+**Scenario:** The student opens My Reviews with no connection, or writes a review offline and then opens My Reviews to check it.
+
+**Strategy – Firestore cache + visible pending state + automatic update:**
+
+- Listen to the student's reviews with `snapshots(includeMetadataChanges: true)`.
+- Mark the reviews with `hasPendingWrites` as Pending.
+- Show the list saved on the phone (SQLite) when the Firestore cache is empty.
+- Detect connectivity changes with `connectivity_plus` to show or hide the offline notice.
+
+**App behavior:**
+
+1. Offline, the view shows the saved reviews with **"Offline · showing the reviews saved on this phone"** and **"Last synced on …"**.
+2. A review written offline appears as **Pending**, with **"1 review is saved on this phone and will be sent automatically when you are back online."**
+3. If the reviews were never loaded with internet, it shows **"Offline · connect once to load your reviews"**.
+4. When the connection is back, it shows **"Back online · updating your reviews…"**, the Pending reviews change to **Sent** by themselves and the notices disappear.
+
+**Why:** Students write reviews right after eating, often in basements or crowded places with bad signal. They need to know whether their review was published or is still waiting, instead of writing it twice.
+
+**Implementation:**
+
+- MyReviewsRepository.watch
+- MyReviewsViewModel
+- MyReviewsScreen
+
+<table>
+<tr>
+<th align="center">Profile</th>
+<th align="center">My Reviews</th>
+<th align="center">Offline</th>
+</tr>
+<tr>
+<td align="center"><img width="230" alt="Profile" src="https://github.com/user-attachments/assets/90f9ff37-e5d4-4d36-9a42-0f690abb357f" /></td>
+<td align="center"><img width="230" alt="My Reviews" src="https://github.com/user-attachments/assets/3c7e2d42-4f1b-4ef9-82c8-2fe10d71c446" /></td>
+<td align="center"><img width="230" alt="Offline" src="https://github.com/user-attachments/assets/2898da55-a460-4e08-a9e9-49e853bbaf78" /></td>
+</tr>
+<tr>
+<td align="center">My reviews entry in the profile</td>
+<td align="center">List with Sent tags and stats</td>
+<td align="center">Offline · reviews saved on the phone</td>
+</tr>
+</table>
 
 # 5. Sprint 4 Deliverable
 
@@ -331,15 +542,15 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 |---|---|---|
 | Best time to go: wait time per hour | Felipe Boada | Multi-threading, Caching, Local Storage, Eventual connectivity |
 | Compare Restaurants: side-by-side restaurant comparison | Catalina Álvarez | Eventual Connectivity, Firestore cache reuse |
-| ⚠️ | Juan José Ortiz | ⚠️ |
+| My Reviews: the student's reviews with Sent / Pending state | Juan José Ortiz | Eventual connectivity, Local storage (SQLite), Multi-threading, Caching |
 
 ### 5b. Business Questions
 
 | BQ | Type | Implemented by | Platform | Rationale |
 |---|---|---|---|---|
 | **BQ11** – At which times of the day should the app suggest alternative restaurants to students so that demand is distributed and fewer students arrive at places with long lines or unavailable items? | Type 4 | Felipe Boada | Flutter | Shows at which hours restaurants get congested, so the app knows when to suggest alternatives and spread the demand. |
-| **BQ12** – Which food categories and dietary preferences are most demanded by students but least covered by the restaurants currently registered in the app? | Type 4 | Catalina Álvarez | Flutter | Identifies gaps between student preferences and restaurant offerings to support business decisions. ⚠️ |
-| ⚠️ | ⚠️ | Juan José Ortiz | Flutter | ⚠️ |
+| **BQ12** – Which food categories and dietary preferences are most demanded by students but least covered by the restaurants currently registered in the app? | Type 4 | Catalina Álvarez | Flutter | Identifies gaps between student preferences and restaurant offerings to support business decisions. |
+| **BQ13** – Which payment methods do the restaurants around campus actually accept, and how far is that from the methods students say they prefer to use? | Type 5 | Juan José Ortiz | Flutter | Compares the payment methods students look for with the ones restaurants accept, to tell restaurant partners which methods to keep or enable. |
 
 #### Felipe – BQ11
 
@@ -412,10 +623,41 @@ A positive gap indicates that the option represents a greater share of recorded 
 
 **Evidence:** [Issue #69 – BQ12](https://github.com/Moviles-GN44/Flutter-app/issues/69)
 
-⚠️ Pull request.
-**Validation:** The dashboard was executed using real Firestore data. All 10 automated BQ12 tests passed.
+#### Juan José – BQ13
 
-#### ⚠️ Juan José – BQ
+| Event / Source | When | Params |
+|---|---|---|
+| filter_applied (filterType = payment) | A student applies filters in Explore with a payment method | filterType, value (Cash, Cards, Nequi), applyId, filtersCount, userId |
+| restaurants | Restaurant information registered in Firestore | paymentMethods |
+
+**Collection flow:**
+
+Explore → ExploreViewModel → TelemetryService → Cloud Firestore (telemetry_events) → Analytics dashboard
+
+**Processing:**
+
+- Group the `filter_applied` events with `filterType = payment` by `applyId`, so each search counts once.
+- For each method, count the searches that asked for it.
+- For each method, count the restaurants that accept it (`paymentMethods`).
+- Find the method with the most searches per accepting restaurant (the least covered).
+- Calculate the % of searches that at least one restaurant can serve, with the same rule as the Explore filter (the restaurant accepts at least one of the requested methods).
+
+**Metrics:**
+
+| Metric | Calculation |
+|---|---|
+| Searches per method | Searches that requested the method |
+| Restaurants per method | Restaurants that accept the method |
+| Least covered method | Highest searches / restaurants ratio |
+| Searches that can be served | Searches with at least one matching restaurant / searches with a payment filter × 100 |
+
+**Type 5 justification:**
+
+- It combines student behavior (filters) with the restaurant catalog (payment methods).
+- The answer is useful outside the app: restaurant partners can decide which payment methods to keep or enable.
+
+**Results:** From 7 searches with a payment filter and 7 registered restaurants, Cards was the most requested method (5 searches), followed by Cash (1) and Nequi (1). All 7 restaurants accept the three methods, so 100% of the searches could be served and there is no coverage gap today. The preference for cards suggests that any restaurant added to the catalog should accept them. More data is needed before making business decisions.  
+
 
 ### 5c. Eventual Connectivity Strategies
 
@@ -430,14 +672,17 @@ A positive gap indicates that the option represents a greater share of recorded 
 |---|---|---|---|
 | Saved profile + offline label + automatic reload | Best time to go | Felipe Boada | See EC8 |
 | Cached data + visible status + automatic updates | Compare Restaurants | Catalina Álvarez | Students can compare previously loaded restaurant information without an active connection. See EC9 |
-| ⚠️ | ⚠️ | Juan José Ortiz | ⚠️ |
+| Firestore metadata (`hasPendingWrites`) + offline notice + automatic update | My Reviews | Juan José Ortiz | Students know whether each review was sent or is waiting to be sent. See EC10 |
+| Cached data with offline label + live update (Sprint 3 – retained) | Profile – review count | Juan José Ortiz | See Sprint 3 EC1 |
+| Queued write with pending-sync state (Sprint 3 – retained) | Profile – preferred building | Juan José Ortiz | See Sprint 3 EC2 |
+| Cached data with offline notice + recovery on reconnect (Sprint 3 – retained) | Campus map – restaurants and tiles | Juan José Ortiz | See Sprint 3 EC3 |
 
 ### 5d. Local Storage Strategies
 
 | Strategy | What is stored | Where | Owner | Why |
 |---|---|---|---|---|
 | JSON file | Hourly wait profile of each restaurant | Best time to go | Felipe Boada | The view works offline even after restarting the app |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| SQLite (`sqflite`) | Last synced list of the student's reviews and the restaurant names | My Reviews (`MyReviewsStore`) | Juan José Ortiz | Firestore's cache does not keep the names of restaurants the student never opened and can be cleared by the system; SQLite keeps the full list available offline even after restarting the app |
 | SharedPreferencesAsync (Sprint 3 – retained) | Category, walking time, budget, dietary restrictions and payment methods | Explore filters | Catalina Álvarez | Students do not need to select the same filters every time they open Explore |
 
 
@@ -446,7 +691,8 @@ A positive gap indicates that the option represents a greater share of recorded 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Background isolate with Isolate.run | PeakHoursRepository.fetch | Felipe Boada | Grouping the reviews by hour runs off the UI thread |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+| Background isolate with `compute()` + parallel requests with `Future.wait` | `MyReviewsRepository.summarize` and `restaurantNames` | Juan José Ortiz | Sorting and computing the totals runs off the UI thread, and the missing restaurant names are requested at the same time instead of one by one |
+| Background isolate with `compute()` (Sprint 3 – retained) | `FilterSuggestionService.suggest`, `BQ6AnalyticsService.aggregate`, `BQ9AnalyticsService.aggregate` | Juan José Ortiz | Processing the telemetry history runs off the UI thread |
 
 
 
@@ -456,7 +702,7 @@ A positive gap indicates that the option represents a greater share of recorded 
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | In-memory cache with a 10-minute TTL | Hourly wait profile | Felipe Boada | Opening the view again skips the Firestore request and the isolate |
-| ⚠️ | ⚠️ | ⚠️ | ⚠️ |
+
 | Firestore cache reuse (Sprint 4) | Compare Restaurants | Catalina Álvarez | Reuses available restaurant information without issuing independent Firestore requests |
 | In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
 
