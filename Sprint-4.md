@@ -534,6 +534,8 @@ CampusRestaurantsRepository → ExploreViewModel → ComparisonViewModel → Com
 </tr>
 </table>
 
+**Evidence:** [Issue #76 – Eventual connectivity: My Reviews offline](https://github.com/Moviles-GN44/Flutter-app/issues/76)
+
 # 5. Sprint 4 Deliverable
 
 ### 5a. Features
