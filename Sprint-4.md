@@ -182,6 +182,7 @@ Distance calculations decreased from 200,000 to 0 during the measured iterations
 
 # 3. New views
 
+
 ### Felipe – Best time to go
 
 Opened from the Best time to go button in the restaurant detail. It shows the wait time reported in the reviews for each hour and recommends the quietest hour from now on.
@@ -189,6 +190,13 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 | Best time to go | Reports | No reports |
 |---|---|---|
 | <img width="230" alt="image" src="https://github.com/user-attachments/assets/da13e097-a22c-4c31-a835-6184d11779a4" />| <img width="230" alt="image" src="https://github.com/user-attachments/assets/642dc97c-87ac-4907-bff0-4083cec27e50" /> | <img width="230" alt="image" src="https://github.com/user-attachments/assets/b7bd7ffe-6c81-486f-a2c6-fb8bc042311a" />|
+
+**Implementation evidence:**
+
+| Restaurant detail | Best Time to Go | Recommended time |
+|---|---|---|
+| ⚠️ Screenshot | ⚠️ Screenshot | ⚠️ Screenshot |
+| Access to Best Time to Go from the restaurant detail view. | Hourly waiting time information. | Recommended visiting time based on reported waiting times. |
 
 
 ### Catalina – Compare Restaurants
@@ -249,6 +257,13 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 3. When the connection is back, the data reloads and the notices disappear.
 
 **Why:** Saved data is better than an empty screen, but wait times change quickly, so the student must know they may be outdated.
+
+**Eventual connectivity evidence:**
+
+| Online | Offline | Back online |
+|---|---|---|
+| ⚠️ Screenshot | ⚠️ Screenshot | ⚠️ Screenshot |
+| Best Time to Go displaying available restaurant data. | Previously saved waiting time information with an offline notification. | Information automatically refreshed after restoring connectivity. |
 
 
 
@@ -404,6 +419,13 @@ A positive gap indicates that the option represents a greater share of recorded 
 
 ### 5c. Eventual Connectivity Strategies
 
+#### Felipe – Best Time to Go local storage
+
+| Before closing the app | After reopening the app offline |
+|---|---|
+| ⚠️ Screenshot | ⚠️ Screenshot |
+| Waiting time information retrieved and saved locally. | Previously saved information retrieved from the local JSON file. |
+
 | Strategy | Where | Owner | Why |
 |---|---|---|---|
 | Saved profile + offline label + automatic reload | Best time to go | Felipe Boada | See EC8 |
@@ -426,6 +448,13 @@ A positive gap indicates that the option represents a greater share of recorded 
 | Background isolate with Isolate.run | PeakHoursRepository.fetch | Felipe Boada | Grouping the reviews by hour runs off the UI thread |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
+#### Felipe – Background waiting time processing
+
+| Background processing results |
+|---|
+| ⚠️ Screenshot |
+| Hourly waiting time analysis and recommended visiting time processed using Isolate.run(). |
+
 
 ### 5f. Caching Strategies
 
@@ -435,6 +464,14 @@ A positive gap indicates that the option represents a greater share of recorded 
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 | Firestore cache reuse (Sprint 4) | Compare Restaurants | Catalina Álvarez | Reuses available restaurant information without issuing independent Firestore requests |
 | In-memory cache with a 5-minute TTL (Sprint 3 – retained) | RestaurantRepository | Catalina Álvarez | Avoids repeated Firestore requests for the same restaurant |
+
+#### Felipe – Best Time to Go caching
+
+| Initial request | Repeated request within TTL |
+|---|---|
+| ⚠️ Evidence | ⚠️ Evidence |
+| Waiting time information retrieved from the data source. | Previously retrieved information reused within the 10-minute cache TTL. |
+
 
 
 ### Final implementation validation – Catalina
