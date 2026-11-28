@@ -215,11 +215,23 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 | Explore | Restaurant selection | Comparison |
 |---|---|---|
-| ⚠️ Compare Restaurants button | ⚠️ Restaurant selectors | ⚠️ Completed comparison |
+| 
+<img width="445" height="949" alt="WhatsApp Image 2026-11-27 at 9 34 11 PM" src="https://github.com/user-attachments/assets/2861d6eb-37fa-4a96-a70d-1c69069e13aa" />
+ Compare Restaurants button | 
+<img width="438" height="933" alt="WhatsApp Image 2026-11-27 at 9 39 37 PM" src="https://github.com/user-attachments/assets/ba545260-6257-40f3-8c35-ee9a6c04f1e2" />
+ Restaurant selectors | 
+<img width="439" height="931" alt="WhatsApp Image 2026-11-27 at 9 39 15 PM" src="https://github.com/user-attachments/assets/db42308d-01e3-423f-89c6-33c80ee22fa7" />
+ Completed comparison |
 
 **Evidence:** [PR #66 – Compare Restaurants](https://github.com/Moviles-GN44/Flutter-app/pull/66)
 **Design justification:**
-
+| 
+<img width="442" height="936" alt="WhatsApp Image 2026-11-27 at 9 34 30 PM" src="https://github.com/user-attachments/assets/3f6f7d66-cad1-438f-ac78-3e9ab6e12d45" />
+Normal comparison | 
+<img width="442" height="877" alt="WhatsApp Image 2026-11-27 at 9 36 21 PM" src="https://github.com/user-attachments/assets/45561b10-7a33-40c0-acf8-5999b1db9cba" />
+ Comparison with cached data warning | 
+<img width="439" height="850" alt="WhatsApp Image 2026-11-27 at 9 38 24 PM" src="https://github.com/user-attachments/assets/e1471742-878c-473f-affc-ac2c0aa11c55" />
+ Updated comparison after reconnection |
 - Side-by-side layout for direct comparison.
 - Consistent typography and colors with the existing app.
 - Restaurant selectors prevent comparing the same restaurant twice.
