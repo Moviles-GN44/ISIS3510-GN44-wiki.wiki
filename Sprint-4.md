@@ -585,8 +585,8 @@ init {
 
 | Feature | Owner | Sprint | Strategies |
 |---|---|---|---|
-| ⚠️ | Karin Guerrero | Sprint 2 | ⚠️ |
-| ⚠️ | Karin Guerrero | Sprint 3 | ⚠️ |
+| QR review flow: QR scanner with real camera and runtime permission, review saved to Cloud Firestore, dish-photo and QR telemetry (BQ4), and "Popular with students" label | Karin Guerrero | Sprint 2 | Asynchronous processing, Caching |
+| Suggest for a Group: recommends the top 3 restaurants for a group based on size, budget, dietary restrictions and wait time (BQ8 | Karin Guerrero | Sprint 3 | Multi-threading (Dispatchers.Default), Main + I/O Dispatchers |
 | My Reviews: history of the reviews written by the student, with offline status | Karin Guerrero | Sprint 4 | Multi-threading, Local Storage, Caching, Eventual connectivity |
 
 ### 5b. Business Questions
