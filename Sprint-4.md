@@ -663,7 +663,7 @@ MICRO_OPT_BENCHMARK | After  (us): 424, 175, 37 (avg=212.0 us)
 2. **Android Studio Profiler (`Capture System Activities – System Trace → Top Down`):**
    * Confirms `PeakHours.aggregateOptimized` executes off the main thread on `DefaultDispatcher` (`Dispatchers.Default`) taking only **895 µs (0.02% CPU)** with zero main-thread jank after load.
 
-<img width="1024" height="373" alt="4_profiler_top_down" src="https://github.com/user-attachments/assets/11f190b1-9007-47fb-837c-8585ffcf53b6" />
+<img width="1000" alt="Android Studio Profiler Top Down - PeakHours.aggregateOptimized" src="https://github.com/user-attachments/assets/11f190b1-9007-47fb-837c-8585ffcf53b6" />
 
 **Justification:** Eliminating intermediate list allocations and `Double` autoboxing reduces both CPU time (-82.1%) and garbage-collection pauses on budget Android devices, while memoizing `filterRestaurants` prevents redundant work during Compose recompositions.
 
@@ -710,9 +710,9 @@ MICRO_OPT_BENCHMARK | After  (us): 424, 175, 37 (avg=212.0 us)
 - Parses real wait-time reviews from the shared Cloud Firestore `reviews` collection across both Flutter (`under5`, `fiveTo15`, `over15`, `createdAt`) and Kotlin (`timestamp`).
 
 
-<img width="1080" height="2400" alt="1_best_time_online" src="https://github.com/user-attachments/assets/5a5a6373-ec21-4bdc-9be5-8030a3fb66e5" />
-<img width="1080" height="2400" alt="2_best_time_offline" src="https://github.com/user-attachments/assets/77ef33fa-0b4b-4921-8acd-b7571ec7b080" />
-<img width="1080" height="2400" alt="3_best_time_empty" src="https://github.com/user-attachments/assets/9d05cd86-0875-4682-a29f-3aee7fa1d804" />
+| Best time to go (Live) | Offline (Cached) | No reports |
+|---|---|---|
+| <img width="265" alt="Best time to go Live" src="https://github.com/user-attachments/assets/5a5a6373-ec21-4bdc-9be5-8030a3fb66e5" /> | <img width="265" alt="Best time to go Offline" src="https://github.com/user-attachments/assets/77ef33fa-0b4b-4921-8acd-b7571ec7b080" /> | <img width="265" alt="Best time to go Empty" src="https://github.com/user-attachments/assets/9d05cd86-0875-4682-a29f-3aee7fa1d804" /> |
 
 
 **Design justification:**
@@ -797,7 +797,7 @@ We replaced it with a new Type 5 question. We kept 14 BQs in total and 2 Type 5 
 
 **Dashboard evidence:**
 
-<img width="1024" height="319" alt="5_dashboard_bq1" src="https://github.com/user-attachments/assets/553aa924-70d9-4bda-90de-f772dbc92911" />
+<img width="1000" alt="BQ1 Unified Analytics Dashboard - Screen Load Times" src="https://github.com/user-attachments/assets/553aa924-70d9-4bda-90de-f772dbc92911" />
 
 **Evidence:** [PR #57 – BQ1 Telemetry & Dashboard](https://github.com/Moviles-GN44/Kotlin-app/pull/57) and unified dashboard branch `feature/bq1-dashboard` in `Flutter-app`.
 
