@@ -42,17 +42,17 @@
 - Commercial validation of the revenue model: not established.
 ### Catalina – Compare Restaurants
 
-- Helps students compare dining options without opening each restaurant profile separately.
-- Centralizes price, walking time, waiting time, ratings and dietary options in one view.
-- Supports dining decisions when students have limited time between classes.
-- Reuses saved restaurant information when connectivity is limited.
+Compare Restaurants allows students to compare two dining options without opening each restaurant profile separately. It brings together average price, walking time, waiting time, ratings and dietary options in one view.
+
+This supports our original value proposition by helping students make better-informed dining decisions based on their available time, budget and preferences.
 
 ### Catalina – BQ12
 
-- Identifies gaps between student preferences and the current restaurant catalog.
-- Supports decisions about which dining options should be added to the app.
-- Supports the proposed revenue model through aggregated analytics for restaurant partners.
+BQ12 supports our proposed revenue model by identifying gaps between student preferences and the current restaurant catalog.
 
+From 21 recorded searches and 7 registered restaurants, vegan options showed the largest positive demand gap (+4.8 percentage points).
+
+This information could help restaurant partners identify opportunities to expand their offerings. More data is needed before making business decisions.
 
 # 2. Micro-optimization
 
@@ -100,57 +100,83 @@ for (final doc in snapshot.docs)
 
 <img width="1000" alt="After" src="https://github.com/user-attachments/assets/b2a9dfd5-7f04-4e16-8f58-16282983feb9" />
 
+
 ### Catalina – Restaurant results processing in ExploreViewModel
 
-**Problem:** The `results` getter measures the distance of every restaurant, filters the resulting list and sorts it by distance every time it is accessed. This repeats the same operations even when the restaurants, filters and user location have not changed.
+**Problem:** The results getter recalculated restaurant distances, filtered restaurants and sorted them every time it was accessed, even when the data had not changed.
 
 **Before:**
 
 ```dart
-List<Restaurant> get results {
-  final measured = [
-    for (final r in _restaurants) _location.measure(r)
-  ];
+final measured = [
+  for (final r in _restaurants) _location.measure(r)
+];
 
-  return measured.where(_filters.matches).toList()
-    ..sort((a, b) =>
-      a.distanceMeters.compareTo(b.distanceMeters));
-}
+return measured.where(_filters.matches).toList()
+  ..sort((a, b) =>
+    a.distanceMeters.compareTo(b.distanceMeters));
 ```
-
-**Proposed optimization:** Reuse the processed restaurant results while the restaurant data, filters and user location remain unchanged. Recalculate the results when any of these dependencies changes.
 
 **After:**
 
-⚠️ Optimized implementation.
+```dart
+final cached = _cachedResults;
+if (cached != null) return List<Restaurant>.of(cached);
 
-**Profiling:** Flutter DevTools → Performance → Timeline Events.
+final measured = [
+  for (final r in _restaurants) _location.measure(r)
+];
 
-| Execution | Before | After |
+final results = measured.where(_filters.matches).toList()
+  ..sort((a, b) =>
+    a.distanceMeters.compareTo(b.distanceMeters));
+
+_cachedResults = results;
+return List<Restaurant>.of(results);
+```
+
+**Strategy:** An in-memory cache stores the processed results. The cache is invalidated whenever restaurant data, selected filters or user location changes.
+
+**Performance benchmark:** Both versions were evaluated using Dart's Stopwatch, with 20 simulated restaurants, 1,000 warm-up iterations and 10,000 measured iterations.
+
+
+| Metric | Before | After |
 |---|---|---|
-| 1 | ⚠️ | ⚠️ |
-| 2 | ⚠️ | ⚠️ |
-| 3 | ⚠️ | ⚠️ |
-| **Average** | ⚠️ | ⚠️ |
+| Restaurants | 20 | 20 |
+| Iterations | 10,000 | 10,000 |
+| Total execution time | 72,466 µs | 11,088 µs |
+| Average execution time | 7.247 µs | 1.109 µs |
+| Distance calculations | 200,000 | 0 |
+| Execution time reduction | — | 84.70% |
+
 
 **Before**
 
-⚠️ Profiling screenshot.
+<img width="387" height="177" alt="MicroOptimizationBefore" src="https://github.com/user-attachments/assets/eb6d6e92-b216-4f9c-b52d-cf199b020941" />
+
 
 **After**
 
-⚠️ Profiling screenshot.
+<img width="822" height="181" alt="MicroOptimizationAfter" src="https://github.com/user-attachments/assets/8050cd99-16a8-48e4-9de0-d247eba38ad2" />
 
-**Justification:**
 
-- Avoid unnecessary distance calculations.
-- Avoid repeated filtering and sorting.
-- Reduce processing when the same results are accessed multiple times.
-- Preserve updated results when restaurant information, filters or location change.
 
-**Expected impact:** Reduced execution time for repeated accesses to restaurant results.
+**Justification:** The optimization reduced execution time by 84.70% in the local benchmark, making repeated access to restaurant results approximately 6.54 times faster.
 
-**Evidence:** ⚠️ Pull request and measured performance improvement.
+Distance calculations decreased from 200,000 to 0 during the measured iterations because the processed results were already cached. When restaurant data, filters or user location change, the results are recalculated.
+
+
+**Testing:** All 7 optimization tests passed. The tests verified cache reuse, filter changes, location changes, server updates and protection against external list modifications. Flutter static analysis reported no issues.
+
+
+**Evidence:**
+
+- [Issue #71](https://github.com/Moviles-GN44/Flutter-app/issues/71)
+- [Before commit](https://github.com/Moviles-GN44/Flutter-app/commit/40937a1)
+- [After commit](https://github.com/Moviles-GN44/Flutter-app/commit/05ae1bb)
+
+⚠️ Flutter DevTools profiling evidence.
+
 
 ### ⚠️ Juan José – Micro-optimization
 
