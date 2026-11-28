@@ -28,7 +28,7 @@
 
 ### Collected Data
 
-- Sprint 3 BQ7: 4 feature interactions from 1 user.
+- Sprint 3 BQ7: 75 feature interactions from 2 users. The QR scanner was the least-used functionality (5.3%).
 - Sprint 4 BQ11: 19 waiting-time reports, identifying 13:00 and 19:00 as potential hours for suggesting alternatives.
 - Sprint 4 BQ12: 21 recorded searches and 7 registered restaurants. Vegan options showed the largest positive demand gap (+4.8 percentage points).
 
@@ -398,7 +398,7 @@ A positive gap indicates that the option represents a greater share of recorded 
 **Evidence:** [Issue #69 – BQ12](https://github.com/Moviles-GN44/Flutter-app/issues/69)
 
 ⚠️ Pull request.
-⚠️ Validation with real data.
+**Validation:** The dashboard was executed using real Firestore data. All 10 automated BQ12 tests passed.
 
 #### ⚠️ Juan José – BQ
 
