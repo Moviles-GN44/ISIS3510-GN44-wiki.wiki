@@ -265,7 +265,7 @@ Opened from the Best time to go button in the restaurant detail. It shows the wa
 
 | Online | Offline | Back online |
 |---|---|---|
-| ⚠️ Screenshot | ⚠️ Screenshot | ⚠️ Screenshot |
+| <img width="250" alt="image" src="https://github.com/user-attachments/assets/9f21846f-e1df-46f4-a9d7-a7060b369956" />| <img width="250" alt="image" src="https://github.com/user-attachments/assets/df5b83d5-e130-4afd-a842-da4324fa15d0" /> | <img width="442" height="576" alt="image" src="https://github.com/user-attachments/assets/728cee4d-41e5-4939-8603-a76d7732e62a" /> |
 | Best Time to Go displaying available restaurant data. | Previously saved waiting time information with an offline notification. | Information automatically refreshed after restoring connectivity. |
 
 
