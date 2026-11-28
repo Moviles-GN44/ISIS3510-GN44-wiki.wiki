@@ -448,12 +448,7 @@ A positive gap indicates that the option represents a greater share of recorded 
 | Background isolate with Isolate.run | PeakHoursRepository.fetch | Felipe Boada | Grouping the reviews by hour runs off the UI thread |
 | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 
-#### Felipe – Background waiting time processing
 
-| Background processing results |
-|---|
-| ⚠️ Screenshot |
-| Hourly waiting time analysis and recommended visiting time processed using Isolate.run(). |
 
 
 ### 5f. Caching Strategies
