@@ -456,7 +456,6 @@ All tests passed after integrating the Sprint 4 implementations into main.
 
 # 1. Sprint 2 and Sprint 3 features
 
-All the features from Sprint 2 and Sprint 3 are implemented. We did not receive feedback with changes in the Sprint 3 oral exam, so no feature had to be changed.
 
 # 2. Value proposition
 
